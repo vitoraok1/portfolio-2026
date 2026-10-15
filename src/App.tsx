@@ -104,17 +104,26 @@ function Hero() {
   )
 }
 
+const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches
+
 function ProjectCard({ p, i }: { p: c.Project; i: number }) {
+  // ponytail: vídeo só toca no hover (desktop); no touch fica a capa
+  const play = (e: React.MouseEvent<HTMLAnchorElement>) => !reducedMotion() && e.currentTarget.querySelector('video')?.play()
+  const stop = (e: React.MouseEvent<HTMLAnchorElement>) => e.currentTarget.querySelector('video')?.pause()
   return (
     <Reveal delay={(i % 2) * 0.1}>
-      <a href={`#/work/${p.slug}`} className="group block">
-        <div className="overflow-hidden aspect-square bg-chip">
+      <a href={`#/work/${p.slug}`} className="group block" onMouseEnter={play} onMouseLeave={stop}>
+        <div className="relative overflow-hidden aspect-square bg-chip">
           <img src={p.cover} alt={p.name} loading="lazy" className="size-full object-cover group-hover:scale-105 transition-transform duration-700" />
+          {p.video && (
+            <video src={p.video} muted loop playsInline preload="none" className="absolute inset-0 size-full object-cover opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+          )}
         </div>
         <div className="flex justify-between mt-3 text-sm">
           <span>{i + 1}</span>
           <Mono className="group-hover:-translate-x-1 group-hover:text-accent transition">{p.name}</Mono>
         </div>
+        <Mono className="block text-right text-muted mt-1">{p.disciplines.join(' · ')}</Mono>
       </a>
     </Reveal>
   )
@@ -179,14 +188,9 @@ function CaseStudy({ p }: { p: c.Project }) {
     ['Role', p.role],
     ['Year', p.year],
     ['Team', p.team],
-    ['Stack', p.stack.join(', ')],
+    ['Disciplines', p.disciplines.join(', ')],
   ]
-  const sections = [
-    ['Context', p.context],
-    ['Problem', p.problem],
-    ['Process', p.process],
-    ['Outcome', p.outcome],
-  ]
+  const media = 'mt-16 w-full h-[70svh] object-cover'
   return (
     <article className="pt-32 pb-32 md:pb-48">
       <div className="px-5 md:px-8">
@@ -208,28 +212,38 @@ function CaseStudy({ p }: { p: c.Project }) {
             </div>
           ))}
         </dl>
+        {p.liveUrl && (
+          <div className="mt-8">
+            <a href={p.liveUrl} target="_blank" rel="noreferrer" className="group inline-flex items-center gap-3 bg-chip px-4 py-3 font-mono text-xs uppercase hover:bg-ink hover:text-white transition-colors">
+              Visit site <span className="size-2 bg-accent group-hover:rotate-45 transition-transform" />
+            </a>
+          </div>
+        )}
       </div>
 
-      <motion.img
-        src={p.cover}
-        alt={p.name}
-        className="mt-16 w-full h-[70svh] object-cover"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 1.2, delay: 0.3 }}
-      />
+      <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1.2, delay: 0.3 }}>
+        {p.video ? (
+          <video src={p.video} poster={p.poster ?? p.cover} muted loop playsInline autoPlay={!reducedMotion()} controls={reducedMotion()} className={`${media} bg-ink`} />
+        ) : (
+          <img src={p.cover} alt={p.name} className={media} />
+        )}
+      </motion.div>
 
-      <div className="mt-32 flex flex-col gap-24">
-        {sections.map(([k, v]) => (
-          <Split key={k} label={k}>
-            <Reveal><p className="text-lg md:text-xl leading-relaxed max-w-xl">{v}</p></Reveal>
-          </Split>
-        ))}
-      </div>
-
-      <div className="mt-32 px-5 md:px-8 flex flex-col gap-5">
-        {p.gallery.map(src => (
-          <Reveal key={src}><img src={src} alt="" loading="lazy" className="w-full" /></Reveal>
+      <div className="mt-32 flex flex-col gap-24 md:gap-32">
+        <Split label="Overview">
+          <Reveal><p className="text-lg md:text-xl leading-relaxed max-w-xl">{p.intro}</p></Reveal>
+        </Split>
+        {p.chapters.map(ch => (
+          <div key={ch.title}>
+            <Split label={ch.title}>
+              <Reveal><p className="text-lg md:text-xl leading-relaxed max-w-xl">{ch.text}</p></Reveal>
+            </Split>
+            <div className={`mt-12 px-5 md:px-8 grid gap-5 ${ch.images.length > 1 ? 'md:grid-cols-2' : ''}`}>
+              {ch.images.map(src => (
+                <Reveal key={src}><img src={src} alt={`${p.name} — ${ch.title}`} loading="lazy" className="w-full bg-chip" /></Reveal>
+              ))}
+            </div>
+          </div>
         ))}
       </div>
 
@@ -243,7 +257,6 @@ function CaseStudy({ p }: { p: c.Project }) {
     </article>
   )
 }
-
 function Footer() {
   const cols = [
     { title: 'Links', items: [['Index', '#/'], ['Works', '#/works'], ['About', '#/about'], ['Contact', '#/contact']] },

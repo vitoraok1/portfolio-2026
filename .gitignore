@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# vídeos originais (pesados), só a versão web vai pro git
+*-original.mp4
