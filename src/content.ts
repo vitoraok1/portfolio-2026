@@ -50,8 +50,8 @@ export const projects: Project[] = [
     team: 'Secretaria de Tecnologia de Itajaí',
     disciplines: ['Identity', 'UI'],
     cover: setec('01-logo'),
-    // video: '/projects/setec-portal/video.mp4', // TODO: descomentar quando o MP4 estiver na pasta
-    // poster: '/projects/setec-portal/poster.jpg',
+    video: '/projects/setec-portal/video.mp4',
+    poster: '/projects/setec-portal/poster.jpg',
     liveUrl: 'https://setec.itajai.sc.gov.br/',
     summary: 'A new visual identity and website for Itajaí’s Secretariat of Technology.',
     // TODO: revisar os textos abaixo

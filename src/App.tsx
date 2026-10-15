@@ -223,7 +223,10 @@ function CaseStudy({ p }: { p: c.Project }) {
 
       <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1.2, delay: 0.3 }}>
         {p.video ? (
-          <video src={p.video} poster={p.poster ?? p.cover} muted loop playsInline autoPlay={!reducedMotion()} controls={reducedMotion()} className={`${media} bg-ink`} />
+          // vídeo vertical (4:5): centralizado numa faixa escura, sem cortar
+          <div className="mt-16 bg-[#030324] flex justify-center">
+            <video src={p.video} poster={p.poster ?? p.cover} muted loop playsInline autoPlay={!reducedMotion()} controls={reducedMotion()} className="h-[85svh] max-w-full object-contain" />
+          </div>
         ) : (
           <img src={p.cover} alt={p.name} className={media} />
         )}
