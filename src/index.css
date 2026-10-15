@@ -1,0 +1,21 @@
+@import 'tailwindcss';
+
+/* Troque a paleta aqui */
+@theme {
+  --color-bg: #ededed;
+  --color-ink: #20242f;
+  --color-muted: #7f7e90;
+  --color-btn: #333333;
+  --font-sans: 'Geist', sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+body { background: var(--color-bg); color: var(--color-ink); font-family: var(--font-sans); }
+
+@keyframes marquee { to { transform: translateX(-50%); } }
+.marquee { animation: marquee 20s linear infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee { animation: none; }
+  html { scroll-behavior: auto; }
+}
