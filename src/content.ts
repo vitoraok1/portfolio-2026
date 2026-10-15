@@ -1,43 +1,105 @@
-// Todo o conteúdo editável do site. Imagens: troque as URLs por arquivos em /public (ex: '/projects/foo.jpg').
+// Todo o conteúdo editável do site. Imagens: troque as URLs por arquivos em /public (ex: '/projects/foo/cover.jpg').
 
 export const name = 'Vitor Aoki'
 export const year = '2026'
-export const email = 'hello@example.com'
+export const email = 'hello@example.com' // TODO
+export const location = 'Itajaí, SC — Brazil'
 
-export const slides = [
-  { title: 'FIRST LIGHT', color: '#C42F2F', image: 'https://picsum.photos/seed/slide1/1600/1000' },
-  { title: 'QUIET HOURS', color: '#F8821E', image: 'https://picsum.photos/seed/slide2/1600/1000' },
-  { title: 'OPEN FIELD', color: '#783FFF', image: 'https://picsum.photos/seed/slide3/1600/1000' },
-]
+export const headline = ['I design and build', 'public digital services.']
+export const heroImage = 'https://picsum.photos/seed/itajai-hero/2400/1100' // TODO
 
-export const bio =
-  'I design interfaces and build products that are clear, fast and pleasant to use, from the first sketch to the shipped code.'
+export const about =
+  'UX/UI designer and front-end developer at the Secretaria de Tecnologia de Itajaí. I turn city services into interfaces people can actually use, from research and flows to the components that ship to production.'
+
+export const worksIntro =
+  'A selection of products I designed and helped build for the city of Itajaí, focused on clarity for citizens and speed for public servants.'
 
 export const socials = [
-  { label: 'GITHUB', href: 'https://github.com/' },
-  { label: 'LINKEDIN', href: 'https://linkedin.com/' },
-  { label: 'X', href: 'https://x.com/' },
+  { label: 'LINKEDIN', href: 'https://linkedin.com/' }, // TODO
+  { label: 'GITHUB', href: 'https://github.com/vitoraok1' },
+  { label: 'BEHANCE', href: 'https://behance.net/' }, // TODO
 ]
 
-export const services = [
-  { title: 'Branding', tags: ['LOGO DESIGN', 'BRAND IDENTITY', 'GUIDELINES'] },
-  { title: 'UI.UX', tags: ['WEB DESIGN', 'PRODUCT DESIGN', 'DESIGN SYSTEMS'] },
-  { title: 'Code', tags: ['FRONTEND', 'PROTOTYPES'] },
+export type Project = {
+  slug: string
+  name: string
+  year: string
+  role: string
+  team: string
+  stack: string[]
+  cover: string
+  summary: string
+  context: string
+  problem: string
+  process: string
+  outcome: string
+  gallery: string[]
+}
+
+const img = (seed: string, w = 1600, h = 1600) => `https://picsum.photos/seed/${seed}/${w}/${h}`
+
+// TODO: substitua pelos projetos reais da Secretaria de Tecnologia de Itajaí
+export const projects: Project[] = [
+  {
+    slug: 'citizen-portal',
+    name: 'Citizen Portal',
+    year: '2026',
+    role: 'UX/UI Design, Front-end',
+    team: 'Secretaria de Tecnologia',
+    stack: ['Figma', 'React', 'TypeScript'],
+    cover: img('portal'),
+    summary: 'One entry point for every city service, organized by what citizens need to do.',
+    context: 'TODO: what the service is, who uses it and why it mattered for the city.',
+    problem: 'TODO: the main pain points found in research or support tickets.',
+    process: 'TODO: research, flows, wireframes, usability tests, design system decisions.',
+    outcome: 'TODO: results, metrics, adoption, feedback from citizens or servants.',
+    gallery: [img('portal-1', 1600, 1000), img('portal-2', 1600, 1000)],
+  },
+  {
+    slug: 'scheduling',
+    name: 'Scheduling',
+    year: '2025',
+    role: 'UX/UI Design',
+    team: 'Secretaria de Tecnologia',
+    stack: ['Figma', 'Vue'],
+    cover: img('agenda'),
+    summary: 'Online booking for in-person services, replacing phone calls and queues.',
+    context: 'TODO',
+    problem: 'TODO',
+    process: 'TODO',
+    outcome: 'TODO',
+    gallery: [img('agenda-1', 1600, 1000), img('agenda-2', 1600, 1000)],
+  },
+  {
+    slug: 'design-system',
+    name: 'Design System',
+    year: '2025',
+    role: 'Design System, Front-end',
+    team: 'Secretaria de Tecnologia',
+    stack: ['Figma', 'Storybook', 'React'],
+    cover: img('ds'),
+    summary: 'Shared components and tokens used across the city’s internal and public apps.',
+    context: 'TODO',
+    problem: 'TODO',
+    process: 'TODO',
+    outcome: 'TODO',
+    gallery: [img('ds-1', 1600, 1000), img('ds-2', 1600, 1000)],
+  },
+  {
+    slug: 'internal-dashboard',
+    name: 'Ops Dashboard',
+    year: '2024',
+    role: 'UX/UI Design, Front-end',
+    team: 'Secretaria de Tecnologia',
+    stack: ['Figma', 'React', 'Charts'],
+    cover: img('dash'),
+    summary: 'A dashboard for public servants to follow requests and service levels in real time.',
+    context: 'TODO',
+    problem: 'TODO',
+    process: 'TODO',
+    outcome: 'TODO',
+    gallery: [img('dash-1', 1600, 1000), img('dash-2', 1600, 1000)],
+  },
 ]
 
-export const projects = [
-  { name: 'ORBIT', year: '2026', image: 'https://picsum.photos/seed/orbit/1800/1200', description: 'A dashboard for tracking personal goals, built around a single timeline view.' },
-  { name: 'TIDE', year: '2025', image: 'https://picsum.photos/seed/tide/1800/1200', description: 'Mobile app for planning trips around weather and tides, with offline maps.' },
-  { name: 'ATLAS', year: '2025', image: 'https://picsum.photos/seed/atlas/1800/1200', description: 'Design system and component library shared across three product teams.' },
-  { name: 'PLAIN', year: '2024', image: 'https://picsum.photos/seed/plain/1800/1200', description: 'Marketing site and brand refresh for a small accounting studio.' },
-]
-
-export const awardsIntro = 'A few recognitions collected along the way, for work I am proud of.'
-
-export const awards = [
-  { name: 'Orbit', prize: 'Site of the Day', date: 'Mar 2026' },
-  { name: 'Tide', prize: 'Best Mobile', date: 'Nov 2025' },
-  { name: 'Atlas', prize: 'Honorable Mention', date: 'Jun 2025' },
-  { name: 'Plain', prize: 'Best Design', date: 'Jan 2025' },
-  { name: 'Hackathon X', prize: '1st Place', date: 'Sep 2024' },
-]
+export const footerImage = 'https://picsum.photos/seed/itajai-footer/2400/1400' // TODO

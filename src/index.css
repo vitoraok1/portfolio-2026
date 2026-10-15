@@ -2,20 +2,19 @@
 
 /* Troque a paleta aqui */
 @theme {
-  --color-bg: #ededed;
-  --color-ink: #20242f;
-  --color-muted: #7f7e90;
+  --color-bg: #ffffff;
+  --color-chip: #e3e3e3;
+  --color-ink: #000000;
+  --color-muted: #666666;
   --color-btn: #333333;
-  --font-sans: 'Geist', sans-serif;
+  --color-accent: #ff3300;
+  --font-sans: 'Inter', sans-serif;
+  --font-mono: 'Fragment Mono', monospace;
 }
 
 html { scroll-behavior: smooth; }
-body { background: var(--color-bg); color: var(--color-ink); font-family: var(--font-sans); }
-
-@keyframes marquee { to { transform: translateX(-50%); } }
-.marquee { animation: marquee 20s linear infinite; }
+body { background: var(--color-bg); color: var(--color-ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
 
 @media (prefers-reduced-motion: reduce) {
-  .marquee { animation: none; }
   html { scroll-behavior: auto; }
 }

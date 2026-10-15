@@ -1,5 +1,5 @@
 import { useEffect, useState, type ReactNode } from 'react'
-import { AnimatePresence, motion } from 'motion/react'
+import { motion } from 'motion/react'
 import * as c from './content'
 
 const ease = [0.22, 1, 0.36, 1] as const
@@ -8,7 +8,7 @@ function Reveal({ children, delay = 0, className = '' }: { children: ReactNode; 
   return (
     <motion.div
       className={className}
-      initial={{ opacity: 0, y: 40 }}
+      initial={{ opacity: 0, y: 30 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-10% 0px' }}
       transition={{ duration: 0.9, delay, ease }}
@@ -18,268 +18,286 @@ function Reveal({ children, delay = 0, className = '' }: { children: ReactNode; 
   )
 }
 
-const Label = ({ children, muted = false }: { children: ReactNode; muted?: boolean }) => (
-  <span className={`text-[11px] uppercase tracking-wider ${muted ? 'text-muted' : ''}`}>[ {children} ]</span>
+const Mono = ({ children, className = '' }: { children: ReactNode; className?: string }) => (
+  <span className={`font-mono text-xs uppercase ${className}`}>{children}</span>
 )
 
-const links = [
-  { label: 'SERVICES', href: '#services' },
-  { label: 'WORKS', href: '#works' },
-  { label: 'CONTACT', href: '#contact' },
-]
-
-function NavGrid({ className = '' }: { className?: string }) {
+function Chip({ href, children }: { href: string; children: ReactNode }) {
   return (
-    <nav className={`grid grid-cols-3 border-ink/40 text-[11px] ${className}`}>
-      {links.map((l, i) => (
-        <a key={l.href} href={l.href} className={`py-4 text-center hover:opacity-50 transition-opacity ${i ? 'border-l border-ink/40' : ''}`}>
-          {l.label}
-        </a>
-      ))}
-    </nav>
+    <a href={href} className="group inline-flex items-center gap-3 bg-chip px-4 py-3 font-mono text-xs uppercase hover:bg-ink hover:text-white transition-colors">
+      {children}
+      <span className="size-2 bg-accent group-hover:rotate-45 transition-transform" />
+    </a>
   )
 }
 
-function Hero() {
-  const [i, setI] = useState(0)
-  const next = () => setI(v => (v + 1) % c.slides.length)
-  useEffect(() => {
-    const t = setTimeout(next, 4000)
-    return () => clearTimeout(t)
-  }, [i])
-  const s = c.slides[i]
-
+// Rótulo mono à esquerda, conteúdo à direita — padrão de toda a página
+function Split({ label, children, id }: { label: string; children: ReactNode; id?: string }) {
   return (
-    <header>
-      <NavGrid className="border-b" />
-      <motion.h1
-        className="text-center font-normal leading-[1.05] tracking-[-0.05em] text-[clamp(3rem,15vw,15rem)] py-[2vw] whitespace-nowrap"
-        initial={{ opacity: 0, y: 60 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 1.2, ease }}
-      >
-        {c.name}
-      </motion.h1>
-      <motion.div
-        className="relative overflow-hidden aspect-[4/5] md:aspect-[16/9]"
-        animate={{ backgroundColor: s.color }}
-        initial={{ clipPath: 'inset(0 0 0 100%)' }}
-        whileInView={{ clipPath: 'inset(0 0 0 0%)' }}
-        viewport={{ once: true }}
-        transition={{ duration: 1.2, ease }}
-      >
-        <AnimatePresence mode="popLayout">
-          <motion.img
-            key={s.image}
-            src={s.image}
-            alt={s.title}
-            className="absolute inset-0 size-full object-cover mix-blend-multiply grayscale"
-            initial={{ opacity: 0, scale: 1.08 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 1, ease }}
-          />
-        </AnimatePresence>
-        <div className="absolute right-4 top-1/2 -translate-y-1/2 [writing-mode:vertical-rl] text-white flex gap-3">
-          <Label>{c.year}</Label>
-          <Label>{s.title}</Label>
+    <section id={id} className="px-5 md:px-8 grid md:grid-cols-2 gap-6 scroll-mt-24">
+      <Reveal><Mono>{label}</Mono></Reveal>
+      <div>{children}</div>
+    </section>
+  )
+}
+
+// ponytail: rota por hash (#/work/slug), sem router; troque por react-router se surgirem mais páginas
+function useRoute() {
+  const [hash, setHash] = useState(location.hash)
+  useEffect(() => {
+    const on = () => setHash(location.hash)
+    addEventListener('hashchange', on)
+    return () => removeEventListener('hashchange', on)
+  }, [])
+  const slug = hash.match(/^#\/work\/(.+)$/)?.[1]
+  return c.projects.find(p => p.slug === slug)
+}
+
+function Header() {
+  return (
+    <header className="fixed inset-x-0 top-0 z-50 flex items-center justify-between px-5 md:px-8 py-4 bg-bg/80 backdrop-blur">
+      <a href="#/" className="font-mono text-sm uppercase">{c.name}</a>
+      <nav className="flex items-center gap-5">
+        <div className="hidden sm:flex gap-4">
+          <a href="#/" className="hover:text-accent"><Mono>Index</Mono></a>
+          <a href="#/works" className="hover:text-accent"><Mono>Works</Mono></a>
+          <a href="#/about" className="hover:text-accent"><Mono>About</Mono></a>
         </div>
-        <button onClick={next} aria-label="Next slide" className="absolute right-4 bottom-4 text-white text-3xl hover:translate-x-1 transition-transform">
-          ›
-        </button>
-      </motion.div>
+        <Chip href="#/contact">Get in touch</Chip>
+      </nav>
     </header>
   )
 }
 
-function About() {
+function Hero() {
   return (
-    <section className="px-6 py-24 md:py-40 max-w-3xl mx-auto text-center">
-      <Reveal>
-        <p className="text-2xl md:text-4xl leading-tight tracking-tight">{c.bio}</p>
-      </Reveal>
-      <Reveal delay={0.15} className="mt-10 flex justify-center gap-6">
-        {c.socials.map(s => (
-          <a key={s.label} href={s.href} target="_blank" rel="noreferrer" className="hover:opacity-50 transition-opacity">
-            <Label>{s.label}</Label>
-          </a>
-        ))}
-      </Reveal>
+    <section className="h-svh flex flex-col">
+      <div className="flex-1 flex flex-col md:flex-row md:items-end justify-end md:justify-between gap-6 px-5 md:px-8 pb-10">
+        <motion.h1
+          className="text-[clamp(2rem,4.5vw,3.5rem)] leading-[1.1] tracking-tight font-medium"
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1, ease }}
+        >
+          {c.headline[0]}<br />{c.headline[1]}
+        </motion.h1>
+        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.4, duration: 0.8 }}>
+          <Chip href="#/works">See my work</Chip>
+        </motion.div>
+      </div>
+      <motion.div
+        className="h-[45svh] overflow-hidden"
+        initial={{ clipPath: 'inset(100% 0 0 0)' }}
+        animate={{ clipPath: 'inset(0% 0 0 0)' }}
+        transition={{ duration: 1.4, delay: 0.2, ease }}
+      >
+        <motion.img
+          src={c.heroImage}
+          alt=""
+          className="size-full object-cover"
+          initial={{ scale: 1.2 }}
+          animate={{ scale: 1 }}
+          transition={{ duration: 1.8, delay: 0.2, ease }}
+        />
+      </motion.div>
     </section>
   )
 }
 
-function Services() {
+function ProjectCard({ p, i }: { p: c.Project; i: number }) {
   return (
-    <section id="services" className="px-6 py-24">
-      <Reveal className="text-center text-sm mb-24">Here is how I can help</Reveal>
-      <div className="flex flex-col gap-32">
-        {c.services.map(s => (
-          <div key={s.title} className="relative text-center">
-            {/* letra gigante esmaecida atrás do título */}
-            <motion.span
-              aria-hidden
-              className="absolute inset-x-0 -top-[0.35em] text-[30vw] leading-none text-ink/5 select-none pointer-events-none"
-              initial={{ opacity: 0, scale: 0.8 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 1.2, ease }}
-            >
-              {s.title[0]}
-            </motion.span>
-            <h2 className="relative text-[clamp(3rem,12vw,11rem)] leading-none tracking-[-0.05em] font-normal flex justify-center overflow-hidden">
-              {[...s.title].map((ch, k) => (
-                <motion.span
-                  key={k}
-                  initial={{ y: '100%' }}
-                  whileInView={{ y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.8, delay: k * 0.04, ease }}
-                >
-                  {ch}
-                </motion.span>
-              ))}
-            </h2>
-            <Reveal delay={0.3} className="relative mt-6 flex justify-center gap-3 flex-wrap">
-              {s.tags.map(t => <Label key={t}>{t}</Label>)}
-            </Reveal>
-          </div>
-        ))}
-      </div>
-    </section>
+    <Reveal delay={(i % 2) * 0.1}>
+      <a href={`#/work/${p.slug}`} className="group block">
+        <div className="overflow-hidden aspect-square bg-chip">
+          <img src={p.cover} alt={p.name} loading="lazy" className="size-full object-cover group-hover:scale-105 transition-transform duration-700" />
+        </div>
+        <div className="flex justify-between mt-3 text-sm">
+          <span>{i + 1}</span>
+          <Mono className="group-hover:-translate-x-1 group-hover:text-accent transition">{p.name}</Mono>
+        </div>
+      </a>
+    </Reveal>
   )
 }
 
-function Marquee() {
-  const items = Array.from({ length: 8 })
+function Home() {
   return (
-    <div className="border-y border-ink/60 overflow-hidden py-4 md:py-6 mt-24">
-      <div className="marquee flex w-max">
-        {items.map((_, k) => (
-          <span key={k} className="flex items-center text-[clamp(3rem,8vw,7rem)] leading-none tracking-[-0.04em] whitespace-nowrap" aria-hidden={k > 0}>
-            Works<span className="mx-[0.6em] font-light">✱</span>
-          </span>
-        ))}
-      </div>
-    </div>
-  )
-}
-
-function Works() {
-  return (
-    <section id="works" className="flex flex-col gap-24 md:gap-40 py-24">
-      {c.projects.map((p, k) => (
-        <article key={p.name} className={`w-[92%] md:w-[90%] ${k % 2 ? 'ml-auto' : ''}`}>
-          <motion.div
-            className="overflow-hidden"
-            initial={{ opacity: 0.2 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true, margin: '-20% 0px' }}
-            transition={{ duration: 1.2, ease }}
-          >
-            <motion.img
-              src={p.image}
-              alt={p.name}
-              loading="lazy"
-              className="w-full aspect-[3/2] object-cover"
-              initial={{ scale: 1.15 }}
-              whileInView={{ scale: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 1.6, ease }}
-            />
-          </motion.div>
-          <Reveal className="px-6 md:px-0 mt-6 grid md:grid-cols-2 gap-4">
-            <p className="text-muted max-w-md text-sm leading-relaxed md:order-1 order-2">{p.description}</p>
-            <div className="flex gap-3 md:justify-end md:order-2 order-1">
-              <Label>{p.name}</Label>
-              <Label muted>{p.year}</Label>
-            </div>
+    <>
+      <Hero />
+      <div className="py-32 md:py-48 flex flex-col gap-32 md:gap-48">
+        <Split label="About" id="about">
+          <Reveal>
+            <p className="text-xl md:text-2xl leading-snug max-w-xl">{c.about}</p>
           </Reveal>
-        </article>
-      ))}
-    </section>
-  )
-}
+          <Reveal delay={0.1} className="mt-10"><Chip href="#/contact">Read more</Chip></Reveal>
+        </Split>
 
-function Awards() {
-  return (
-    <section className="px-6 md:px-16 py-24 md:py-40">
-      <Reveal>
-        <h2 className="text-[clamp(3rem,10vw,9rem)] leading-none tracking-[-0.05em] font-normal">Awards</h2>
-        <p className="mt-6 max-w-md text-muted">{c.awardsIntro}</p>
-      </Reveal>
-      <ul className="mt-16 border-t border-ink/40">
-        {c.awards.map((a, k) => (
-          <motion.li
-            key={a.name + a.date}
-            className="flex flex-wrap justify-between gap-2 py-5 border-b border-ink/40"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: k * 0.05, ease }}
-          >
-            <span className="text-lg">{a.name}</span>
-            <span className="flex gap-3">
-              <Label>{a.prize}</Label>
-              <Label>{a.date}</Label>
-            </span>
-          </motion.li>
-        ))}
-      </ul>
-    </section>
+        <div id="works" className="scroll-mt-24">
+          <Split label="Featured works">
+            <Reveal><p className="text-xl md:text-2xl leading-snug max-w-xl">{c.worksIntro}</p></Reveal>
+          </Split>
+          <div className="px-5 md:px-8 mt-16 grid md:grid-cols-2 gap-x-5 gap-y-12">
+            {c.projects.map((p, i) => <ProjectCard key={p.slug} p={p} i={i} />)}
+          </div>
+          <div className="px-5 md:px-8 mt-16 flex items-center gap-5">
+            <Chip href="#/works">View all</Chip>
+            <span className="flex-1 h-px bg-ink/30" />
+          </div>
+        </div>
+
+        <Contact />
+      </div>
+    </>
   )
 }
 
 function Contact() {
-  const field = 'w-full bg-transparent border border-ink/30 px-4 py-3 outline-none focus:border-ink transition-colors'
+  const field = 'w-full bg-chip px-4 py-3 font-mono text-xs outline-none focus:ring-1 focus:ring-ink placeholder:text-muted'
+  const label = 'flex flex-col gap-2'
   return (
-    <section id="contact" className="px-6 py-24 md:py-40 border-b border-ink/40">
-      <Reveal className="text-center">
-        <p className="text-muted">Have an idea?</p>
-        <h2 className="text-[clamp(3rem,10vw,9rem)] leading-none tracking-[-0.05em] font-normal">Let’s talk!</h2>
+    <Split label="Let's get in touch" id="contact">
+      <Reveal>
+        <h2 className="text-xl md:text-2xl leading-snug">Got a project in mind?<br />Let’s build it together.</h2>
       </Reveal>
       {/* ponytail: mailto abre o cliente de email; troque por Formspree se quiser envio direto */}
-      <Reveal delay={0.15}>
-        <form action={`mailto:${c.email}`} method="post" encType="text/plain" className="mt-16 max-w-3xl mx-auto flex flex-col gap-4">
-          <div className="grid md:grid-cols-2 gap-4">
-            <input name="name" placeholder="Name" required className={field} />
-            <input name="email" type="email" placeholder="Email" required className={field} />
-          </div>
-          <textarea name="message" placeholder="Message" rows={6} required className={field} />
-          <button className="bg-btn text-white text-[11px] py-4 hover:opacity-85 transition-opacity">SEND</button>
+      <Reveal delay={0.1}>
+        <form action={`mailto:${c.email}`} method="post" encType="text/plain" className="mt-10 flex flex-col gap-5">
+          <label className={label}><Mono>Name</Mono><input name="name" required placeholder="Your name" className={field} /></label>
+          <label className={label}><Mono>Email</Mono><input name="email" type="email" required placeholder="you@email.com" className={field} /></label>
+          <label className={label}><Mono>Message</Mono><textarea name="message" rows={5} required placeholder="Tell me about your project" className={field} /></label>
+          <button className="bg-btn text-white py-3 font-mono text-xs uppercase hover:bg-accent transition-colors">Submit</button>
         </form>
       </Reveal>
-    </section>
+    </Split>
+  )
+}
+
+function CaseStudy({ p }: { p: c.Project }) {
+  const i = c.projects.indexOf(p)
+  const next = c.projects[(i + 1) % c.projects.length]
+  const meta = [
+    ['Role', p.role],
+    ['Year', p.year],
+    ['Team', p.team],
+    ['Stack', p.stack.join(', ')],
+  ]
+  const sections = [
+    ['Context', p.context],
+    ['Problem', p.problem],
+    ['Process', p.process],
+    ['Outcome', p.outcome],
+  ]
+  return (
+    <article className="pt-32 pb-32 md:pb-48">
+      <div className="px-5 md:px-8">
+        <a href="#/works" className="hover:text-accent"><Mono>← Back</Mono></a>
+        <motion.h1
+          className="mt-10 text-[clamp(2.5rem,7vw,6rem)] leading-none tracking-tight font-medium"
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1, ease }}
+        >
+          {p.name}
+        </motion.h1>
+        <p className="mt-6 text-xl md:text-2xl leading-snug max-w-2xl">{p.summary}</p>
+        <dl className="mt-12 grid grid-cols-2 md:grid-cols-4 gap-6 border-t border-ink/20 pt-6">
+          {meta.map(([k, v]) => (
+            <div key={k}>
+              <dt><Mono className="text-muted">{k}</Mono></dt>
+              <dd className="mt-1 text-sm">{v}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+
+      <motion.img
+        src={p.cover}
+        alt={p.name}
+        className="mt-16 w-full h-[70svh] object-cover"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 1.2, delay: 0.3 }}
+      />
+
+      <div className="mt-32 flex flex-col gap-24">
+        {sections.map(([k, v]) => (
+          <Split key={k} label={k}>
+            <Reveal><p className="text-lg md:text-xl leading-relaxed max-w-xl">{v}</p></Reveal>
+          </Split>
+        ))}
+      </div>
+
+      <div className="mt-32 px-5 md:px-8 flex flex-col gap-5">
+        {p.gallery.map(src => (
+          <Reveal key={src}><img src={src} alt="" loading="lazy" className="w-full" /></Reveal>
+        ))}
+      </div>
+
+      <a href={`#/work/${next.slug}`} className="group mt-32 mx-5 md:mx-8 flex items-end justify-between border-t border-ink/20 pt-6">
+        <div>
+          <Mono className="text-muted">Next project</Mono>
+          <div className="text-[clamp(2rem,5vw,4rem)] leading-none tracking-tight font-medium group-hover:text-accent transition-colors">{next.name}</div>
+        </div>
+        <span className="text-4xl group-hover:translate-x-2 transition-transform">→</span>
+      </a>
+    </article>
   )
 }
 
 function Footer() {
+  const cols = [
+    { title: 'Links', items: [['Index', '#/'], ['Works', '#/works'], ['About', '#/about'], ['Contact', '#/contact']] },
+    { title: 'Social', items: c.socials.map(s => [s.label, s.href]) },
+    { title: 'Contact', items: [[c.email, `mailto:${c.email}`], [c.location, '']] },
+  ]
   return (
-    <footer>
-      <Reveal className="text-center py-24">
-        <div className="text-5xl font-light mb-6">✱</div>
-        <div className="text-[clamp(2.5rem,8vw,7rem)] leading-none tracking-[-0.05em]">{c.name}</div>
+    <footer className="relative overflow-hidden bg-accent text-white min-h-svh flex flex-col justify-between px-5 md:px-8 py-10">
+      <img src={c.footerImage} alt="" className="absolute inset-0 size-full object-cover mix-blend-multiply grayscale opacity-80" />
+      <Reveal className="relative">
+        <div className="font-mono uppercase text-[clamp(2.5rem,7vw,6rem)] leading-none">{c.name}</div>
       </Reveal>
-      <NavGrid className="border-t" />
-      <div className="grid grid-cols-3 border-t border-ink/40 text-center">
-        <a href={`mailto:${c.email}`} className="py-4 hover:opacity-50"><Label>HELLO</Label></a>
-        <a href={`mailto:${c.email}`} className="py-4 border-l border-ink/40 hover:opacity-50"><Label>@</Label></a>
-        <span className="py-4 border-l border-ink/40 flex justify-center gap-2"><Label>©</Label><Label>{c.year}</Label></span>
+      <div className="relative grid grid-cols-2 md:grid-cols-3 gap-8">
+        {cols.map(col => (
+          <div key={col.title} className="flex flex-col gap-1">
+            <Mono className="mb-3">{col.title}</Mono>
+            {col.items.map(([label, href]) =>
+              href ? (
+                <a key={label} href={href} className="hover:opacity-60" {...(href.startsWith('http') && { target: '_blank', rel: 'noreferrer' })}>
+                  <Mono>{label}</Mono>
+                </a>
+              ) : <Mono key={label}>{label}</Mono>,
+            )}
+          </div>
+        ))}
+      </div>
+      <div className="relative flex justify-between">
+        <Mono>© {c.year} {c.name}</Mono>
+        <Mono>All rights reserved</Mono>
       </div>
     </footer>
   )
 }
 
 export default function App() {
+  const project = useRoute()
+
+  // Âncoras da home (#/works, #/about, #/contact) e topo ao abrir um case
+  useEffect(() => {
+    const onHash = () => {
+      const id = location.hash.replace('#/', '')
+      if (project) return scrollTo({ top: 0, behavior: 'instant' })
+      const el = id && document.getElementById(id)
+      el ? el.scrollIntoView() : scrollTo({ top: 0, behavior: 'instant' })
+    }
+    onHash()
+    addEventListener('hashchange', onHash)
+    return () => removeEventListener('hashchange', onHash)
+  }, [project])
+
   return (
     <>
-      <Hero />
-      <About />
-      <Services />
-      <Marquee />
-      <Works />
-      <Awards />
-      <Contact />
+      <Header />
+      <main>{project ? <CaseStudy key={project.slug} p={project} /> : <Home />}</main>
       <Footer />
     </>
   )
