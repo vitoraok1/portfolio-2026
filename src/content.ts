@@ -31,7 +31,6 @@ export type Project = {
   disciplines: string[]
   cover: string
   video?: string
-  poster?: string
   liveUrl?: string
   summary: string
   intro: string
@@ -49,9 +48,8 @@ export const projects: Project[] = [
     role: 'Visual Identity, UI Design',
     team: 'Secretaria de Tecnologia de Itajaí',
     disciplines: ['Identity', 'UI'],
-    cover: setec('01-logo'),
+    cover: setec('00-cover'),
     video: '/projects/setec-portal/video.mp4',
-    poster: '/projects/setec-portal/poster.jpg',
     liveUrl: 'https://setec.itajai.sc.gov.br/',
     summary: 'A new visual identity and website for Itajaí’s Secretariat of Technology.',
     // TODO: revisar os textos abaixo

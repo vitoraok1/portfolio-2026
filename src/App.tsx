@@ -190,7 +190,6 @@ function CaseStudy({ p }: { p: c.Project }) {
     ['Team', p.team],
     ['Disciplines', p.disciplines.join(', ')],
   ]
-  const media = 'mt-16 w-full h-[70svh] object-cover'
   return (
     <article className="pt-32 pb-32 md:pb-48">
       <div className="px-5 md:px-8">
@@ -221,18 +220,7 @@ function CaseStudy({ p }: { p: c.Project }) {
         )}
       </div>
 
-      <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1.2, delay: 0.3 }}>
-        {p.video ? (
-          // vídeo vertical (4:5): centralizado numa faixa escura, sem cortar
-          <div className="mt-16 bg-[#030324] flex justify-center">
-            <video src={p.video} poster={p.poster ?? p.cover} muted loop playsInline autoPlay={!reducedMotion()} controls={reducedMotion()} className="h-[85svh] max-w-full object-contain" />
-          </div>
-        ) : (
-          <img src={p.cover} alt={p.name} className={media} />
-        )}
-      </motion.div>
-
-      <div className="mt-32 flex flex-col gap-24 md:gap-32">
+      <div className="mt-24 md:mt-32 flex flex-col gap-24 md:gap-32">
         <Split label="Overview">
           <Reveal><p className="text-lg md:text-xl leading-relaxed max-w-xl">{p.intro}</p></Reveal>
         </Split>
