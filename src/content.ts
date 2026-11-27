@@ -56,7 +56,7 @@ export const projects: Project[] = [
     chapters: [
       {
         title: 'Brand system',
-        text: 'A square symbol made of four colored blocks gives SIGIC its mark. Each module gets its own symbol and the same heavy wordmark: three colored dots for SGO, a house sheltering a family for SGA, rising bars for SGD. Every logo has light and dark versions and a staging variant.',
+        text: 'A square symbol made of four colored blocks gives SIGIC its mark. Each module gets its own symbol and the same heavy wordmark: three colored dots for SGO, a house sheltering a family for SGA, rising bars for SGD. Every logo has light and dark versions.',
         images: [sigic('01-brand-sigic'), sigic('02-brand-sgo'), sigic('03-brand-sga'), sigic('04-brand-sgd'), sigic('05-brand-board')],
       },
       {
