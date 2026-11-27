@@ -37,7 +37,6 @@ export type Project = {
   chapters: Chapter[]
 }
 
-const img = (seed: string, w = 1600, h = 1600) => `https://picsum.photos/seed/${seed}/${w}/${h}`
 const setec = (f: string) => `/projects/setec-portal/${f}.jpg`
 const sigic = (f: string) => `/projects/sigic/${f}.jpg`
 
@@ -133,18 +132,6 @@ export const projects: Project[] = [
       },
     ],
   },
-  // TODO: substitua pelos projetos reais da Secretaria de Tecnologia de Itajaí
-  ...[
-    { slug: 'scheduling', name: 'Scheduling', year: '2025', role: 'UX/UI Design', disciplines: ['UX', 'UI'], seed: 'agenda', summary: 'Online booking for in-person services, replacing phone calls and queues.' },
-    { slug: 'design-system', name: 'Design System', year: '2025', role: 'Design System, Front-end', disciplines: ['UI', 'Front-end'], seed: 'ds', summary: 'Shared components and tokens used across the city’s internal and public apps.' },
-    { slug: 'internal-dashboard', name: 'Ops Dashboard', year: '2024', role: 'UX/UI Design, Front-end', disciplines: ['UX', 'UI', 'Front-end'], seed: 'dash', summary: 'A dashboard for public servants to follow requests and service levels in real time.' },
-  ].map(({ seed, ...p }) => ({
-    ...p,
-    team: 'Secretaria de Tecnologia',
-    cover: img(seed),
-    intro: 'TODO: context, problem and your role.',
-    chapters: [{ title: 'Process', text: 'TODO', images: [img(`${seed}-1`, 1600, 1000), img(`${seed}-2`, 1600, 1000)] }],
-  })),
 ]
 
 export const footerImage = 'https://picsum.photos/seed/itajai-footer/2400/1400' // TODO
