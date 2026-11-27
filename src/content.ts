@@ -39,8 +39,58 @@ export type Project = {
 
 const img = (seed: string, w = 1600, h = 1600) => `https://picsum.photos/seed/${seed}/${w}/${h}`
 const setec = (f: string) => `/projects/setec-portal/${f}.jpg`
+const sigic = (f: string) => `/projects/sigic/${f}.jpg`
 
 export const projects: Project[] = [
+  {
+    slug: 'sigic',
+    name: 'SIGIC',
+    year: '2025–2026',
+    role: 'Visual Identity, UX/UI Design',
+    team: 'Secretaria de Tecnologia de Itajaí, with Defesa Civil de Itajaí',
+    disciplines: ['Identity', 'UX', 'UI'],
+    cover: sigic('00-cover'),
+    summary: 'One platform for Itajaí’s disaster response: occurrences, shelters and documents.',
+    intro:
+      'During floods and landslides, Itajaí’s Civil Defense handles emergency calls, shelters and technical reports in separate tools. SIGIC brings them into one integrated system with three modules. I designed the visual identity of SIGIC and its modules, and all of the screens and flows, from the occurrence list to shelter check-in on a phone.',
+    chapters: [
+      {
+        title: 'Brand system',
+        text: 'A square symbol made of four colored blocks gives SIGIC its mark. Each module gets its own symbol and the same heavy wordmark: three colored dots for SGO, a house sheltering a family for SGA, rising bars for SGD. Every logo has light and dark versions and a staging variant.',
+        images: [sigic('01-brand-sigic'), sigic('02-brand-sgo'), sigic('03-brand-sga'), sigic('04-brand-sgd'), sigic('05-brand-board')],
+      },
+      {
+        title: 'One platform, three modules',
+        text: 'A shared sidebar, header and dashboard tie the modules together. The dashboard shows active occurrences, sheltered people, available beds and pending documents, with a map of incidents and shelter occupancy. Users switch the active city and disaster from the same menu.',
+        images: [sigic('06-platform-dashboard'), sigic('07-platform-dashboard-full'), sigic('08-platform-mobile')],
+      },
+      {
+        title: 'SGO: Occurrences',
+        text: 'I redesigned the existing occurrence system, starting from its list. Rows now expand to show the reason for priority, the status of each support agency and notes, with clearer columns and notification icons. The registration form checks for duplicate records, and a monitoring board groups occurrences into columns by status.',
+        images: [sigic('09-sgo-before'), sigic('10-sgo-after'), sigic('11-sgo-painel'), sigic('12-sgo-detalhe'), sigic('13-sgo-duplicidade'), sigic('14-sgo-mobile')],
+      },
+      {
+        title: 'SGA: Shelters',
+        text: 'SGA is built for phones and tablets at the shelter door, with a dark mode. Staff check families in and out, register each family member, and record pets, including animals without a tutor and a signed responsibility term. Each shelter shows its occupancy and the number of families at a glance.',
+        images: [sigic('15-sga-tablet'), sigic('16-sga-cadastro'), sigic('17-sga-checkout-animais'), sigic('18-sga-dark-mode'), sigic('19-sga-banner')],
+      },
+      {
+        title: 'SGD: Documents',
+        text: 'SGD organizes Civil Defense requests, inspections and technical documents. Requests are cards with priority, status and deadline, and each one keeps its notes, files, external lookups and status history. Documents are created from configurable types and sections, with attachments, signatures and print settings.',
+        images: [sigic('20-sgd-lista'), sigic('21-sgd-nova-demanda'), sigic('22-sgd-agenda'), sigic('23-sgd-documentos')],
+      },
+      {
+        title: 'Landing & onboarding',
+        text: 'A public landing page introduces SIGIC to the teams that use it. It presents the three modules and follows a case from start to end: occurrence logged, family sheltered, inspection and report, follow-up. A contact form handles access requests and questions.',
+        images: [sigic('24-landing-desktop'), sigic('25-landing-mobile'), sigic('26-onboarding-termos'), sigic('27-onboarding-cadastro')],
+      },
+      {
+        title: 'Outcome',
+        text: 'SIGIC gives the Civil Defense a single brand and a single interface for the whole response, from the first call to the final report. The modules share patterns and components, so teams moving between them don’t have to learn a new tool. (Space reserved for metrics once the system is in use.)',
+        images: [],
+      },
+    ],
+  },
   {
     slug: 'setec-portal',
     name: 'SETEC Portal',
