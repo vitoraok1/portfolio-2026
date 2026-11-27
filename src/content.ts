@@ -56,32 +56,32 @@ export const projects: Project[] = [
       {
         title: 'Brand system',
         text: 'A square symbol made of four colored blocks gives SIGIC its mark. Each module gets its own symbol and the same heavy wordmark: three colored dots for SGO, a house sheltering a family for SGA, rising bars for SGD. Every logo has light and dark versions.',
-        images: [sigic('01-brand-sigic'), sigic('02-brand-sgo'), sigic('03-brand-sga'), sigic('04-brand-sgd'), sigic('05-brand-board')],
+        images: [sigic('01-brand-sigic'), sigic('02-brand-sgo'), sigic('03-brand-sga'), sigic('04-brand-sgd')],
       },
       {
         title: 'One platform, three modules',
         text: 'A shared sidebar, header and dashboard tie the modules together. The dashboard shows active occurrences, sheltered people, available beds and pending documents, with a map of incidents and shelter occupancy. Users switch the active city and disaster from the same menu.',
-        images: [sigic('06-platform-dashboard'), sigic('07-platform-dashboard-full'), sigic('08-platform-mobile')],
+        images: [sigic('05-platform-dashboard'), sigic('06-platform-dashboard-full'), sigic('07-platform-mobile')],
       },
       {
         title: 'SGO: Occurrences',
         text: 'I redesigned the existing occurrence system, starting from its list. Rows now expand to show the reason for priority, the status of each support agency and notes, with clearer columns and notification icons. The registration form checks for duplicate records, and a monitoring board groups occurrences into columns by status.',
-        images: [sigic('09-sgo-before'), sigic('10-sgo-after'), sigic('11-sgo-painel'), sigic('12-sgo-detalhe'), sigic('13-sgo-duplicidade'), sigic('14-sgo-mobile')],
+        images: [sigic('08-sgo-before'), sigic('09-sgo-after'), sigic('10-sgo-painel'), sigic('11-sgo-detalhe'), sigic('12-sgo-duplicidade'), sigic('13-sgo-mobile')],
       },
       {
         title: 'SGA: Shelters',
-        text: 'SGA is built for phones and tablets at the shelter door, with a dark mode. Staff check families in and out, register each family member, and record pets, including animals without a tutor and a signed responsibility term. Each shelter shows its occupancy and the number of families at a glance.',
-        images: [sigic('15-sga-tablet'), sigic('16-sga-cadastro'), sigic('17-sga-checkout-animais'), sigic('18-sga-dark-mode'), sigic('19-sga-banner')],
+        text: 'SGA is built for phones and tablets at the shelter door. Staff check families in and out, register each family member, and record pets, including animals without a tutor and a signed responsibility term. Each shelter shows its occupancy and the number of families at a glance.',
+        images: [sigic('14-sga-tablet'), sigic('15-sga-cadastro'), sigic('16-sga-checkout-animais'), sigic('17-sga-banner')],
       },
       {
         title: 'SGD: Documents',
         text: 'SGD organizes Civil Defense requests, inspections and technical documents. Requests are cards with priority, status and deadline, and each one keeps its notes, files, external lookups and status history. Documents are created from configurable types and sections, with attachments, signatures and print settings.',
-        images: [sigic('20-sgd-lista'), sigic('21-sgd-nova-demanda'), sigic('22-sgd-agenda'), sigic('23-sgd-documentos')],
+        images: [sigic('18-sgd-lista'), sigic('19-sgd-nova-demanda'), sigic('20-sgd-agenda'), sigic('21-sgd-documentos')],
       },
       {
         title: 'Landing & onboarding',
         text: 'A public landing page introduces SIGIC to the teams that use it. It presents the three modules and follows a case from start to end: occurrence logged, family sheltered, inspection and report, follow-up. A contact form handles access requests and questions.',
-        images: [sigic('24-landing-desktop'), sigic('25-landing-mobile'), sigic('26-onboarding-termos'), sigic('27-onboarding-cadastro')],
+        images: [sigic('22-landing-desktop'), sigic('23-landing-mobile'), sigic('24-onboarding-termos'), sigic('25-onboarding-cadastro')],
       },
       {
         title: 'Outcome',
