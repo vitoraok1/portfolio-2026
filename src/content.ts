@@ -127,12 +127,12 @@ export const projects: Project[] = [
       },
       {
         title: 'Building it',
-        text: 'I built the front-end in React with a small set of shared components: a Stepper for every multi-step flow, a DatePicker for the cycle schedule, a Tiptap rich-text editor so administrators can edit the rules, the privacy terms and the homepage notice, and drag-and-drop ordering with dnd-kit for documents and evidence. Both panels have a light and a dark theme.',
+        text: 'Together with another front-end developer, I built the React front end on a small set of shared components: a Stepper for every multi-step flow, a DatePicker for the cycle schedule, a Tiptap rich-text editor so administrators can edit the rules, the privacy terms and the homepage notice, and drag-and-drop ordering with dnd-kit for documents and evidence. Both panels have a light and a dark theme.',
         images: [reconhece('19-rich-text-editor'), reconhece('20-document-ordering'), reconhece('21-dark-theme')],
       },
       {
         title: 'Outcome',
-        text: 'Itajaí Reconhece puts the whole cycle on one platform for organizations and the committee. Organizations can follow their application from start to finish and know what to fix, and the committee reviews documents, scores evidence and publishes results in the same place. (Space reserved for metrics once the first full cycle closes.)',
+        text: 'Itajaí Reconhece puts the whole cycle on one platform for organizations and the committee. Organizations can follow their application from start to finish and know what to fix, and the committee reviews documents, scores evidence and publishes results in the same place.',
         images: [],
       },
     ],
