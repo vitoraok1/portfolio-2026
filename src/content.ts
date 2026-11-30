@@ -39,6 +39,7 @@ export type Project = {
 
 const setec = (f: string) => `/projects/setec-portal/${f}.jpg`
 const sigic = (f: string) => `/projects/sigic/${f}.jpg`
+const reconhece = (f: string) => `/projects/itajai-reconhece/${f}.jpg`
 
 export const projects: Project[] = [
   {
@@ -86,6 +87,52 @@ export const projects: Project[] = [
       {
         title: 'Outcome',
         text: 'SIGIC gives the Civil Defense a single brand and a single interface for the whole response, from the first call to the final report. The modules share patterns and components, so teams moving between them don’t have to learn a new tool. (Space reserved for metrics once the system is in use.)',
+        images: [],
+      },
+    ],
+  },
+  {
+    slug: 'itajai-reconhece',
+    name: 'Itajaí Reconhece',
+    year: '2026',
+    role: 'UX/UI Design, Front-end',
+    team: 'Secretaria de Tecnologia de Itajaí',
+    disciplines: ['UX', 'UI', 'Front-end'],
+    cover: reconhece('00-cover'),
+    video: '/projects/itajai-reconhece/video.mp4',
+    liveUrl: 'https://reconhece.itajai.sc.gov.br/',
+    summary: 'A city program that recognizes companies and civil society organizations, from sign-up to the award ceremony.',
+    intro:
+      'Itajaí Reconhece is the city’s yearly program to recognize companies and civil society organizations (OSCs) for their social, economic and environmental practices. An organization signs up with its CNPJ, accepts the rules and sends its documents. A committee checks eligibility, then the organization submits evidence of its practices, evaluators score it, there is a window for appeals, and the results lead to an award ceremony. I redesigned the landing page and designed every screen of the system, for both the organization panel and the committee panel. I also built a large part of the front-end and its integration with the API, working with another front-end developer who built the rest.',
+    chapters: [
+      {
+        title: 'Landing redesign',
+        text: 'The program used to be called Selo Social, and the new name needed a new front door. The landing page explains who can take part, shows the program’s impact and its link to the UN Sustainable Development Goals, and brings the most common questions to the first page, with a search split by profile. A public awards page lists the recognized organizations each year.',
+        images: [reconhece('01-landing-hero'), reconhece('02-landing-impact'), reconhece('03-landing-faq'), reconhece('04-landing-mobile'), reconhece('05-awards-public')],
+      },
+      {
+        title: 'Organization journey',
+        text: 'Sign-up and application are broken into short steps with a stepper, so a long bureaucratic process feels like a checklist. The organization picks its type, accepts the rules and attaches each required document. Its panel then shows where it stands in the cycle, which documents were approved, and exactly what the committee asked to fix, with a button to resend the file.',
+        images: [reconhece('06-signup-type'), reconhece('07-application-rules'), reconhece('08-application-documents'), reconhece('09-org-panel'), reconhece('10-org-evidence')],
+      },
+      {
+        title: 'Committee panel',
+        text: 'The committee works from a queue. During eligibility, each organization expands into its list of documents, where a reviewer approves a file or flags an issue with a comment. During evaluation, each evaluator sees the organizations assigned to them and scores the evidence by category. Administrators set up the cycle’s dates and documents, and manage the list of awarded organizations.',
+        images: [reconhece('11-committee-eligibility'), reconhece('12-committee-queue'), reconhece('13-committee-evaluation'), reconhece('14-cycle-settings'), reconhece('15-committee-awarded')],
+      },
+      {
+        title: 'The full cycle',
+        text: 'Every year runs through the same stages: applications, eligibility, evidence, evaluation, appeals, results and the award ceremony. Both panels share one timeline, so organizations and the committee always know which stage is open and when it closes. Each stage changes what the organization sees, from a document checklist to a preview of its score, the option to appeal, and the official result with the goals it was recognized for.',
+        images: [reconhece('16-cycle-stages'), reconhece('17-result'), reconhece('18-appeal')],
+      },
+      {
+        title: 'Building it',
+        text: 'I built the front-end in React with a small set of shared components: a Stepper for every multi-step flow, a DatePicker for the cycle schedule, a Tiptap rich-text editor so administrators can edit the rules, the privacy terms and the homepage notice, and drag-and-drop ordering with dnd-kit for documents and evidence. Both panels have a light and a dark theme.',
+        images: [reconhece('19-rich-text-editor'), reconhece('20-document-ordering'), reconhece('21-dark-theme')],
+      },
+      {
+        title: 'Outcome',
+        text: 'Itajaí Reconhece puts the whole cycle on one platform for organizations and the committee. Organizations can follow their application from start to finish and know what to fix, and the committee reviews documents, scores evidence and publishes results in the same place. (Space reserved for metrics once the first full cycle closes.)',
         images: [],
       },
     ],
