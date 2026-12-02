@@ -42,6 +42,7 @@ export type Project = {
 const setec = (f: string) => `/projects/setec-portal/${f}.jpg`
 const sigic = (f: string) => `/projects/sigic/${f}.jpg`
 const reconhece = (f: string) => `/projects/itajai-reconhece/${f}.jpg`
+const itajai360 = (f: string) => `/projects/itajai-360/${f}.jpg`
 
 export const projects: Project[] = [
   {
@@ -139,6 +140,47 @@ export const projects: Project[] = [
       {
         title: 'Outcome',
         text: 'Itajaí Reconhece puts the whole cycle on one platform for organizations and the committee. Organizations can follow their application from start to finish and know what to fix, and the committee reviews documents, scores evidence and publishes results in the same place.',
+        images: [],
+      },
+    ],
+  },
+  {
+    slug: 'itajai-360',
+    name: 'Itajaí 360',
+    year: '2026',
+    role: 'Landing Page Development, Hero Video',
+    team: 'Secretaria de Tecnologia de Itajaí, Secretaria de Desenvolvimento Urbano e Habitação, with OSPA Place',
+    disciplines: ['Front-end', 'Motion'],
+    cover: itajai360('00-cover'),
+    video: '/projects/itajai-360/video.mp4',
+    liveUrl: 'https://360.itajai.sc.gov.br/',
+    summary: 'Public landing page and hero motion video introducing Itajaí’s urban intelligence platform.',
+    intro:
+      'Itajaí 360 is the first municipal platform of its kind in Santa Catarina, digitizing the city’s Master Plan and urban zoning laws so architects, developers and citizens can check any lot’s building potential in minutes. The interactive map, simulator and AI assistant were built by partner govtech OSPA Place, and the visual identity was created by an external agency. My scope was building the public landing page in React and Tailwind and producing the aerial hero video.',
+    chapters: [
+      {
+        title: 'Landing page',
+        text: 'Designed as a clear, fast entry point before users jump into the map platform. The page opens with a full-bleed aerial view of Itajaí, explains the platform’s core value in three quick metrics, breaks down the four main capabilities (interactive zoning map, building-potential simulator, AI legislation assistant and PDF feasibility studies), and walks through the three-step workflow on both desktop and mobile.',
+        images: [
+          itajai360('01-landing-hero'),
+          itajai360('02-landing-about'),
+          itajai360('03-landing-features'),
+          itajai360('04-landing-partnership'),
+        ],
+      },
+      {
+        title: 'Hero video',
+        text: 'I edited and graded the looping hero video from aerial footage of Itajaí, paced to sit quietly behind the headline and call to action without competing for attention. The video ships with a lightweight poster frame and progressive encoding so the hero renders immediately even on slower connections.',
+        images: ['/projects/itajai-360/hero-video.mp4'],
+      },
+      {
+        title: 'Build',
+        text: 'Built with React 19, Vite and Tailwind v4 as a lightweight static landing page. Sections animate in on scroll while respecting reduced-motion preferences, the hero swaps cleanly between desktop and mobile crops, and the partnership band pairs the City Hall building photo with an indigo gradient scrim that keeps text legible across breakpoints.',
+        images: [],
+      },
+      {
+        title: 'Outcome',
+        text: 'The landing page gives citizens, architects and investors a direct front door to Itajaí 360 and sets clear expectations before entering the platform. Platform engineering (map, simulator and AI assistant) by OSPA Place; brand identity and institutional YouTube videos by external agency.',
         images: [],
       },
     ],

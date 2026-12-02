@@ -240,7 +240,22 @@ function CaseStudy({ p }: { p: c.Project }) {
             {ch.images.length > 0 && (
               <div className={`mt-12 px-5 md:px-8 grid gap-5 ${ch.images.length > 1 ? 'md:grid-cols-2' : ''}`}>
                 {ch.images.map(src => (
-                  <Reveal key={src}><img src={src} alt={`${p.name} — ${ch.title}`} loading="lazy" className="w-full bg-chip" /></Reveal>
+                  <Reveal key={src}>
+                    {src.endsWith('.mp4') ? (
+                      <video
+                        src={src}
+                        poster={src.replace(/hero-video\.mp4$/, 'hero-poster.jpg')}
+                        autoPlay={!reducedMotion()}
+                        muted
+                        loop
+                        playsInline
+                        controls
+                        className="w-full bg-chip"
+                      />
+                    ) : (
+                      <img src={src} alt={`${p.name} — ${ch.title}`} loading="lazy" className="w-full bg-chip" />
+                    )}
+                  </Reveal>
                 ))}
               </div>
             )}
