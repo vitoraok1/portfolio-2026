@@ -1,6 +1,7 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { motion } from 'motion/react'
 import * as c from './content'
+import { CaseEmbed } from './CaseVisuals'
 
 const ease = [0.22, 1, 0.36, 1] as const
 
@@ -229,11 +230,20 @@ function CaseStudy({ p }: { p: c.Project }) {
             <Split label={ch.title}>
               <Reveal><p className="text-lg md:text-xl leading-relaxed max-w-xl">{ch.text}</p></Reveal>
             </Split>
-            <div className={`mt-12 px-5 md:px-8 grid gap-5 ${ch.images.length > 1 ? 'md:grid-cols-2' : ''}`}>
-              {ch.images.map(src => (
-                <Reveal key={src}><img src={src} alt={`${p.name} — ${ch.title}`} loading="lazy" className="w-full bg-chip" /></Reveal>
-              ))}
-            </div>
+            {ch.embeds && ch.embeds.length > 0 && (
+              <div className="mt-12 px-5 md:px-8 flex flex-col gap-6">
+                {ch.embeds.map(embedId => (
+                  <Reveal key={embedId}><CaseEmbed id={embedId} /></Reveal>
+                ))}
+              </div>
+            )}
+            {ch.images.length > 0 && (
+              <div className={`mt-12 px-5 md:px-8 grid gap-5 ${ch.images.length > 1 ? 'md:grid-cols-2' : ''}`}>
+                {ch.images.map(src => (
+                  <Reveal key={src}><img src={src} alt={`${p.name} — ${ch.title}`} loading="lazy" className="w-full bg-chip" /></Reveal>
+                ))}
+              </div>
+            )}
           </div>
         ))}
       </div>

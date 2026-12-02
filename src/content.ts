@@ -1,3 +1,5 @@
+import type { EmbedId } from './CaseVisuals'
+
 // Todo o conteúdo editável do site. Imagens: troque as URLs por arquivos em /public (ex: '/projects/foo/cover.jpg').
 
 export const name = 'Vitor Aoki'
@@ -20,7 +22,7 @@ export const socials = [
   { label: 'BEHANCE', href: 'https://behance.net/' }, // TODO
 ]
 
-export type Chapter = { title: string; text: string; images: string[] }
+export type Chapter = { title: string; text: string; images: string[]; embeds?: EmbedId[] }
 
 export type Project = {
   slug: string
@@ -62,8 +64,9 @@ export const projects: Project[] = [
       },
       {
         title: 'One platform, three modules',
-        text: 'A shared sidebar, header and dashboard tie the modules together. The dashboard shows active occurrences, sheltered people, available beds and pending documents, with a map of incidents and shelter occupancy. Users switch the active city and disaster from the same menu.',
-        images: [sigic('05-platform-dashboard'), sigic('06-platform-dashboard-full'), sigic('07-platform-mobile')],
+        text: 'A shared architecture, design system, sidebar, header and dashboard tie the modules together. The dashboard shows active occurrences, sheltered people, available beds and pending documents, with a map of incidents and shelter occupancy. Users switch the active city and disaster from the same menu.',
+        embeds: ['sigic-architecture', 'sigic-components'],
+        images: [sigic('06-platform-dashboard-full'), sigic('07-platform-mobile')],
       },
       {
         title: 'SGO: Occurrences',
@@ -83,7 +86,7 @@ export const projects: Project[] = [
       {
         title: 'Landing & onboarding',
         text: 'A public landing page introduces SIGIC to the teams that use it. It presents the three modules and follows a case from start to end: occurrence logged, family sheltered, inspection and report, follow-up. A contact form handles access requests and questions.',
-        images: [sigic('22-landing-desktop'), sigic('23-landing-mobile'), sigic('24-onboarding-termos'), sigic('25-onboarding-cadastro')],
+        images: [sigic('22-landing-desktop'), sigic('23-landing-mobile'), sigic('25-onboarding-cadastro')],
       },
       {
         title: 'Outcome',
@@ -114,21 +117,23 @@ export const projects: Project[] = [
       {
         title: 'Organization journey',
         text: 'Sign-up and application are broken into short steps with a stepper, so a long bureaucratic process feels like a checklist. The organization picks its type, accepts the rules and attaches each required document. Its panel then shows where it stands in the cycle, which documents were approved, and exactly what the committee asked to fix, with a button to resend the file.',
-        images: [reconhece('06-signup-type'), reconhece('07-application-rules'), reconhece('08-application-documents'), reconhece('09-org-panel'), reconhece('10-org-evidence')],
+        images: [reconhece('06-signup-type'), reconhece('08-application-documents'), reconhece('09-org-panel'), reconhece('10-org-evidence')],
       },
       {
         title: 'Committee panel',
         text: 'The committee works from a queue. During eligibility, each organization expands into its list of documents, where a reviewer approves a file or flags an issue with a comment. During evaluation, each evaluator sees the organizations assigned to them and scores the evidence by category. Administrators set up the cycle’s dates and documents, and manage the list of awarded organizations.',
-        images: [reconhece('11-committee-eligibility'), reconhece('12-committee-queue'), reconhece('13-committee-evaluation'), reconhece('14-cycle-settings'), reconhece('15-committee-awarded')],
+        images: [reconhece('11-committee-eligibility'), reconhece('13-committee-evaluation'), reconhece('14-cycle-settings'), reconhece('15-committee-awarded')],
       },
       {
         title: 'The full cycle',
         text: 'Every year runs through the same stages: applications, eligibility, evidence, evaluation, appeals, results and the award ceremony. Both panels share one timeline, so organizations and the committee always know which stage is open and when it closes. Each stage changes what the organization sees, from a document checklist to a preview of its score, the option to appeal, and the official result with the goals it was recognized for.',
+        embeds: ['reconhece-cycle'],
         images: [reconhece('16-cycle-stages'), reconhece('17-result'), reconhece('18-appeal')],
       },
       {
         title: 'Building it',
         text: 'Together with another front-end developer, I built the React front end on a small set of shared components: a Stepper for every multi-step flow, a DatePicker for the cycle schedule, a Tiptap rich-text editor so administrators can edit the rules, the privacy terms and the homepage notice, and drag-and-drop ordering with dnd-kit for documents and evidence. Both panels have a light and a dark theme.',
+        embeds: ['reconhece-components'],
         images: [reconhece('19-rich-text-editor'), reconhece('20-document-ordering'), reconhece('21-dark-theme')],
       },
       {
