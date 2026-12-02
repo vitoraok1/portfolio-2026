@@ -50,6 +50,7 @@ export const projects: Project[] = [
     team: 'Secretaria de Tecnologia de Itajaí, with Defesa Civil de Itajaí',
     disciplines: ['Identity', 'UX', 'UI'],
     cover: sigic('00-cover'),
+    video: '/projects/sigic/video.mp4',
     summary: 'One platform for Itajaí’s disaster response: occurrences, shelters and documents.',
     intro:
       'During floods and landslides, Itajaí’s Civil Defense handles emergency calls, shelters and technical reports in separate tools. SIGIC brings them into one integrated system with three modules. I designed the visual identity of SIGIC and its modules, and all of the screens and flows, from the occurrence list to shelter check-in on a phone.',
