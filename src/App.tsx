@@ -212,11 +212,18 @@ function CaseStudy({ p }: { p: c.Project }) {
             </div>
           ))}
         </dl>
-        {p.liveUrl && (
-          <div className="mt-8">
-            <a href={p.liveUrl} target="_blank" rel="noreferrer" className="group inline-flex items-center gap-3 bg-chip px-4 py-3 font-mono text-xs uppercase hover:bg-ink hover:text-white transition-colors">
-              Visit site <span className="size-2 bg-accent group-hover:rotate-45 transition-transform" />
-            </a>
+        {(p.liveUrl || (p.links && p.links.length > 0)) && (
+          <div className="mt-8 flex flex-wrap gap-3">
+            {p.liveUrl && (
+              <a href={p.liveUrl} target="_blank" rel="noreferrer" className="group inline-flex items-center gap-3 bg-chip px-4 py-3 font-mono text-xs uppercase hover:bg-ink hover:text-white transition-colors">
+                Visit site <span className="size-2 bg-accent group-hover:rotate-45 transition-transform" />
+              </a>
+            )}
+            {p.links?.map(link => (
+              <a key={link.href} href={link.href} target="_blank" rel="noreferrer" className="group inline-flex items-center gap-3 bg-chip px-4 py-3 font-mono text-xs uppercase hover:bg-ink hover:text-white transition-colors">
+                {link.label} <span className="size-2 bg-accent group-hover:rotate-45 transition-transform" />
+              </a>
+            ))}
           </div>
         )}
       </div>

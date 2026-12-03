@@ -5,6 +5,8 @@ export type EmbedId =
   | 'sigic-components'
   | 'reconhece-cycle'
   | 'reconhece-components'
+  | 'conecta-iconography'
+  | 'conecta-motion'
 
 /* -------------------------------------------------------------------------- */
 /*  SIGIC — 1. System Architecture & End-to-End Flow                          */
@@ -999,6 +1001,169 @@ export function ReconheceComponents() {
   )
 }
 
+/* -------------------------------------------------------------------------- */
+/*  Conecta.í + Servidor — 5. Live Lottie Motion Showcase                     */
+/* -------------------------------------------------------------------------- */
+
+const conectaAnimations = [
+  {
+    id: 'marinho',
+    title: 'Conecta.í · Navy',
+    subtitle: 'Primary citizen app loading & splash transition',
+    src: '/projects/conecta-i/motion/marinho.html',
+    tag: 'Cidadão · Primary',
+    tagClass: 'bg-[#EFF5FF] text-[#054BA1]',
+  },
+  {
+    id: 'off',
+    title: 'Conecta.í · Light',
+    subtitle: 'Light-surface and neutral loading variant',
+    src: '/projects/conecta-i/motion/off.html',
+    tag: 'Cidadão · Light',
+    tagClass: 'bg-[#FEF3C7] text-[#92400E]',
+  },
+  {
+    id: 'servidor',
+    title: 'Conecta.í · Servidor',
+    subtitle: 'Dedicated teal motion variant for public servants',
+    src: '/projects/conecta-i/motion/servidor.html',
+    tag: 'Servidor · Teal',
+    tagClass: 'bg-[#E0F2FE] text-[#0F5E78]',
+  },
+] as const
+
+export function ConectaMotion() {
+  const [seed, setSeed] = useState(0)
+
+  return (
+    <div className="rounded-2xl bg-gradient-to-b from-[#0A53AD] via-[#053980] to-[#03224F] p-4 sm:p-6 md:p-8 text-[#042568]">
+      <div className="rounded-2xl bg-white shadow-[0_24px_60px_rgba(2,12,34,0.42)] ring-1 ring-white/15 p-5 sm:p-7 md:p-9 flex flex-col gap-6">
+        <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-5 border-b border-[#E5EAF2]">
+          <div>
+            <span className="inline-block font-mono text-[11px] font-medium uppercase tracking-wider text-[#054BA1] bg-[#EFF5FF] px-3 py-1 rounded-full mb-3">
+              Lottie / Bodymovin · Live Vector Motion
+            </span>
+            <h3 className="text-xl sm:text-2xl md:text-3xl font-bold tracking-tight text-[#042568]">
+              Three animated states, one lightweight vector system
+            </h3>
+            <p className="mt-1.5 text-sm sm:text-base text-[#526480] max-w-2xl">
+              Exported from After Effects via Bodymovin/Lottie so splash and loading animations stay razor-sharp on every screen density at a fraction of video file size.
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => setSeed(s => s + 1)}
+            className="self-start shrink-0 px-4 py-2 rounded-xl bg-[#042568] text-white font-mono text-xs uppercase tracking-wider hover:bg-[#054BA1] transition-colors cursor-pointer"
+          >
+            ↻ Replay all
+          </button>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          {conectaAnimations.map(anim => (
+            <div
+              key={`${anim.id}-${seed}`}
+              className="rounded-2xl bg-[#F8FAFD] border border-[#E2E8F2] overflow-hidden flex flex-col"
+            >
+              <div className="aspect-square bg-white relative overflow-hidden">
+                <iframe
+                  src={anim.src}
+                  title={anim.title}
+                  loading="lazy"
+                  className="size-full border-0 pointer-events-none block"
+                />
+              </div>
+              <div className="p-4 flex flex-col gap-1.5 border-t border-[#E2E8F2]">
+                <span className={`self-start text-[10.5px] font-bold uppercase tracking-wide px-2.5 py-0.5 rounded-full ${anim.tagClass}`}>
+                  {anim.tag}
+                </span>
+                <strong className="text-sm font-bold text-[#042568]">{anim.title}</strong>
+                <span className="text-xs text-[#526480] leading-snug">{anim.subtitle}</span>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  )
+}
+
+const conectaIcons = [
+  'alert-triangle', 'announcement', 'arrows-triangle', 'auction',
+  'book-of-law', 'briefcase', 'building', 'bus',
+  'calendar', 'car', 'cloud-raining', 'cloud-sun',
+  'construction', 'dengue', 'dgp', 'droplets',
+  'drugs', 'health-attention', 'hospital', 'inspection',
+  'kids', 'lightbulb', 'line-chart', 'map',
+  'medical-cross', 'no-water', 'old-support', 'online-support',
+  'opportunity', 'padel', 'palette', 'pawprint',
+  'receipt', 'recycling-truck', 'rh', 'scales',
+  'siren', 'social-justice', 'stack-of-books', 'streetlight',
+  'tap', 'tides', 'trash', 'users',
+  'vaccine', 'virus', 'waves', 'woman',
+]
+
+const conectaCompensatedIcons = new Set(['briefcase', 'building', 'users', 'rh'])
+
+function ConectaIconography() {
+  return (
+    <div className="rounded-2xl bg-gradient-to-b from-[#0A53AD] via-[#053980] to-[#03224F] p-4 sm:p-6 md:p-8 text-[#042568]">
+      <div className="rounded-2xl bg-white shadow-[0_24px_60px_rgba(2,12,34,0.42)] ring-1 ring-white/15 p-5 sm:p-7 md:p-9 flex flex-col gap-6">
+        <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-5 border-b border-[#E5EAF2]">
+          <div>
+            <span className="inline-block font-mono text-[11px] font-medium uppercase tracking-wider text-[#054BA1] bg-[#EFF5FF] px-3 py-1 rounded-full mb-3">
+              SVG · Live Vector Set
+            </span>
+            <h3 className="text-xl sm:text-2xl md:text-3xl font-bold tracking-tight text-[#042568]">
+              48 custom icons, one consistent stroke grid
+            </h3>
+            <p className="mt-1.5 text-sm sm:text-base text-[#526480] max-w-2xl">
+              A selection from the ~130-icon library, rendered live from SVG in unified navy so strokes stay crisp at any screen density.
+            </p>
+          </div>
+          <div className="hidden sm:inline-flex items-center gap-2 self-start shrink-0">
+            <span className="size-3 rounded-full bg-[#042568]" />
+            <span className="font-mono text-[11px] text-[#526480]">#042568</span>
+          </div>
+        </div>
+
+        <ul role="list" className="grid grid-cols-6 md:grid-cols-8 lg:grid-cols-12 gap-px bg-[#E2E8F2] border border-[#E2E8F2] rounded-xl overflow-hidden">
+          {conectaIcons.map(name => {
+            const label = name === 'dgp' || name === 'rh'
+              ? name.toUpperCase()
+              : name.charAt(0).toUpperCase() + name.slice(1).replaceAll('-', ' ')
+            const maskImage = `url(/projects/conecta-i/icons/${name}.svg)`
+            const maskSize = conectaCompensatedIcons.has(name) ? '112%' : 'contain'
+
+            return (
+              <li key={name} className="aspect-square bg-white grid place-items-center relative group [@media(hover:hover)]:hover:bg-[#EFF5FF] transition-colors duration-150">
+                <span
+                  role="img"
+                  aria-label={label}
+                  className="block size-6 md:size-7 lg:size-8 bg-[#042568] [@media(hover:hover)]:group-hover:bg-[#054BA1] transition-colors duration-150"
+                  style={{
+                    maskImage,
+                    WebkitMaskImage: maskImage,
+                    maskRepeat: 'no-repeat',
+                    WebkitMaskRepeat: 'no-repeat',
+                    maskPosition: 'center',
+                    WebkitMaskPosition: 'center',
+                    maskSize,
+                    WebkitMaskSize: maskSize,
+                  }}
+                />
+                <span aria-hidden="true" className="hidden lg:block pointer-events-none absolute bottom-1.5 inset-x-1 truncate text-center font-mono text-[10px] leading-none text-[#526480] opacity-0 [@media(hover:hover)]:group-hover:opacity-100 transition-opacity duration-150">
+                  {name}
+                </span>
+              </li>
+            )
+          })}
+        </ul>
+      </div>
+    </div>
+  )
+}
+
 export function CaseEmbed({ id }: { id: EmbedId }) {
   switch (id) {
     case 'sigic-architecture':
@@ -1009,5 +1174,9 @@ export function CaseEmbed({ id }: { id: EmbedId }) {
       return <ReconheceCycleFlow />
     case 'reconhece-components':
       return <ReconheceComponents />
+    case 'conecta-iconography':
+      return <ConectaIconography />
+    case 'conecta-motion':
+      return <ConectaMotion />
   }
 }

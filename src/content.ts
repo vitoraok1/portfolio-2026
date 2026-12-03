@@ -34,6 +34,7 @@ export type Project = {
   cover: string
   video?: string
   liveUrl?: string
+  links?: { label: string; href: string }[]
   summary: string
   intro: string
   chapters: Chapter[]
@@ -43,6 +44,7 @@ const setec = (f: string) => `/projects/setec-portal/${f}.jpg`
 const sigic = (f: string) => `/projects/sigic/${f}.jpg`
 const reconhece = (f: string) => `/projects/itajai-reconhece/${f}.jpg`
 const itajai360 = (f: string) => `/projects/itajai-360/${f}.jpg`
+const conectai = (f: string) => `/projects/conecta-i/${f}.jpg`
 
 export const projects: Project[] = [
   {
@@ -181,6 +183,64 @@ export const projects: Project[] = [
       {
         title: 'Outcome',
         text: 'The landing page gives citizens, architects and investors a direct front door to Itajaí 360 and sets clear expectations before entering the platform. Platform engineering (map, simulator and AI assistant) by OSPA Place; brand identity and institutional YouTube videos by external agency.',
+        images: [],
+      },
+    ],
+  },
+  {
+    slug: 'conecta-i',
+    name: 'Conecta.í + Servidor',
+    year: '2025–2026',
+    role: 'UX/UI Design, Iconography, Motion',
+    team: 'Secretaria de Tecnologia de Itajaí',
+    disciplines: ['UX', 'UI', 'Iconography', 'Motion'],
+    cover: conectai('00-cover'),
+    video: '/projects/conecta-i/video.mp4',
+    links: [
+      { label: 'Conecta.í · App Store', href: 'https://apps.apple.com/br/app/conecta-%C3%AD/id1315730380' },
+      { label: 'Conecta.í · Google Play', href: 'https://play.google.com/store/apps/details?id=br.gov.sc.itajai.digital.conectai&hl=pt' },
+      { label: 'Servidor · App Store', href: 'https://apps.apple.com/br/app/conecta-%C3%AD-servidor/id6768661332' },
+      { label: 'Servidor · Google Play', href: 'https://play.google.com/store/apps/details?id=br.gov.sc.itajai.conectaisp.appv2&hl=pt' },
+    ],
+    summary: 'Redesigning Itajaí’s super-app for citizens and public servants, with ~130 custom icons, Lottie motion and a public landing page.',
+    intro:
+      'Conecta.í is the city of Itajaí’s official mobile app, bringing dozens of municipal services—from healthcare and transit to Civil Defense alerts and sports court bookings—into one place, alongside a dedicated companion app for public servants (Conecta.í Servidor). I led the UX/UI redesign for version 3.0 across both apps, refined the existing brand mark for digital legibility, created a custom icon library of roughly 130 icons, produced the Lottie loading animations and designed the promotional landing page.',
+    chapters: [
+      {
+        title: 'Navigation & search',
+        text: 'Version 3.0 reorganized dozens of city services around a scannable home screen: city news at the top, four quick-access shortcuts, collapsible service categories and a high-contrast floating bottom bar. Global search includes skeleton loading states so citizens can jump straight to any service without digging through menus.',
+        images: [conectai('01-nav-search')],
+      },
+      {
+        title: 'Citizen services',
+        text: 'Each municipal service follows the same navigation chrome, breadcrumbs and card hierarchy—whether checking Civil Defense rainfall and river gauges, booking a municipal futsal or padel court, or reaching emergency contacts in the Women’s Support Network.',
+        images: [conectai('02-services-citizen'), conectai('03-services-support')],
+      },
+      {
+        title: 'Iconography',
+        text: 'To keep dozens of unrelated municipal departments visually cohesive, I designed a custom library of roughly 130 outline icons on a single stroke grid—styled across the apps in navy (#042568) for citizen services, deep teal (#0F5E78) for public servant modules, and neutral grays for UI controls. Below is a 48-icon SVG selection unified in primary navy.',
+        embeds: ['conecta-iconography'],
+        images: [],
+      },
+      {
+        title: 'Motion',
+        text: 'Splash and loading transitions were animated in After Effects and exported with Bodymovin/Lottie in three theme variants—primary navy, light neutral, and Servidor teal—keeping animations smooth and resolution-independent across iOS and Android.',
+        embeds: ['conecta-motion'],
+        images: [],
+      },
+      {
+        title: 'Conecta.í Servidor',
+        text: 'The public servant app shares the exact same architecture and component library, shifted to a deep teal palette so staff immediately know which environment they are in. Dedicated workflows cover HR tools, Fiscaliza.í field inspection checklists and CODETRAN traffic incident records.',
+        images: [conectai('05-servidor-apps')],
+      },
+      {
+        title: 'Landing page',
+        text: 'A public landing page introduces the redesigned app to residents, highlighting everyday services like Health, bulky-waste pickup and construction permits alongside direct App Store and Google Play download links.',
+        images: [conectai('06-landing')],
+      },
+      {
+        title: 'Outcome',
+        text: 'Both Conecta.í and Conecta.í Servidor shipped to the App Store and Google Play with a unified design system, custom iconography and lightweight Lottie motion, giving citizens and municipal staff a clearer, faster daily tool. (Original brand mark created externally and refined for digital use in v3.0.)',
         images: [],
       },
     ],
