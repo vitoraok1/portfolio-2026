@@ -4,7 +4,7 @@ import type { EmbedId } from './CaseVisuals'
 
 export const name = 'Vitor Aoki'
 export const year = '2026'
-export const email = 'hello@example.com' // TODO
+export const email = 'contact@stiv.design'
 export const location = 'Itajaí, SC — Brazil'
 
 export const headline = ['I design and build', 'public digital services.']
@@ -17,9 +17,8 @@ export const worksIntro =
   'A selection of products I designed and helped build for the city of Itajaí, focused on clarity for citizens and speed for public servants.'
 
 export const socials = [
-  { label: 'LINKEDIN', href: 'https://linkedin.com/' }, // TODO
+  { label: 'LINKEDIN', href: 'https://www.linkedin.com/in/vitoraok1/' },
   { label: 'GITHUB', href: 'https://github.com/vitoraok1' },
-  { label: 'BEHANCE', href: 'https://behance.net/' }, // TODO
 ]
 
 export type Chapter = { title: string; text: string; images: string[]; embeds?: EmbedId[] }
@@ -255,35 +254,39 @@ export const projects: Project[] = [
     cover: setec('00-cover'),
     video: '/projects/setec-portal/video.mp4',
     liveUrl: 'https://setec.itajai.sc.gov.br/',
-    summary: 'A new visual identity and website for Itajaí’s Secretariat of Technology.',
-    // TODO: revisar os textos abaixo
+    summary: 'Visual identity system and public portal for Itajaí’s Secretariat of Technology.',
     intro:
-      'The Secretariat of Technology needed a brand that matched its role in the city’s digital transformation, and a website to present its services and projects. I designed the visual identity from concept to applications, and the layout of the new portal.',
+      'SETEC—Itajaí’s Secretariat of Technology—needed a visual identity that reflected its role building the city’s digital services, along with a clear public portal for its projects, services and news. I designed the brand system from concept and symbol to everyday applications, and designed the interface of the new website.',
     chapters: [
       {
         title: 'Concept',
-        text: 'The symbol joins the letter “S” with a pixel: the digital building block. Stylized pixels and solid blocks became the visual language of the whole system.',
+        text: 'The symbol combines the letter “S” with a pixel, the smallest unit of a digital interface. From that starting point, stylized pixels and solid geometric blocks form the graphic language carried across the entire system.',
         images: [setec('04-concept'), setec('05-symbol')],
       },
       {
         title: 'Logo',
-        text: 'A compact wordmark paired with the symbol, built to work on deep blue backgrounds and at small sizes.',
+        text: 'The mark pairs the pixel-based symbol with a compact wordmark, constructed for high contrast on deep blue surfaces and clear legibility at small sizes, from favicons to staff badges.',
         images: [setec('02-logo'), setec('03-logo')],
       },
       {
-        title: 'Color & Type',
-        text: 'A palette of deep navy and electric blue, balanced with cool grays and off-white. Klapt Bold for headlines and Inter for reading.',
+        title: 'Color & type',
+        text: 'Deep navy anchors the palette, paired with electric blue accents and balanced by cool grays and off-white backgrounds. Typography combines Klapt Bold for headlines with Inter for body copy and interface text.',
         images: [setec('06-palette'), setec('07-type')],
       },
       {
         title: 'Applications',
-        text: 'The identity applied across badges, business cards, letterhead, merchandise, app icon and social media.',
+        text: 'The identity extends consistently across physical and digital touchpoints—from staff badges, business cards, letterhead and team merchandise to app icons, favicons and social media.',
         images: [setec('08-badge'), setec('09-cards'), setec('10-letterhead'), setec('11-mug'), setec('12-favicon'), setec('13-social'), setec('14-polo'), setec('16-devices')],
       },
       {
         title: 'Website',
-        text: 'The new portal presents the Secretariat’s services, projects and news, following the identity’s grid, colors and type.',
+        text: 'The public portal brings the Secretariat’s services, ongoing projects and institutional news into one structured layout, translating the brand’s grid, color hierarchy and typography directly into the web interface.',
         images: [setec('15-site')],
+      },
+      {
+        title: 'Outcome',
+        text: 'SETEC now has a cohesive visual identity across internal materials, public communication and its live portal at setec.itajai.sc.gov.br. Citizens and city teams have a clear, recognizable front door to the Secretariat’s services, projects and updates.',
+        images: [],
       },
     ],
   },
