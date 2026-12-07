@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ComponentPropsWithoutRef, type PointerEvent, type ReactNode } from 'react'
 import { motion, useMotionValue, useSpring } from 'motion/react'
-import * as c from '../content'
+import { useLocale } from '../i18n'
 import { dur, easeEditorial, REDUCE, reveal, useMediaQuery, viewportOnce } from '../motion'
 
 /** Contêiner global: 1040px − gutters 20px = 1000px úteis. */
@@ -56,8 +56,9 @@ export function MagneticPill({ className = '', ...rest }: PillProps) {
   )
 }
 
-/** Copia c.email; vira `Copied ✓` por 2s (aria-live) e avisa o CustomCursor. Clipboard indisponível → abre o mailto. */
+/** Copia email; vira `Copied ✓` por 2s (aria-live) e avisa o CustomCursor. Clipboard indisponível → abre o mailto. */
 export function CopyEmailButton({ variant = 'secondary', className = '' }: { variant?: PillVariant; className?: string }) {
+  const { content: { email, ui } } = useLocale()
   const [copied, setCopied] = useState(false)
   const timer = useRef(0)
   useEffect(() => () => clearTimeout(timer.current), [])
@@ -66,9 +67,9 @@ export function CopyEmailButton({ variant = 'secondary', className = '' }: { var
 
   const copy = async () => {
     try {
-      await navigator.clipboard.writeText(c.email)
+      await navigator.clipboard.writeText(email)
     } catch {
-      location.href = `mailto:${c.email}`
+      location.href = `mailto:${email}`
       return
     }
     setCopied(true)
@@ -77,9 +78,9 @@ export function CopyEmailButton({ variant = 'secondary', className = '' }: { var
   }
 
   return (
-    <Pill variant={variant} className={className} onClick={copy} data-cursor="copy" data-cursor-label={copied ? 'Copied ✓' : 'Copy email'}>
-      <span>{copied ? 'Copied ✓' : 'Copy email'}</span>
-      <span className="sr-only" aria-live="polite">{copied ? 'Email copied' : ''}</span>
+    <Pill variant={variant} className={className} onClick={copy} data-cursor="copy" data-cursor-label={copied ? ui.copied : ui.copyEmail}>
+      <span>{copied ? ui.copied : ui.copyEmail}</span>
+      <span className="sr-only" aria-live="polite">{copied ? ui.emailCopied : ''}</span>
     </Pill>
   )
 }

@@ -1,23 +1,28 @@
 import { motion, useReducedMotion } from 'motion/react'
 import { CaseEmbed } from '../CaseVisuals'
-import { projects, type Project } from '../content'
+import { useLocale } from '../i18n'
 import { dur, easeEditorial, reveal, stagger } from '../motion'
 import { Container, Pill, Reveal } from './UI'
 
 const chapterLabel = 'text-title text-ink self-start md:sticky md:top-[85px]'
 const chapterGrid = 'grid gap-8 md:grid-cols-[minmax(0,450px)_1fr] md:gap-10'
 
-export default function CaseStudy({ p }: { p: Project }) {
+export default function CaseStudy({ slug }: { slug: string }) {
+  const { content: { projects, ui } } = useLocale()
   const reduced = useReducedMotion()
-  const next = projects[(projects.indexOf(p) + 1) % projects.length]
+  const index = projects.findIndex(project => project.slug === slug)
+  const p = projects[index]
+  if (!p) return null
+
+  const next = projects[(index + 1) % projects.length]
   const meta = [
-    ['Role', p.role],
-    ['Year', p.year],
-    ['Team', p.team],
-    ['Disciplines', p.disciplines.join(', ')],
+    [ui.role, p.role],
+    [ui.year, p.year],
+    [ui.team, p.team],
+    [ui.disciplines, p.disciplines.join(', ')],
   ]
   const links = p.liveUrl
-    ? [{ label: 'Visit site', href: p.liveUrl }, ...(p.links ?? [])]
+    ? [{ label: ui.visitSite, href: p.liveUrl }, ...(p.links ?? [])]
     : p.links ?? []
 
   return (
@@ -25,7 +30,7 @@ export default function CaseStudy({ p }: { p: Project }) {
       <Container className="pt-[133px]">
         <header>
           <a href="#/works" className="text-body text-ink-2 hover:text-ink transition-colors">
-            ← All work
+            ← {ui.allWork}
           </a>
           <h1 className="mt-10 text-h2 text-ink overflow-hidden">
               <motion.span
@@ -38,6 +43,14 @@ export default function CaseStudy({ p }: { p: Project }) {
               </motion.span>
           </h1>
           <p className="text-body text-ink-2 mt-3 max-w-[480px]">{p.summary}</p>
+          <ul aria-label={ui.highlights} role="list" className="mt-5 space-y-1.5 text-body text-ink max-w-[62ch]">
+            {p.highlights.map(highlight => (
+              <li key={highlight} className="flex gap-2">
+                <span aria-hidden="true" className="text-ink-2">—</span>
+                <span>{highlight}</span>
+              </li>
+            ))}
+          </ul>
           <motion.dl
             className="border-t border-line mt-10 pt-5 grid grid-cols-2 md:grid-cols-4 gap-6"
             initial={{ opacity: 0, y: reveal.y }}
@@ -61,7 +74,7 @@ export default function CaseStudy({ p }: { p: Project }) {
                   target="_blank"
                   rel="noreferrer"
                   data-cursor="external"
-                  data-cursor-label="Open"
+                  data-cursor-label={ui.cursorOpen}
                 >
                   {label} <span aria-hidden="true">↗</span>
                 </Pill>
@@ -72,18 +85,18 @@ export default function CaseStudy({ p }: { p: Project }) {
 
         <div className="mt-20 md:mt-[120px] space-y-20 md:space-y-[120px]">
           <section className={chapterGrid}>
-            <h2 className={chapterLabel}>00 Overview</h2>
+            <h2 className={chapterLabel}>00 {ui.overview}</h2>
             <Reveal>
-              <p className="text-body text-ink">{p.intro}</p>
+              <p className="text-[16px] leading-[1.6] max-w-[62ch] text-ink">{p.intro}</p>
             </Reveal>
           </section>
 
           {p.chapters.map((ch, index) => (
-            <section key={ch.title}>
+            <section key={index}>
               <div className={chapterGrid}>
                 <h2 className={chapterLabel}>{String(index + 1).padStart(2, '0')} {ch.title}</h2>
                 <Reveal>
-                  <p className="text-body text-ink-2">{ch.text}</p>
+                  <p className="text-[16px] leading-[1.6] max-w-[62ch] text-ink-2">{ch.text}</p>
                 </Reveal>
               </div>
               {!!ch.embeds?.length && (
@@ -101,12 +114,12 @@ export default function CaseStudy({ p }: { p: Project }) {
                         {src.endsWith('.mp4') ? (
                           <video
                             src={src}
-                            poster={src.replace(/hero-video\.mp4$/, 'hero-poster.jpg')}
+                            poster={src.endsWith('hero-video.mp4') ? src.replace(/hero-video\.mp4$/, 'hero-poster.jpg') : src === '/projects/setec-portal/video.mp4' ? '/projects/setec-portal/16-devices.jpg' : undefined}
                             autoPlay={!reduced}
                             muted
                             loop
                             playsInline
-                            controls
+                            controls={src.endsWith('hero-video.mp4')}
                             className="w-full block"
                           />
                         ) : (
@@ -125,11 +138,11 @@ export default function CaseStudy({ p }: { p: Project }) {
           <a
             href={`#/work/${next.slug}`}
             data-cursor="project"
-            data-cursor-label="View case"
+            data-cursor-label={ui.cursorViewCase}
             className="group flex items-center justify-between gap-8 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink rounded-[10px]"
           >
             <div>
-              <p className="text-body text-ink-2">Next project</p>
+              <p className="text-body text-ink-2">{ui.nextProject}</p>
               <p className="text-h2 text-ink mt-1 flex items-baseline gap-3">
                 {next.name}
                 <span aria-hidden="true" className="group-hover:translate-x-2 transition-transform duration-300 ease-editorial motion-reduce:group-hover:translate-x-0">

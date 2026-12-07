@@ -1,14 +1,14 @@
 import { Fragment, useEffect, useState } from 'react'
 import { motion, useReducedMotion } from 'motion/react'
-import * as c from '../content'
+import { useLocale } from '../i18n'
 import { dur, easeEditorial, heroPlayed, markHeroPlayed, stagger } from '../motion'
 import HeroGradient from './HeroGradient'
 
-const lines = c.headline.map(l => l.split(' '))
-const lineStart = lines.map((_, li) => lines.slice(0, li).flat().length)
-
 /** Hero (SPEC-UXUI-V2 §3): cartão quase full-bleed com gradiente e h1 de 16px centralizado na base. */
 export default function Hero() {
+  const { content: { headline, ui } } = useLocale()
+  const lines = headline.map(line => line.split(' '))
+  const lineStart = lines.map((_, index) => lines.slice(0, index).flat().length)
   const reduce = useReducedMotion()
   const [played] = useState(heroPlayed)
   useEffect(markHeroPlayed, [])
@@ -16,7 +16,7 @@ export default function Hero() {
   const word = (i: number) => (reduce ? { duration: 0.4 } : { duration: dur.reveal, delay: 0.4 + i * stagger.word, ease: easeEditorial })
 
   return (
-    <section aria-label="Intro" className="pt-[53px]">
+    <section aria-label={ui.intro} className="pt-[53px]">
       <motion.div
         className="relative mx-2.5 mb-2.5 h-[calc(100svh-63px)] min-h-[480px] overflow-hidden rounded-[10px] bg-mood-3"
         initial={played ? false : { opacity: 0 }}
@@ -25,7 +25,7 @@ export default function Hero() {
       >
         <HeroGradient className="absolute inset-0" />
         <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-[40%] bg-linear-to-t from-white/40 to-transparent" />
-        <h1 aria-label={c.headline.join(' ')} className="absolute inset-x-5 bottom-8 text-center text-title text-ink md:bottom-11">
+        <h1 aria-label={headline.join(' ')} className="absolute inset-x-5 bottom-8 text-center text-title text-ink md:bottom-11">
           {lines.map((words, li) => (
             <span key={li} className="block">
               {words.map((w, wi) => (

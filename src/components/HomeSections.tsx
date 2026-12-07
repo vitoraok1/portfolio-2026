@@ -1,6 +1,7 @@
 import { useRef, type CSSProperties, type ReactNode } from 'react'
 import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from 'motion/react'
-import * as c from '../content'
+import type { Project } from '../content'
+import { useLocale } from '../i18n'
 import { dur, easeEditorial, itemDelay, reveal, viewportOnce } from '../motion'
 import FlowFieldShader from './FlowFieldShader'
 import RollingLink from './RollingLink'
@@ -22,7 +23,7 @@ function TwoCol({ id, title, children }: { id?: string; title: string; children:
 
 // ── Selected Projects (§5) ──
 
-function Slides({ p, hidden }: { p: c.Project; hidden?: boolean }) {
+function Slides({ p, hidden }: { p: Project; hidden?: boolean }) {
   const reduce = useReducedMotion()
   const cls = 'h-[clamp(260px,40vw,520px)] w-auto max-w-none shrink-0 rounded-[10px] bg-surface object-cover snap-start'
   return (
@@ -39,17 +40,18 @@ function Slides({ p, hidden }: { p: c.Project; hidden?: boolean }) {
 }
 
 export function SelectedProjects() {
+  const { content } = useLocale()
   return (
     <section id="works" className={SECTION}>
-      <Container className="mb-10"><h2 className="text-h2 text-ink">Selected Projects</h2></Container>
+      <Container className="mb-10"><h2 className="text-h2 text-ink">{content.ui.selectedProjects}</h2></Container>
       <div className="space-y-20 md:space-y-[120px]">
-        {c.projects.map((p, i) => (
+        {content.projects.map((p, i) => (
           <article key={p.slug}>
             <a
               href={`#/work/${p.slug}`}
-              aria-label={`${p.name} — view case`}
+              aria-label={`${p.name} — ${content.ui.cursorViewCase}`}
               data-cursor="project"
-              data-cursor-label="View case"
+              data-cursor-label={content.ui.cursorViewCase}
               className="marquee group block w-full overflow-hidden focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
             >
               <div className="marquee-track flex w-max" style={{ '--dir': i % 2 === 0 ? 'normal' : 'reverse' } as CSSProperties}>
@@ -60,23 +62,26 @@ export function SelectedProjects() {
             <Container className="mt-5 flex flex-col gap-5 md:flex-row md:justify-between">
               <div>
                 <h3 className="text-title text-ink">
-                  <RollingLink href={`#/work/${p.slug}`} data-cursor="project" data-cursor-label="View case">{p.name}</RollingLink>
+                  <RollingLink href={`#/work/${p.slug}`} data-cursor="project" data-cursor-label={content.ui.cursorViewCase}>{p.name}</RollingLink>
                 </h3>
                 <p className="mt-1 max-w-[480px] text-body text-ink-2">{p.summary}</p>
+                <RollingLink
+                  href={`#/work/${p.slug}`}
+                  aria-label={`${content.ui.readCase}: ${p.name}`}
+                  data-cursor="project"
+                  data-cursor-label={content.ui.cursorViewCase}
+                  className="mt-2 text-body text-ink"
+                >
+                  {`${content.ui.readCase} →`}
+                </RollingLink>
               </div>
               <dl className="flex gap-10 text-body">
-                {p.liveUrl && (
-                  <div>
-                    <dt className="text-ink-2">Project Link</dt>
-                    <dd>
-                      <RollingLink href={p.liveUrl} target="_blank" rel="noopener noreferrer" data-cursor="external" data-cursor-label="Open" className="text-ink">
-                        {`${new URL(p.liveUrl).host} ↗`}
-                      </RollingLink>
-                    </dd>
-                  </div>
-                )}
                 <div>
-                  <dt className="text-ink-2">Date</dt>
+                  <dt className="text-ink-2">{content.ui.role}</dt>
+                  <dd className="text-ink">{p.role}</dd>
+                </div>
+                <div>
+                  <dt className="text-ink-2">{content.ui.year}</dt>
                   <dd className="text-ink">{p.year}</dd>
                 </div>
               </dl>
@@ -91,11 +96,12 @@ export function SelectedProjects() {
 // ── Services, Experience, About (§8) ──
 
 export function ServicesSection() {
+  const { content } = useLocale()
   return (
-    <TwoCol title="Services">
-      <p className="max-w-[480px] text-ink-2">{c.services.quote}</p>
+    <TwoCol title={content.ui.services}>
+      <p className="max-w-[480px] text-ink-2">{content.services.quote}</p>
       <div className="mt-8 grid gap-8 sm:grid-cols-3">
-        {c.services.columns.map(col => (
+        {content.services.columns.map(col => (
           <div key={col.title}>
             <h3 className="text-title text-ink">{col.title}</h3>
             <ul className="mt-2 space-y-1 text-ink-2">
@@ -109,11 +115,12 @@ export function ServicesSection() {
 }
 
 export function ExperienceSection() {
+  const { content } = useLocale()
   return (
-    <TwoCol title="Experience">
+    <TwoCol title={content.ui.experience}>
       <ul className="flex flex-col gap-y-2.5">
-        {c.experience.map(e => (
-          <li key={e.company + e.period} className="flex flex-col md:flex-row md:justify-between md:gap-4">
+        {content.experience.map(e => (
+          <li key={e.company} className="flex flex-col md:flex-row md:justify-between md:gap-4">
             <span className="text-ink">{e.company}</span>
             <span className="text-ink-2 md:text-right">{e.role} · {e.period}</span>
           </li>
@@ -124,12 +131,13 @@ export function ExperienceSection() {
 }
 
 export function BioProcessSection() {
+  const { content } = useLocale()
   return (
-    <TwoCol id="about" title="About">
-      <p className="max-w-[480px] text-ink-2">{c.bio}</p>
-      <h3 className="mt-10 text-title text-ink">Designing the journey, not just the outcome.</h3>
+    <TwoCol id="about" title={content.ui.about}>
+      <p className="max-w-[480px] text-ink-2">{content.bio}</p>
+      <h3 className="mt-10 text-title text-ink">{content.ui.processTitle}</h3>
       <ol className="mt-4 flex flex-col gap-y-2.5">
-        {c.principles.map(pr => (
+        {content.principles.map(pr => (
           <li key={pr.n} className="flex gap-4">
             <span className="text-ink-2">{pr.n}</span>
             <span className="text-ink">{pr.text}</span>
@@ -143,12 +151,12 @@ export function BioProcessSection() {
 // ── Experiments: sticky scroll em 3 fases (§6) ──
 
 const MOODBOARD = [
-  { src: '/brand/moodboard/tile-01.jpg', label: 'Sculptural stone bench in twilight indigo' },
-  { src: '/brand/moodboard/tile-02.jpg', label: 'Warm peach still life on travertine' },
-  { src: '/brand/moodboard/tile-03.jpg', label: 'Chrome tubular chair against cool lilac' },
-  { src: '/brand/moodboard/tile-04.jpg', label: 'Violet anemone on off-white studio surface' },
-  { src: '/brand/moodboard/tile-05.jpg', label: 'Prismatic frosted glass refracting lavender and peach' },
-  { src: '/brand/moodboard/tile-06.jpg', label: 'Folded paper study in warm sunlight' },
+  { src: '/brand/moodboard/tile-01.jpg' },
+  { src: '/brand/moodboard/tile-02.jpg' },
+  { src: '/brand/moodboard/tile-03.jpg' },
+  { src: '/brand/moodboard/tile-04.jpg' },
+  { src: '/brand/moodboard/tile-05.jpg' },
+  { src: '/brand/moodboard/tile-06.jpg' },
 ] as const
 
 type Thumb = { side: 'left' | 'right'; at: string; w: number; aspect: string; from: number; to: number; p: [number, number] }
@@ -191,6 +199,7 @@ const PHRASE = 'max-w-[760px] text-h2 md:text-[32px] font-medium tracking-[-0.02
 const TITLE = 'text-title text-ink'
 
 function ExperimentsSticky() {
+  const { content } = useLocale()
   const target = useRef<HTMLElement>(null)
   const { scrollYProgress: p } = useScroll({ target, offset: ['start start', 'end end'] })
   const titleOpacity = useTransform(p, [0.58, 0.68], [1, 0])
@@ -200,16 +209,16 @@ function ExperimentsSticky() {
   const phraseY = useTransform(p, [0.82, 0.94], [20, 0])
 
   return (
-    <section id="experiments" ref={target} aria-label="Experiments" className="relative h-[400vh] max-md:h-[300vh]">
+    <section id="experiments" ref={target} aria-label={content.ui.experiments} className="relative h-[260vh] max-md:h-[200vh]">
       <div className="sticky top-0 h-svh overflow-hidden">
         <div className="absolute inset-0 grid place-items-center px-5">
-          <motion.h2 style={{ opacity: titleOpacity }} className={TITLE}>Before the grid, there’s a mood.</motion.h2>
+          <motion.h2 style={{ opacity: titleOpacity }} className={TITLE}>{content.ui.experimentsTitle}</motion.h2>
         </div>
         {THUMBS.map((_, i) => <FloatingThumb key={i} progress={p} i={i} />)}
         <div className="absolute inset-0 flex items-center justify-center overflow-hidden">
           <motion.div style={{ scale, opacity: finalOpacity }} className="relative size-full overflow-hidden bg-mood-3">
             <FinalBlock>
-              <motion.p style={{ opacity: phraseOpacity, y: phraseY }} className={PHRASE}>{c.impactPhrase}</motion.p>
+              <motion.p style={{ opacity: phraseOpacity, y: phraseY }} className={PHRASE}>{content.impactPhrase}</motion.p>
             </FinalBlock>
           </motion.div>
         </div>
@@ -219,18 +228,19 @@ function ExperimentsSticky() {
 }
 
 function ExperimentsStatic() {
+  const { content } = useLocale()
   return (
     <section id="experiments">
       <Container className="py-20">
-        <h2 className={`${TITLE} text-center`}>Before the grid, there’s a mood.</h2>
+        <h2 className={`${TITLE} text-center`}>{content.ui.experimentsTitle}</h2>
         <div className="mt-10 grid grid-cols-2 gap-2.5 md:grid-cols-3">
-          {MOODBOARD.map(item => (
-            <img key={item.src} src={item.src} alt={item.label} loading="lazy" className="aspect-[4/3] w-full rounded-none bg-surface object-cover" />
+          {MOODBOARD.map((item, index) => (
+            <img key={item.src} src={item.src} alt={content.ui.moodboardAlts[index]} loading="lazy" className="aspect-[4/3] w-full rounded-none bg-surface object-cover" />
           ))}
         </div>
       </Container>
       <div className="relative h-svh w-full overflow-hidden bg-mood-3">
-        <FinalBlock><p className={PHRASE}>{c.impactPhrase}</p></FinalBlock>
+        <FinalBlock><p className={PHRASE}>{content.impactPhrase}</p></FinalBlock>
       </div>
     </section>
   )
@@ -251,6 +261,7 @@ function WhatsAppIcon() {
 }
 
 export function ClosingCta() {
+  const { content } = useLocale()
   return (
     <section id="contact" className={SECTION}>
       <Container>
@@ -261,17 +272,25 @@ export function ClosingCta() {
           viewport={viewportOnce}
           transition={{ duration: dur.reveal, ease: easeEditorial }}
         >
-          <h2 className="max-w-[520px] text-h2 text-ink">Ready to build something great together?</h2>
-          <p className="mt-3 max-w-[480px] text-body text-ink-2">{c.ctaSubtitle}</p>
+          <h2 className="max-w-[520px] text-h2 text-ink">{content.ui.contactTitle}</h2>
+          <p className="mt-3 max-w-[480px] text-body text-ink-2">{content.ctaSubtitle}</p>
           <div className="mt-8 flex flex-wrap justify-center gap-2.5">
-            <MagneticPill variant="dark" href={`mailto:${c.email}`} data-cursor="external" data-cursor-label="Open">
-              <RollingLink as="span">{c.email}</RollingLink>
+            <MagneticPill variant="dark" href={`mailto:${content.email}`} data-cursor="external" data-cursor-label={content.ui.cursorOpen}>
+              <RollingLink as="span">{content.email}</RollingLink>
               <span className="arrow" aria-hidden="true">↗</span>
             </MagneticPill>
-            <MagneticPill variant="primary" href={c.whatsapp} target="_blank" rel="noopener noreferrer" data-cursor="external" data-cursor-label="Open">
+            <MagneticPill variant="primary" href={content.whatsapp} target="_blank" rel="noopener noreferrer" data-cursor="external" data-cursor-label={content.ui.cursorOpen}>
               <WhatsAppIcon />
               <RollingLink as="span">WhatsApp</RollingLink>
               <span className="arrow" aria-hidden="true">↗</span>
+            </MagneticPill>
+            <MagneticPill variant="primary" href="https://www.linkedin.com/in/vitoraok1/" target="_blank" rel="noopener noreferrer" data-cursor="external" data-cursor-label={content.ui.cursorOpen}>
+              <RollingLink as="span">LinkedIn</RollingLink>
+              <span className="arrow" aria-hidden="true">↗</span>
+            </MagneticPill>
+            <MagneticPill variant="primary" href={content.cvUrl} target="_blank" rel="noopener noreferrer" data-cursor="external" data-cursor-label={content.ui.cursorOpen}>
+              <RollingLink as="span">{content.ui.cvLabel}</RollingLink>
+              <span className="arrow" aria-hidden="true">↓</span>
             </MagneticPill>
           </div>
         </motion.div>

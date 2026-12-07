@@ -1,17 +1,19 @@
 import type { EmbedId } from './CaseVisuals'
+import { pt } from './content.pt'
+import type { Locale } from './i18n'
 
 // Todo o conteúdo editável do site. Imagens: troque as URLs por arquivos em /public (ex: '/projects/foo/cover.jpg').
 
 export const name = 'Vitor Aoki'
-export const year = '2026'
+export const year = String(new Date().getFullYear())
 export const email = 'contact@stiv.design'
 export const location = 'Itajaí, SC — Brazil'
 
-export const headline = ['I design and build', 'public digital services.']
+export const headline = ['I design and build', 'complex digital products.']
 export const heroImage = 'https://picsum.photos/seed/itajai-hero/2400/1100' // TODO
 
 export const about =
-  'UX/UI designer and front-end developer at the Secretaria de Tecnologia de Itajaí. I turn city services into interfaces people can actually use, from research and flows to the components that ship to production.'
+  'Vitor Aoki — Senior UX/UI Designer & Front-End Developer. I design and build complex digital products — from research, architecture and design systems to production front-end.'
 
 export const worksIntro =
   'A selection of products I designed and helped build for the city of Itajaí, focused on clarity for citizens and speed for public servants.'
@@ -39,6 +41,7 @@ export type Project = {
   liveUrl?: string
   links?: { label: string; href: string }[]
   summary: string
+  highlights: [string, string, string]
   intro: string
   chapters: Chapter[]
 }
@@ -53,7 +56,7 @@ const square = (src: string): ProjectSlide => ({ src, w: 1440, h: 1440 })
 const portrait = (src: string): ProjectSlide => ({ src, w: 1080, h: 1350 })
 const wide = (src: string): ProjectSlide => ({ src, w: 1440, h: 900 })
 
-export const projects: Project[] = [
+const englishProjects = [
   {
     slug: 'sigic',
     name: 'SIGIC',
@@ -66,6 +69,11 @@ export const projects: Project[] = [
     video: '/projects/sigic/video.mp4',
     liveUrl: 'https://sigic.itajai.sc.gov.br/',
     summary: 'One platform for Itajaí’s disaster response: occurrences, shelters and documents.',
+    highlights: [
+      'Emergency calls, shelters and reports were managed in separate tools.',
+      'Designed the visual identity, screens and workflows.',
+      'Three integrated modules with a shared design system for web, tablet and mobile.',
+    ],
     intro:
       'During floods and landslides, Itajaí’s Civil Defense handles emergency calls, shelters and technical reports in separate tools. SIGIC brings them into one integrated system with three modules. I designed the visual identity of SIGIC and its modules, and all of the screens and flows, from the occurrence list to shelter check-in on a phone.',
     chapters: [
@@ -102,7 +110,7 @@ export const projects: Project[] = [
       },
       {
         title: 'Outcome',
-        text: 'SIGIC gives the Civil Defense a single brand and a single interface for the whole response, from the first call to the final report. The modules share patterns and components, so teams moving between them don’t have to learn a new tool. (Space reserved for metrics once the system is in use.)',
+        text: 'SIGIC integrates three modules for the Civil Defense: SGO for occurrences, SGA for shelters and SGD for documents. The work includes a brand system for four products, a shared design system across web, tablet and mobile, and end-to-end workflows from the first incident report to the technical report.',
         images: [],
       },
     ],
@@ -119,6 +127,11 @@ export const projects: Project[] = [
     video: '/projects/itajai-reconhece/video.mp4',
     liveUrl: 'https://reconhece.itajai.sc.gov.br/',
     summary: 'A city program that recognizes companies and civil society organizations, from sign-up to the award ceremony.',
+    highlights: [
+      'Applicants and reviewers needed to track a multi-stage awards process.',
+      'Designed both panels and co-developed the React front end and API integration.',
+      'Public landing page and panels covering applications, evaluation, appeals and awards.',
+    ],
     intro:
       'Itajaí Reconhece is the city’s yearly program to recognize companies and civil society organizations (OSCs) for their social, economic and environmental practices. An organization signs up with its CNPJ, accepts the rules and sends its documents. A committee checks eligibility, then the organization submits evidence of its practices, evaluators score it, there is a window for appeals, and the results lead to an award ceremony. I redesigned the landing page and designed every screen of the system, for both the organization panel and the committee panel. I also built a large part of the front-end and its integration with the API, working with another front-end developer who built the rest.',
     chapters: [
@@ -157,52 +170,6 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: 'itajai-360',
-    name: 'Itajaí 360',
-    year: '2026',
-    role: 'Landing Page Development, Hero Video',
-    team: 'Secretaria de Tecnologia de Itajaí, Secretaria de Desenvolvimento Urbano e Habitação, with OSPA Place',
-    disciplines: ['Front-end', 'Motion'],
-    cover: itajai360('00-cover'),
-    slides: [
-      square(itajai360('00-cover')),
-      { ...wide('/projects/itajai-360/hero-video.mp4'), video: true, poster: itajai360('hero-poster') },
-      ...['01-landing-hero', '03-landing-features', '04-landing-partnership'].map(f => wide(itajai360(f))),
-    ],
-    video: '/projects/itajai-360/video.mp4',
-    liveUrl: 'https://360.itajai.sc.gov.br/',
-    summary: 'Public landing page and hero motion video introducing Itajaí’s urban intelligence platform.',
-    intro:
-      'Itajaí 360 is the first municipal platform of its kind in Santa Catarina, digitizing the city’s Master Plan and urban zoning laws so architects, developers and citizens can check any lot’s building potential in minutes. The interactive map, simulator and AI assistant were built by partner govtech OSPA Place, and the visual identity was created by an external agency. My scope was building the public landing page in React and Tailwind and producing the aerial hero video.',
-    chapters: [
-      {
-        title: 'Landing page',
-        text: 'Designed as a clear, fast entry point before users jump into the map platform. The page opens with a full-bleed aerial view of Itajaí, explains the platform’s core value in three quick metrics, breaks down the four main capabilities (interactive zoning map, building-potential simulator, AI legislation assistant and PDF feasibility studies), and walks through the three-step workflow on both desktop and mobile.',
-        images: [
-          itajai360('01-landing-hero'),
-          itajai360('02-landing-about'),
-          itajai360('03-landing-features'),
-          itajai360('04-landing-partnership'),
-        ],
-      },
-      {
-        title: 'Hero video',
-        text: 'I edited and graded the looping hero video from aerial footage of Itajaí, paced to sit quietly behind the headline and call to action without competing for attention. The video ships with a lightweight poster frame and progressive encoding so the hero renders immediately even on slower connections.',
-        images: ['/projects/itajai-360/hero-video.mp4'],
-      },
-      {
-        title: 'Build',
-        text: 'Built with React 19, Vite and Tailwind v4 as a lightweight static landing page. Sections animate in on scroll while respecting reduced-motion preferences, the hero swaps cleanly between desktop and mobile crops, and the partnership band pairs the City Hall building photo with an indigo gradient scrim that keeps text legible across breakpoints.',
-        images: [],
-      },
-      {
-        title: 'Outcome',
-        text: 'The landing page gives citizens, architects and investors a direct front door to Itajaí 360 and sets clear expectations before entering the platform. Platform engineering (map, simulator and AI assistant) by OSPA Place; brand identity and institutional YouTube videos by external agency.',
-        images: [],
-      },
-    ],
-  },
-  {
     slug: 'conecta-i',
     name: 'Conecta.í + Servidor',
     year: '2025–2026',
@@ -223,6 +190,11 @@ export const projects: Project[] = [
       { label: 'Servidor · Google Play', href: 'https://play.google.com/store/apps/details?id=br.gov.sc.itajai.conectaisp.appv2&hl=pt' },
     ],
     summary: 'Redesigning Itajaí’s super-app for citizens and public servants, with ~130 custom icons, Lottie motion and a public landing page.',
+    highlights: [
+      'Dozens of city services needed to be easier to find across two apps.',
+      'Led the UX/UI redesign for the citizen and public servant apps.',
+      'Shared navigation and components, custom icons, Lottie animations and a public landing page.',
+    ],
     intro:
       'Conecta.í is the city of Itajaí’s official mobile app, bringing dozens of municipal services—from healthcare and transit to Civil Defense alerts and sports court bookings—into one place, alongside a dedicated companion app for public servants (Conecta.í Servidor). I led the UX/UI redesign for version 3.0 across both apps, refined the existing brand mark for digital legibility, created a custom icon library of roughly 130 icons, produced the Lottie loading animations and designed the promotional landing page.',
     chapters: [
@@ -277,6 +249,11 @@ export const projects: Project[] = [
     video: '/projects/setec-portal/video.mp4',
     liveUrl: 'https://setec.itajai.sc.gov.br/',
     summary: 'Visual identity system and public portal for Itajaí’s Secretariat of Technology.',
+    highlights: [
+      'The technology secretariat needed an identity and one place for services, projects and news.',
+      'Designed the visual identity and public portal interface.',
+      'A brand system for print and digital materials and a public portal design.',
+    ],
     intro:
       'SETEC—Itajaí’s Secretariat of Technology—needed a visual identity that reflected its role building the city’s digital services, along with a clear public portal for its projects, services and news. I designed the brand system from concept and symbol to everyday applications, and designed the interface of the new website.',
     chapters: [
@@ -298,7 +275,7 @@ export const projects: Project[] = [
       {
         title: 'Applications',
         text: 'The identity extends consistently across physical and digital touchpoints—from staff badges, business cards, letterhead and team merchandise to app icons, favicons and social media.',
-        images: [setec('08-badge'), setec('09-cards'), setec('10-letterhead'), setec('11-mug'), setec('12-favicon'), setec('13-social'), setec('14-polo'), setec('16-devices')],
+        images: [setec('08-badge'), setec('09-cards'), setec('10-letterhead'), setec('11-mug'), setec('12-favicon'), setec('13-social'), setec('14-polo'), '/projects/setec-portal/video.mp4'],
       },
       {
         title: 'Website',
@@ -312,7 +289,60 @@ export const projects: Project[] = [
       },
     ],
   },
-]
+  {
+    slug: 'itajai-360',
+    name: 'Itajaí 360',
+    year: '2026',
+    role: 'Landing Page Development, Hero Video',
+    team: 'Secretaria de Tecnologia de Itajaí, Secretaria de Desenvolvimento Urbano e Habitação, with OSPA Place',
+    disciplines: ['Front-end', 'Motion'],
+    cover: itajai360('00-cover'),
+    slides: [
+      square(itajai360('00-cover')),
+      { ...wide('/projects/itajai-360/hero-video.mp4'), video: true, poster: itajai360('hero-poster') },
+      ...['01-landing-hero', '03-landing-features', '04-landing-partnership'].map(f => wide(itajai360(f))),
+    ],
+    video: '/projects/itajai-360/video.mp4',
+    liveUrl: 'https://360.itajai.sc.gov.br/',
+    summary: 'Public landing page and hero motion video introducing Itajaí’s urban intelligence platform.',
+    highlights: [
+      'Users needed a clear entry point to the city’s zoning and planning tools.',
+      'Built the public landing page and produced the aerial hero video.',
+      'Responsive React landing page explaining the map, simulator, AI assistant and PDF studies.',
+    ],
+    intro:
+      'Itajaí 360 is the first municipal platform of its kind in Santa Catarina, digitizing the city’s Master Plan and urban zoning laws so architects, developers and citizens can check any lot’s building potential in minutes. The interactive map, simulator and AI assistant were built by partner govtech OSPA Place, and the visual identity was created by an external agency. My scope was building the public landing page in React and Tailwind and producing the aerial hero video.',
+    chapters: [
+      {
+        title: 'Landing page',
+        text: 'Designed as a clear, fast entry point before users jump into the map platform. The page opens with a full-bleed aerial view of Itajaí, explains the platform’s core value in three quick metrics, breaks down the four main capabilities (interactive zoning map, building-potential simulator, AI legislation assistant and PDF feasibility studies), and walks through the three-step workflow on both desktop and mobile.',
+        images: [
+          itajai360('01-landing-hero'),
+          itajai360('02-landing-about'),
+          itajai360('03-landing-features'),
+          itajai360('04-landing-partnership'),
+        ],
+      },
+      {
+        title: 'Hero video',
+        text: 'I edited and graded the looping hero video from aerial footage of Itajaí, paced to sit quietly behind the headline and call to action without competing for attention. The video ships with a lightweight poster frame and progressive encoding so the hero renders immediately even on slower connections.',
+        images: ['/projects/itajai-360/hero-video.mp4'],
+      },
+      {
+        title: 'Build',
+        text: 'Built with React 19, Vite and Tailwind v4 as a lightweight static landing page. Sections animate in on scroll while respecting reduced-motion preferences, the hero swaps cleanly between desktop and mobile crops, and the partnership band pairs the City Hall building photo with an indigo gradient scrim that keeps text legible across breakpoints.',
+        images: [],
+      },
+      {
+        title: 'Outcome',
+        text: 'The landing page gives citizens, architects and investors a direct front door to Itajaí 360 and sets clear expectations before entering the platform. Platform engineering (map, simulator and AI assistant) by OSPA Place; brand identity and institutional YouTube videos by external agency.',
+        images: [],
+      },
+    ],
+  },
+] as const satisfies Project[]
+
+export const projects: Project[] = englishProjects
 
 export const footerImage = 'https://picsum.photos/seed/itajai-footer/2400/1400' // TODO
 
@@ -325,12 +355,12 @@ export const services = {
   columns: [
     { title: 'Design', items: ['User flows & UX', 'UI design', 'Design systems', 'Visual identity', 'Iconography'] },
     { title: 'Development', items: ['React & TypeScript', 'Tailwind CSS', 'Component libraries', 'Motion & interaction', 'Accessibility'] },
-    { title: 'Working with', items: ['Public sector', 'Citizen services', 'Internal tools', 'Emergency response', 'Multidisciplinary teams'] },
+    { title: 'Working with', items: ['Multi-module platforms', 'Mobile & web apps', 'Internal tools', 'Emergency response', 'Public digital services'] },
   ],
 }
 
 export const experience: { company: string; role: string; period: string }[] = [
-  { company: 'BRD Soluções em Tecnologia', role: 'Senior UX/UI Designer', period: 'Oct 2025 — Present' },
+  { company: 'BRD Soluções (SETEC Itajaí)', role: 'Senior UX/UI Designer', period: 'Oct 2025 — Present' },
   { company: 'ARUS T.I', role: 'Game Developer', period: 'Oct 2023 — Oct 2025' },
   { company: 'Ilustrastiv', role: 'Illustrator', period: 'Nov 2021 — Oct 2023' },
   { company: 'Morena Rosa Group', role: 'Designer', period: 'Aug 2014 — May 2021' },
@@ -338,7 +368,7 @@ export const experience: { company: string; role: string; period: string }[] = [
 ]
 
 export const bio =
-  'At the Secretaria de Tecnologia de Itajaí, design and front-end sit at the same desk. I start with the people relying on a service—citizens on a phone, public servants at a counter, Civil Defense teams in the field—and carry that context straight into production code.'
+  'Over 12 years across visual design, illustration, game development and digital products led me to work at the intersection of UX/UI and front-end engineering. Today, through BRD Soluções at Itajaí’s Tech Secretariat (SETEC), I design and ship multi-module platforms and public apps — starting from real users in the field and carrying that clarity straight into production code.'
 
 export const principles: { n: string; text: string }[] = [
   { n: '01', text: 'Clarity beats decoration—especially when people can’t opt out of the service.' },
@@ -375,8 +405,396 @@ export const gallery: GalleryItem[] = [
   { label: 'Conecta.í — Services', span: 4, src: conectai('02-services-citizen') },
 ]
 
-export const whatsapp = 'https://wa.me/5544998906914?text=' + encodeURIComponent('Olá Vitor! Vi seu portfólio e gostaria de conversar.')
+export const whatsapp = 'https://wa.me/5544998906914'
 
-export const impactPhrase = 'Good public design goes unnoticed. It just works.'
+export const impactPhrase = 'Clarity is what makes design work.'
 
-export const ctaSubtitle = 'Have a project, product or role in mind? Send a note—I usually reply within two days.'
+export const ctaSubtitle = 'Open to Senior UX/UI Designer & Front-End Developer roles — remote, Brazil & international. Usually reply within two days.'
+
+const ui = {
+  work: 'Work',
+  about: 'About',
+  contact: 'Contact',
+  home: 'Home',
+  mainNav: 'Main',
+  language: 'Language',
+  intro: 'Intro',
+  selectedProjects: 'Selected Projects',
+  readCase: 'Read case study',
+  highlights: 'At a glance',
+  projectLink: 'Project Link',
+  visitSite: 'Visit site',
+  date: 'Date',
+  services: 'Services',
+  experience: 'Experience',
+  processTitle: 'Designing the journey, not just the outcome.',
+  experiments: 'Experiments',
+  experimentsTitle: 'Before the grid, there’s a mood.',
+  contactTitle: 'Ready to build something great together?',
+  cvLabel: 'CV (PDF)',
+  allWork: 'All work',
+  role: 'Role',
+  year: 'Year',
+  team: 'Team',
+  disciplines: 'Disciplines',
+  overview: 'Overview',
+  nextProject: 'Next project',
+  cursorViewCase: 'View case',
+  cursorOpen: 'Open',
+  copyEmail: 'Copy email',
+  copied: 'Copied ✓',
+  emailCopied: 'Email copied',
+  whatsappMessage: 'Hi Vitor! I saw your portfolio and would like to chat.',
+  moodboardAlts: [
+    'Sculptural stone bench in twilight indigo',
+    'Warm peach still life on travertine',
+    'Chrome tubular chair against cool lilac',
+    'Violet anemone on off-white studio surface',
+    'Prismatic frosted glass refracting lavender and peach',
+    'Folded paper study in warm sunlight',
+  ],
+}
+
+const embeds = {
+  sigicArchitecture: {
+    occurrencesDispatch: 'Occurrences & Dispatch',
+    dispatchFieldTeams: 'Dispatch & Field Teams',
+    desktopMobile: 'Desktop · Mobile',
+    shelterHandoff: 'Displaced families routed to nearest open shelter',
+    logEmergency: 'Log emergency',
+    addressSeverityRescueNeed: 'Address, severity & rescue need',
+    duplicateCheck: 'Duplicate check',
+    duplicateCheckDetail: 'Flags existing calls on same street',
+    agencyRouting: 'Agency routing',
+    fireTransitUtilitySupport: 'Fire, transit & utility support',
+    statusKanban: 'Status kanban',
+    openInProgressResolved: 'Open, in progress & resolved',
+    shelterIntakeOccupancy: 'Shelter Intake & Occupancy',
+    shelterCoordinators: 'Shelter Coordinators',
+    tabletPhoneOffline: 'Tablet · Phone (Offline)',
+    inspectionHandoff: 'Affected properties trigger technical inspection demand',
+    familyCheckIn: 'Family check-in',
+    familyCheckInDetail: 'Single intake at the shelter door',
+    membersPets: 'Members & pets',
+    dependentsUntutoredAnimals: 'Dependents & untutored animals',
+    liveOccupancy: 'Live occupancy',
+    bedCapacityOverloadAlerts: 'Bed capacity & overload alerts',
+    signedCheckout: 'Signed checkout',
+    digitalTermOnFamilyExit: 'Digital term on family exit',
+    inspectionsTechnicalReports: 'Inspections & Technical Reports',
+    civilDefenseEngineers: 'Civil Defense Engineers',
+    desktopPdfQr: 'Desktop · PDF / QR',
+    commandHandoff: 'Live operational telemetry aggregated into command overview',
+    demandQueue: 'Demand queue',
+    priorityDeadlineAssignee: 'Priority, deadline & assignee',
+    fieldSchedule: 'Field schedule',
+    inspectionCalendarHistory: 'Inspection calendar & history',
+    modularReport: 'Modular report',
+    configurableSectionsPhotos: 'Configurable sections & photos',
+    verifiedPdf: 'Verified PDF',
+    watermarkSignatureQrCode: 'Watermark, signature & QR code',
+    monitoringFollowUp: 'Monitoring & Follow-up',
+    commandCenter: 'Command Center',
+    desktopDashboard: 'Desktop Dashboard',
+    operationalAlerts: 'Operational alerts',
+    criticalOverloadStalledCases: 'Critical overload & stalled cases',
+    incidentMap: 'Incident map',
+    affectedStreetsOpenShelters: 'Affected streets & open shelters',
+    liveKpis: 'Live KPIs',
+    rescuesBedsPendingReports: 'Rescues, beds & pending reports',
+    auditHistory: 'Audit history',
+    endToEndCaseTraceability: 'End-to-end case traceability',
+    eyebrow: 'System Architecture & End-to-End Flow',
+    heading: 'From emergency call to final report',
+    description: 'One shared platform connecting dispatch, field shelters, and technical inspections—eliminating duplicate family records across disaster response teams.',
+    allStages: 'All stages',
+    moduleHint: 'Click a module to focus',
+    sharedPlatformLayer: 'Shared Platform Layer',
+    sharedPlatformCaption: 'Consistent across SGO, SGA, and SGD',
+    unifiedNavigation: 'Unified Navigation',
+    unifiedNavigationDetail: 'Shared sidebar, Ctrl+K search & module switcher',
+    disasterContext: 'Disaster Context',
+    disasterContextDetail: 'Switch active city & event from any screen',
+    singleRegistry: 'Single Registry',
+    singleRegistryDetail: 'People & families registered once, reused everywhere',
+    roleAccess: 'Role Access',
+    roleAccessDetail: 'Scoped views for dispatch, shelters & admins',
+  },
+  sigicComponents: {
+    sgoOccurrences: 'SGO · Occurrences',
+    occurrenceStatusCounts: '19 NA · 18 EA',
+    unassignedInProgress: 'Unassigned + in progress',
+    sgaShelters: 'SGA · Shelters',
+    shelterCapacityPercent: '112% capacity',
+    centralShelterAboveCapacity: 'Central shelter above capacity',
+    sgdDocuments: 'SGD · Documents',
+    awaitingReview: 'Awaiting review',
+    technicalInspectionReports: 'Technical inspection reports',
+    civilDefenseCore: 'Civil Defense Core',
+    modulesSynced: 'Modules synced',
+    activeDisasterCommand: 'Active disaster command',
+    eyebrow: 'Design System · Shared Components',
+    heading: 'One visual language across three modules',
+    description: 'Module color tokens, unified navigation shell, status badges, metric cards, and operational alerts built once and reused across SGO, SGA, and SGD.',
+    moduleSurfaceTokens: 'Module & Surface Tokens',
+    typographyAndCanvas: 'Typography: Gotham / Inter · Canvas #F4F7FB',
+    primary: 'Primary',
+    sigicNavy: 'SIGIC Navy',
+    occurrences: 'Occurrences',
+    alertAmber: 'Alert Amber',
+    shelters: 'Shelters',
+    shelterEmerald: 'Shelter Emerald',
+    documents: 'Documents',
+    documentBlue: 'Document Blue',
+    unifiedNavigation: 'Unified Navigation',
+    interactive: 'Interactive',
+    searchRecords: 'Search records...',
+    modules: 'Modules',
+    floodEvent: 'Flood Event',
+    badgesPriorityStates: 'Badges, Priority & States',
+    semanticScale: 'Semantic Scale',
+    severityAlerts: 'Severity & Alerts',
+    critical: 'Critical',
+    warning: 'Warning',
+    info: 'Info',
+    resolved: 'Resolved',
+    operationalField: 'Operational & Field',
+    todayCount: '+6 today',
+    offlineQueue: 'Offline Queue',
+    qrVerified: 'QR Verified',
+    activeModuleKpi: 'Active Module KPI',
+    sgoDuplicateCheck: 'SGO · Duplicate Check',
+    duplicateMatchCount: '2 matches',
+    possibleDuplicateAtThisAddress: 'Possible duplicate at this address',
+    duplicateWarningDetail: 'Matching street logged 14 min ago. Compare before saving a new ticket.',
+  },
+  reconheceCycle: {
+    applications: 'Applications',
+    applicationDates: 'Aug 10 – Aug 20',
+    guidedRegistrationUploads: 'Guided registration & uploads',
+    registrationDetail: 'Sign up with CNPJ, pick profile (Company or OSC), accept rules, and attach required documents.',
+    cycleSetupPublishing: 'Cycle setup & publishing',
+    cycleSetupDetail: 'Configure dates, edit rules & notices via Tiptap, and order document checklists via drag-and-drop.',
+    eligibility: 'Eligibility',
+    eligibilityDates: 'Aug 21 – Aug 30',
+    fixLoop: '↺ Fix Loop',
+    reCheck: '↺ Re-check',
+    trackStatusFixIssues: 'Track status & fix issues',
+    statusTrackingDetail: 'See approved files vs. flagged divergences with reviewer comments; re-upload corrected documents.',
+    documentReviewQueue: 'Document review queue',
+    documentReviewDetail: 'Expand each applicant’s checklist, approve valid files, or flag divergences and re-verify uploads.',
+    evidence: 'Evidence',
+    evidenceDates: 'Sep 01 – Sep 30',
+    submitImpactPractices: 'Submit impact practices',
+    impactPracticesDetail: 'Eligible organizations document social, economic, and environmental initiatives mapped to UN SDGs.',
+    submissionMonitoring: 'Submission monitoring',
+    submissionMonitoringDetail: 'Track completion rates across eligible organizations and assign evaluators to review queues.',
+    evaluation: 'Evaluation',
+    evaluationDates: 'Sep 30 – Oct 30',
+    readOnlyReviewState: 'Read-only review state',
+    readOnlyReviewDetail: 'Timeline locks edits while the committee scores submitted evidence; organization tracks active stage.',
+    criteriaBasedScoring: 'Criteria-based scoring',
+    criteriaScoringDetail: 'Evaluators score assigned organizations per category with structured rubrics and internal notes.',
+    appeals: 'Appeals',
+    appealDates: 'Oct 30 – Nov 06',
+    appealLoop: '↺ Appeal Loop',
+    reScore: '↺ Re-score',
+    scorePreviewAppeal: 'Score preview & appeal',
+    scorePreviewDetail: 'Inspect preliminary score breakdown and submit a formal appeal with justification within the window.',
+    appealDeliberation: 'Appeal deliberation',
+    appealDeliberationDetail: 'Review contested criteria, adjust scores when justified, and record the official committee decision.',
+    results: 'Results',
+    resultDate: 'Nov 12',
+    officialRecognitionView: 'Official recognition view',
+    officialRecognitionDetail: 'View final score, status, and the exact UN Sustainable Development Goals recognized for the cycle.',
+    publishLockCycle: 'Publish & lock cycle',
+    publishResultsDetail: 'Release official results to all applicants and transition the cycle timeline to the ceremony stage.',
+    awards: 'Awards',
+    awardDate: 'Nov 26',
+    publicDirectorySeal: 'Public directory & seal',
+    publicDirectoryDetail: 'Recognized organizations appear in the public awards showcase searchable by year and category.',
+    awardedRegistryManagement: 'Awarded registry management',
+    awardedRegistryDetail: 'Manage the public list of recognized organizations and archive the completed annual cycle.',
+    eyebrow: 'Service Blueprint · 7-Stage Annual Cycle',
+    heading: 'Two panels synchronized on one timeline',
+    description: 'How participating organizations and the evaluation committee move through each annual stage—including exception loops for document fixes and appeals.',
+    all7Stages: 'All 7 stages',
+    exceptionLoops: '↺ Exception loops',
+    cycleStage: 'Cycle Stage',
+    organizationPanelCompaniesOscs: 'Organization Panel (Companies & OSCs)',
+    committeePanelReviewersAdmins: 'Committee Panel (Reviewers & Admins)',
+    org: 'Org ·',
+    committee: 'Committee ·',
+    standardProgression: 'Standard progression',
+    deviationRevisionLoop: 'Deviation / revision loop',
+    cycleCompletion: 'Cycle completion',
+    deadlineLegend: 'Single shared deadline lock across both panels',
+  },
+  reconheceComponents: {
+    applications: 'Applications',
+    stageDate1: '08/10—08/20',
+    eligibility: 'Eligibility',
+    stageDate2: '08/21—08/30',
+    evidence: 'Evidence',
+    stageDate3: '09/01—09/30',
+    evaluation: 'Evaluation',
+    stageDate4: '09/30—10/30',
+    appeals: 'Appeals',
+    stageDate5: '10/30—11/06',
+    results: 'Results',
+    stageDate6: '11/12',
+    awards: 'Awards',
+    stageDate7: '11/26',
+    eyebrow: 'Component System · React & Theming',
+    heading: 'Shared UI primitives in light and dark mode',
+    description: 'Interactive Cycle Card replicated from the Figma component, paired with the schedule DatePicker, semantic badges, and light/dark theme parity.',
+    cycleCardHint: 'Cycle Card Component · Click any stage to preview states',
+    stageColorLegend: 'Completed #1F8A5B · Active #102BB8 · Locked #E7EAF2',
+    currentCycle: 'Current cycle',
+    currentCycleDetail: 'Track the stages and deadlines for your participation in the program.',
+    currentStage: 'Current stage',
+    datePicker: 'DatePicker',
+    cycleSchedule: 'Cycle Schedule',
+    scheduleMonth: 'September 2026',
+    today: 'Today',
+    mo: 'Mo',
+    tu: 'Tu',
+    we: 'We',
+    th: 'Th',
+    fr: 'Fr',
+    sa: 'Sa',
+    su: 'Su',
+    evidenceWindow: 'Evidence window',
+    evidenceDates: '30 days · Sep 01–30',
+    stageStatusSdgBadges: 'Stage, Status & SDG Badges',
+    semanticPills: 'Semantic Pills',
+    documentReviewStatus: 'Document & Review Status',
+    approved: '✓ Approved',
+    divergence: '! Divergence',
+    inReview: '◷ In Review',
+    daysLeft: '4 days left',
+    applicantProfileCycleTags: 'Applicant Profile & Cycle Tags',
+    privateCompany: 'Private Company',
+    civilSocietyOsc: 'Civil Society (OSC)',
+    cycle2026Active: 'Cycle 2026 · Active',
+    unSdgPracticePillars: 'UN SDG Practice Pillars',
+    sdg4Education: 'SDG 4 · Education',
+    sdg13Climate: 'SDG 13 · Climate',
+    sdg8DecentWork: 'SDG 8 · Decent Work',
+    themeParityLightDarkMode: 'Theme Parity · Light × Dark Mode',
+    themeParityDetail: 'Calibrated contrast for extended committee sessions',
+    lightMode: '☀ Light Mode',
+    signedApplicationForm: 'Signed Application Form',
+    verifiedByCommittee: 'Verified by committee',
+    proofOfLocalAddress: 'Proof of Local Address',
+    expired90DaysReUploaded: 'Expired (>90 days) · Re-uploaded',
+    documentApprovalCount: '8 of 12 documents approved',
+    reEvaluate: 'Re-evaluate',
+    darkMode: '☾ Dark Mode',
+  },
+  conectaMotion: {
+    conectaNavy: 'Conecta.í · Navy',
+    primaryMotionDetail: 'Primary citizen app loading & splash transition',
+    citizenPrimary: 'Citizen · Primary',
+    conectaLight: 'Conecta.í · Light',
+    lightMotionDetail: 'Light-surface and neutral loading variant',
+    citizenLight: 'Citizen · Light',
+    staffMotionDetail: 'Dedicated teal motion variant for public servants',
+    servidorTeal: 'Servidor · Teal',
+    eyebrow: 'Lottie / Bodymovin · Live Vector Motion',
+    heading: 'Three animated states, one lightweight vector system',
+    description: 'Exported from After Effects via Bodymovin/Lottie so splash and loading animations stay razor-sharp on every screen density at a fraction of video file size.',
+    replayAll: '↻ Replay all',
+  },
+  conectaIconography: {
+    eyebrow: 'SVG · Live Vector Set',
+    heading: '48 custom icons, one consistent stroke grid',
+    description: 'A selection from the ~130-icon library, rendered live from SVG in unified navy so strokes stay crisp at any screen density.',
+    icons: {
+      'alert-triangle': 'Alert triangle',
+      'announcement': 'Announcement',
+      'arrows-triangle': 'Arrows triangle',
+      'auction': 'Auction',
+      'book-of-law': 'Book of law',
+      'briefcase': 'Briefcase',
+      'building': 'Building',
+      'bus': 'Bus',
+      'calendar': 'Calendar',
+      'car': 'Car',
+      'cloud-raining': 'Cloud raining',
+      'cloud-sun': 'Cloud sun',
+      'construction': 'Construction',
+      'dengue': 'Dengue',
+      'dgp': 'DGP',
+      'droplets': 'Droplets',
+      'drugs': 'Drugs',
+      'health-attention': 'Health attention',
+      'hospital': 'Hospital',
+      'inspection': 'Inspection',
+      'kids': 'Kids',
+      'lightbulb': 'Lightbulb',
+      'line-chart': 'Line chart',
+      'map': 'Map',
+      'medical-cross': 'Medical cross',
+      'no-water': 'No water',
+      'old-support': 'Old support',
+      'online-support': 'Online support',
+      'opportunity': 'Opportunity',
+      'padel': 'Padel',
+      'palette': 'Palette',
+      'pawprint': 'Pawprint',
+      'receipt': 'Receipt',
+      'recycling-truck': 'Recycling truck',
+      'rh': 'RH',
+      'scales': 'Scales',
+      'siren': 'Siren',
+      'social-justice': 'Social justice',
+      'stack-of-books': 'Stack of books',
+      'streetlight': 'Streetlight',
+      'tap': 'Tap',
+      'tides': 'Tides',
+      'trash': 'Trash',
+      'users': 'Users',
+      'vaccine': 'Vaccine',
+      'virus': 'Virus',
+      'waves': 'Waves',
+      'woman': 'Woman',
+    },
+  },
+}
+
+const english = {
+  name, year, email, socials, headline, about, worksIntro, worksTitle, services,
+  experience, bio, principles, impactPhrase, ctaSubtitle, ui, embeds, projects,
+  cvUrl: '/vitor-aoki-cv-en.pdf',
+}
+
+type ChapterCopy<Chapters extends Chapter[]> = {
+  [Index in keyof Chapters]: Pick<Chapter, 'title' | 'text'>
+}
+
+export type SiteTranslation = Omit<typeof english, 'name' | 'year' | 'email' | 'socials' | 'projects'> & {
+  projects: {
+    [P in typeof englishProjects[number] as P['slug']]: Pick<Project, 'role' | 'team' | 'disciplines' | 'summary' | 'highlights' | 'intro'> & {
+      chapters: ChapterCopy<P['chapters']>
+    }
+  }
+}
+
+const portuguese = {
+  ...english,
+  ...pt,
+  projects: englishProjects.map((project): Project => {
+    const { chapters, ...translation } = pt.projects[project.slug]
+    return {
+      ...project,
+      ...translation,
+      chapters: project.chapters.map((chapter, index): Chapter => ({ ...chapter, ...chapters[index] })),
+    }
+  }),
+}
+
+export function getSiteContent(locale: Locale) {
+  const content = locale === 'pt' ? portuguese : english
+  return { ...content, whatsapp: `${whatsapp}?text=${encodeURIComponent(content.ui.whatsappMessage)}` }
+}

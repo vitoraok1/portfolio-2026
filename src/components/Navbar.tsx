@@ -1,15 +1,17 @@
-import { useState } from 'react'
+import { Fragment, useState } from 'react'
 import { motion, useMotionValueEvent, useReducedMotion, useScroll } from 'motion/react'
+import { useLocale } from '../i18n'
 import { dur, easeEditorial, heroPlayed } from '../motion'
 import RollingLink from './RollingLink'
 import { Pill } from './UI'
 
 const LINKS = [
-  ['Work', '#/works'],
-  ['About', '#/about'],
+  ['work', '#/works'],
+  ['about', '#/about'],
 ] as const
 
 export default function Navbar() {
+  const { locale, setLocale, content: { ui } } = useLocale()
   const reduce = useReducedMotion()
   const [enter] = useState(() => !heroPlayed())
   const [scrolled, setScrolled] = useState(false)
@@ -24,17 +26,32 @@ export default function Navbar() {
       animate={{ opacity: 1, y: 0 }}
       transition={reduce ? { duration: 0.4 } : { duration: dur.slow, delay: 0.55, ease: easeEditorial }}
     >
-      <div className="flex h-full items-center justify-between px-4 md:px-5">
-        <a href="#/" aria-label="stiv.design — home" className="py-2">
-          <img src="/brand/logo-black.svg" alt="" className="h-4 w-auto md:h-[18px]" />
+      <div className="flex h-full items-center justify-between px-2.5 sm:px-4 md:px-5">
+        <a href="#/" aria-label={`stiv.design — ${ui.home}`} className="shrink-0 py-2">
+          <img src="/brand/logo-black.svg" alt="" className="h-3.5 w-auto sm:h-4 md:h-[18px]" />
         </a>
-        <nav aria-label="Main" className="flex items-center gap-5 text-body font-medium text-ink">
+        <nav aria-label={ui.mainNav} className="flex items-center gap-1.5 whitespace-nowrap text-body font-medium text-ink sm:gap-5">
           {LINKS.map(([label, href]) => (
-            <RollingLink key={label} href={href}>{label}</RollingLink>
+            <RollingLink key={label} href={href}>{ui[label]}</RollingLink>
           ))}
-          <Pill href="#/contact">
+          <div role="group" aria-label={ui.language} className="flex items-center gap-0.5 text-body sm:gap-1.5">
+            {(['pt', 'en'] as const).map((option, index) => (
+              <Fragment key={option}>
+                {index > 0 && <span aria-hidden="true" className="text-ink-2/50">/</span>}
+                <button
+                  type="button"
+                  aria-pressed={locale === option}
+                  onClick={() => setLocale(option)}
+                  className={`min-h-11 min-w-6 cursor-pointer px-1 py-1.5 transition-colors sm:min-w-8 ${locale === option ? 'font-medium text-ink' : 'text-ink-2 hover:text-ink'}`}
+                >
+                  {option.toUpperCase()}
+                </button>
+              </Fragment>
+            ))}
+          </div>
+          <Pill href="#/contact" className="max-sm:px-3">
             <span aria-hidden="true" className="size-1.5 rounded-full bg-mood-3" />
-            Contact
+            {ui.contact}
           </Pill>
         </nav>
       </div>

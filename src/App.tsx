@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence, MotionConfig, motion, useReducedMotion } from 'motion/react'
-import * as c from './content'
+import { projects } from './content'
+import { LocaleProvider } from './i18n'
 import { dur, easeEditorial, easeOut } from './motion'
 import CaseStudy from './components/CaseStudy'
 import CustomCursor from './components/CustomCursor'
@@ -19,7 +20,7 @@ function useRoute() {
     return () => removeEventListener('hashchange', on)
   }, [])
   const slug = hash.match(/^#\/work\/(.+)$/)?.[1]
-  return c.projects.find(p => p.slug === slug)
+  return projects.find(p => p.slug === slug)?.slug
 }
 
 /** Rola até a âncora da Home (#/works → #works). Sem âncora: topo. */
@@ -45,13 +46,13 @@ function Home() {
   )
 }
 
-export default function App() {
-  const project = useRoute()
+function Portfolio() {
+  const slug = useRoute()
   const reduce = useReducedMotion()
 
   // Âncoras da Home: instantâneo no carregamento, suave nos cliques (sem scroll-behavior global, SPEC-MOTION §6c)
   useEffect(() => {
-    if (project) return
+    if (slug) return
     scrollToAnchor('instant')
     const onHash = () => scrollToAnchor(reduce ? 'instant' : 'smooth')
     // clicar de novo no link da âncora atual não dispara hashchange
@@ -65,7 +66,7 @@ export default function App() {
       removeEventListener('hashchange', onHash)
       document.removeEventListener('click', onClick)
     }
-  }, [project, reduce])
+  }, [slug, reduce])
 
   return (
     <MotionConfig reducedMotion="user">
@@ -73,17 +74,25 @@ export default function App() {
       <Navbar />
       <AnimatePresence mode="wait" initial={false} onExitComplete={() => scrollTo({ top: 0, behavior: 'instant' })}>
         <motion.main
-          key={project?.slug ?? 'home'}
+          key={slug ?? 'home'}
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0, transition: { duration: reduce ? 0.2 : dur.slow, ease: easeEditorial } }}
           exit={{ opacity: 0, y: -8, transition: { duration: reduce ? 0.2 : 0.3, ease: easeOut } }}
           // voltando do case para uma âncora da Home (#/works): salta direto, já com a página nova montada
-          onAnimationStart={() => !project && scrollToAnchor('instant')}
+          onAnimationStart={() => !slug && scrollToAnchor('instant')}
         >
-          {project ? <CaseStudy p={project} /> : <Home />}
+          {slug ? <CaseStudy slug={slug} /> : <Home />}
         </motion.main>
       </AnimatePresence>
       <Footer />
     </MotionConfig>
+  )
+}
+
+export default function App() {
+  return (
+    <LocaleProvider>
+      <Portfolio />
+    </LocaleProvider>
   )
 }
