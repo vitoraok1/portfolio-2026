@@ -21,6 +21,8 @@ export const socials = [
   { label: 'GITHUB', href: 'https://github.com/vitoraok1' },
 ]
 
+export type ProjectSlide = { src: string; w: number; h: number; video?: boolean; poster?: string }
+
 export type Chapter = { title: string; text: string; images: string[]; embeds?: EmbedId[] }
 
 export type Project = {
@@ -31,6 +33,8 @@ export type Project = {
   team: string
   disciplines: string[]
   cover: string
+  /** carrossel da home (SPEC-UXUI-V2 §5) */
+  slides: ProjectSlide[]
   video?: string
   liveUrl?: string
   links?: { label: string; href: string }[]
@@ -45,6 +49,10 @@ const reconhece = (f: string) => `/projects/itajai-reconhece/${f}.jpg`
 const itajai360 = (f: string) => `/projects/itajai-360/${f}.jpg`
 const conectai = (f: string) => `/projects/conecta-i/${f}.jpg`
 
+const square = (src: string): ProjectSlide => ({ src, w: 1440, h: 1440 })
+const portrait = (src: string): ProjectSlide => ({ src, w: 1080, h: 1350 })
+const wide = (src: string): ProjectSlide => ({ src, w: 1440, h: 900 })
+
 export const projects: Project[] = [
   {
     slug: 'sigic',
@@ -54,7 +62,9 @@ export const projects: Project[] = [
     team: 'Secretaria de Tecnologia de Itajaí, with Defesa Civil de Itajaí',
     disciplines: ['Identity', 'UX', 'UI'],
     cover: sigic('00-cover'),
+    slides: [square(sigic('00-cover')), ...['06-platform-dashboard-full', '10-sgo-painel', '22-landing-desktop', '15-sga-cadastro', '07-platform-mobile'].map(f => portrait(sigic(f)))],
     video: '/projects/sigic/video.mp4',
+    liveUrl: 'https://sigic.itajai.sc.gov.br/',
     summary: 'One platform for Itajaí’s disaster response: occurrences, shelters and documents.',
     intro:
       'During floods and landslides, Itajaí’s Civil Defense handles emergency calls, shelters and technical reports in separate tools. SIGIC brings them into one integrated system with three modules. I designed the visual identity of SIGIC and its modules, and all of the screens and flows, from the occurrence list to shelter check-in on a phone.',
@@ -105,6 +115,7 @@ export const projects: Project[] = [
     team: 'Secretaria de Tecnologia de Itajaí',
     disciplines: ['UX', 'UI', 'Front-end'],
     cover: reconhece('00-cover'),
+    slides: [square(reconhece('00-cover')), ...['01-landing-hero', '09-org-panel', '13-committee-evaluation', '04-landing-mobile', '21-dark-theme'].map(f => portrait(reconhece(f)))],
     video: '/projects/itajai-reconhece/video.mp4',
     liveUrl: 'https://reconhece.itajai.sc.gov.br/',
     summary: 'A city program that recognizes companies and civil society organizations, from sign-up to the award ceremony.',
@@ -153,6 +164,11 @@ export const projects: Project[] = [
     team: 'Secretaria de Tecnologia de Itajaí, Secretaria de Desenvolvimento Urbano e Habitação, with OSPA Place',
     disciplines: ['Front-end', 'Motion'],
     cover: itajai360('00-cover'),
+    slides: [
+      square(itajai360('00-cover')),
+      { ...wide('/projects/itajai-360/hero-video.mp4'), video: true, poster: itajai360('hero-poster') },
+      ...['01-landing-hero', '03-landing-features', '04-landing-partnership'].map(f => wide(itajai360(f))),
+    ],
     video: '/projects/itajai-360/video.mp4',
     liveUrl: 'https://360.itajai.sc.gov.br/',
     summary: 'Public landing page and hero motion video introducing Itajaí’s urban intelligence platform.',
@@ -194,6 +210,11 @@ export const projects: Project[] = [
     team: 'Secretaria de Tecnologia de Itajaí',
     disciplines: ['UX', 'UI', 'Iconography', 'Motion'],
     cover: conectai('00-cover'),
+    slides: [
+      square(conectai('00-cover')),
+      ...['01-nav-search', '02-services-citizen', '03-services-support', '05-servidor-apps'].map(f => portrait(conectai(f))),
+      { src: conectai('06-landing'), w: 2160, h: 2226 },
+    ],
     video: '/projects/conecta-i/video.mp4',
     links: [
       { label: 'Conecta.í · App Store', href: 'https://apps.apple.com/br/app/conecta-%C3%AD/id1315730380' },
@@ -252,6 +273,7 @@ export const projects: Project[] = [
     team: 'Secretaria de Tecnologia de Itajaí',
     disciplines: ['Identity', 'UI'],
     cover: setec('00-cover'),
+    slides: [{ src: setec('00-cover'), w: 2880, h: 1440 }, ...['05-symbol', '06-palette', '09-cards', '15-site', '16-devices'].map(f => portrait(setec(f)))],
     video: '/projects/setec-portal/video.mp4',
     liveUrl: 'https://setec.itajai.sc.gov.br/',
     summary: 'Visual identity system and public portal for Itajaí’s Secretariat of Technology.',
@@ -293,3 +315,68 @@ export const projects: Project[] = [
 ]
 
 export const footerImage = 'https://picsum.photos/seed/itajai-footer/2400/1400' // TODO
+
+// ── Home ──
+
+export const worksTitle = 'Digital products built for Itajaí.'
+
+export const services = {
+  quote: 'From early flows to production code, so nothing gets lost between Figma and the browser.',
+  columns: [
+    { title: 'Design', items: ['User flows & UX', 'UI design', 'Design systems', 'Visual identity', 'Iconography'] },
+    { title: 'Development', items: ['React & TypeScript', 'Tailwind CSS', 'Component libraries', 'Motion & interaction', 'Accessibility'] },
+    { title: 'Working with', items: ['Public sector', 'Citizen services', 'Internal tools', 'Emergency response', 'Multidisciplinary teams'] },
+  ],
+}
+
+export const experience: { company: string; role: string; period: string }[] = [
+  { company: 'BRD Soluções em Tecnologia', role: 'Senior UX/UI Designer', period: 'Oct 2025 — Present' },
+  { company: 'ARUS T.I', role: 'Game Developer', period: 'Oct 2023 — Oct 2025' },
+  { company: 'Ilustrastiv', role: 'Illustrator', period: 'Nov 2021 — Oct 2023' },
+  { company: 'Morena Rosa Group', role: 'Designer', period: 'Aug 2014 — May 2021' },
+  { company: 'Runas Designer', role: 'Artwork Finisher', period: 'Jan 2014 — Aug 2014' },
+]
+
+export const bio =
+  'At the Secretaria de Tecnologia de Itajaí, design and front-end sit at the same desk. I start with the people relying on a service—citizens on a phone, public servants at a counter, Civil Defense teams in the field—and carry that context straight into production code.'
+
+export const principles: { n: string; text: string }[] = [
+  { n: '01', text: 'Clarity beats decoration—especially when people can’t opt out of the service.' },
+  { n: '02', text: 'Map the full process before designing a screen. Bureaucracy breaks in the gaps.' },
+  { n: '03', text: 'Share patterns across tools so teams don’t relearn the interface for every module.' },
+  { n: '04', text: 'Move into code early. Real data and slow connections expose what static mocks hide.' },
+  { n: '05', text: 'Launch is the starting line. A public service only proves itself in daily use.' },
+]
+
+export type GalleryItem = {
+  label: string
+  /** colunas na grade de 12 (lg+) */
+  span: 3 | 4 | 5 | 8
+  src?: string
+  video?: string
+  poster?: string
+  icons?: string[]
+}
+
+const icon = (n: string) => `/projects/conecta-i/icons/${n}.svg`
+
+export const gallery: GalleryItem[] = [
+  { label: 'SIGIC — Brand', span: 8, src: sigic('01-brand-sigic') },
+  {
+    label: 'Conecta.í — Iconography',
+    span: 4,
+    icons: ['hospital', 'bus', 'dengue', 'siren', 'map', 'vaccine', 'padel', 'construction', 'lightbulb', 'scales', 'pawprint', 'cloud-raining'].map(icon),
+  },
+  { label: 'Itajaí 360 — Motion', span: 4, video: '/projects/itajai-360/hero-video.mp4', poster: itajai360('hero-poster') },
+  { label: 'SETEC — Badge', span: 4, src: setec('08-badge') },
+  { label: 'Itajaí Reconhece — Dark theme', span: 4, src: reconhece('21-dark-theme') },
+  { label: 'SIGIC — Mobile', span: 5, src: sigic('07-platform-mobile') },
+  { label: 'SETEC — Symbol', span: 3, src: setec('05-symbol') },
+  { label: 'Conecta.í — Services', span: 4, src: conectai('02-services-citizen') },
+]
+
+export const whatsapp = 'https://wa.me/5544998906914?text=' + encodeURIComponent('Olá Vitor! Vi seu portfólio e gostaria de conversar.')
+
+export const impactPhrase = 'Good public design goes unnoticed. It just works.'
+
+export const ctaSubtitle = 'Have a project, product or role in mind? Send a note—I usually reply within two days.'
