@@ -284,10 +284,6 @@ export function ClosingCta() {
               <RollingLink as="span">WhatsApp</RollingLink>
               <span className="arrow" aria-hidden="true">↗</span>
             </MagneticPill>
-            <MagneticPill variant="primary" href="https://www.linkedin.com/in/vitoraok1/" target="_blank" rel="noopener noreferrer" data-cursor="external" data-cursor-label={content.ui.cursorOpen}>
-              <RollingLink as="span">LinkedIn</RollingLink>
-              <span className="arrow" aria-hidden="true">↗</span>
-            </MagneticPill>
             <MagneticPill variant="primary" href={content.cvUrl} target="_blank" rel="noopener noreferrer" data-cursor="external" data-cursor-label={content.ui.cursorOpen}>
               <RollingLink as="span">{content.ui.cvLabel}</RollingLink>
               <span className="arrow" aria-hidden="true">↓</span>
