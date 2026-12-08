@@ -135,15 +135,6 @@ export function BioProcessSection() {
   return (
     <TwoCol id="about" title={content.ui.about}>
       <p className="max-w-[480px] text-ink-2">{content.bio}</p>
-      <h3 className="mt-10 text-title text-ink">{content.ui.processTitle}</h3>
-      <ol className="mt-4 flex flex-col gap-y-2.5">
-        {content.principles.map(pr => (
-          <li key={pr.n} className="flex gap-4">
-            <span className="text-ink-2">{pr.n}</span>
-            <span className="text-ink">{pr.text}</span>
-          </li>
-        ))}
-      </ol>
     </TwoCol>
   )
 }
