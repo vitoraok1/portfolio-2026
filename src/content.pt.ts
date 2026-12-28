@@ -603,7 +603,7 @@ export const pt = {
         },
         {
           title: 'Motion',
-          text: 'A animação confirma a ação e avisa do perigo. No modo de movimento reduzido, a transição de entrada dura 120 ms.',
+          text: 'A animação conecta o menu à pista, reforça a sensação de velocidade — com a Boia inclinando em postura aerodinâmica acima de 85 km/h — e confirma cada estado da interface. No modo de movimento reduzido, a transição de entrada dura 120 ms.',
         },
       ],
     },
