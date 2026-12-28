@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import type { SiteTranslation } from './content'
 import { useLocale } from './i18n'
+import { REDUCE, useMediaQuery } from './motion'
 
 export type EmbedId =
   | 'sigic-architecture'
@@ -97,10 +98,10 @@ export function SigicArchitecture() {
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-5 border-b border-[#E5EAF2]">
           <div>
-            <span className="inline-block font-mono text-[11px] font-medium uppercase tracking-wider text-[#217AFF] bg-[#EFF5FF] px-3 py-1 rounded-full mb-3">
+            <span className="inline-block font-mono text-[11px] font-medium uppercase tracking-wider text-[#1459CC] bg-[#EFF5FF] px-3 py-1 rounded-full mb-3">
               {copy.eyebrow}
             </span>
-            <h3 className="text-xl sm:text-2xl md:text-3xl font-bold tracking-tight text-[#0F2342]">
+            <h3 className="text-xl sm:text-2xl md:text-3xl font-semibold tracking-tight text-[#0F2342]">
               {copy.heading}
             </h3>
             <p className="mt-1.5 text-sm sm:text-base text-[#526480] max-w-2xl">
@@ -122,7 +123,8 @@ export function SigicArchitecture() {
             <button
               type="button"
               onClick={() => setSelected(null)}
-              className={`px-3 py-1.5 rounded-full font-medium transition-colors cursor-pointer ${
+              aria-pressed={selected === null}
+              className={`px-3 py-1.5 rounded-full font-medium transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F2747] ${
                 selected === null
                   ? 'bg-[#0F2747] text-white'
                   : 'bg-[#F1F5F9] text-[#475569] hover:bg-[#E2E8F0]'
@@ -135,7 +137,8 @@ export function SigicArchitecture() {
                 key={st.id}
                 type="button"
                 onClick={() => setSelected(selected === st.id ? null : st.id)}
-                className={`px-3 py-1.5 rounded-full font-medium transition-colors cursor-pointer inline-flex items-center gap-1.5 ${
+                aria-pressed={selected === st.id}
+                className={`px-3 py-1.5 rounded-full font-medium transition-colors cursor-pointer inline-flex items-center gap-1.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F2747] ${
                   selected === st.id
                     ? 'bg-[#0F2747] text-white'
                     : 'bg-[#F1F5F9] text-[#475569] hover:bg-[#E2E8F0]'
@@ -157,22 +160,24 @@ export function SigicArchitecture() {
             const dimmed = selected !== null && selected !== st.id
             return (
               <div key={st.id}>
-                <div
+                <button
+                  type="button"
                   onClick={() => setSelected(selected === st.id ? null : st.id)}
-                  className={`rounded-2xl border border-[#E2E8F2] p-4 sm:p-5 transition-all cursor-pointer ${
+                  aria-pressed={selected === st.id}
+                  className={`w-full text-left cursor-pointer rounded-2xl border border-[#E2E8F2] p-4 sm:p-5 transition-opacity hover:border-[#C7D3E6] focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1459CC] ${
                     st.id === 'core'
                       ? 'bg-gradient-to-br from-[#F4F7FC] to-[#EDF3FA]'
-                      : 'bg-[#F8FAFD] hover:border-[#CBD5E1]'
+                      : 'bg-[#F8FAFD]'
                   } ${dimmed ? 'opacity-40' : 'opacity-100'}`}
                   style={{ borderLeftWidth: '5px', borderLeftColor: st.accent }}
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2 mb-3.5">
                     <div className="flex items-center gap-2.5">
                       <span className="font-mono text-xs font-semibold text-[#64748B]">{st.num}</span>
-                      <span className={`text-xs font-bold tracking-wide px-2.5 py-0.5 rounded-md ${st.badgeBg}`}>
+                      <span className={`text-xs font-semibold tracking-wide px-2.5 py-0.5 rounded-md ${st.badgeBg}`}>
                         {st.code}
                       </span>
-                      <h4 className="text-base sm:text-lg font-bold text-[#0F2342]">{st.title}</h4>
+                      <span className="text-base sm:text-lg font-semibold text-[#0F2342]">{st.title}</span>
                     </div>
                     <div className="flex flex-wrap items-center gap-1.5">
                       <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#475569] bg-white border border-[#DCE3EE] px-2.5 py-1 rounded-full">
@@ -191,21 +196,21 @@ export function SigicArchitecture() {
                         key={step.label}
                         className="relative bg-white border border-[#DCE3EE] rounded-xl p-3 flex flex-col gap-0.5"
                       >
-                        <strong className="text-[13px] font-bold text-[#0F2342]">{step.label}</strong>
+                        <strong className="text-[13px] font-semibold text-[#0F2342]">{step.label}</strong>
                         <span className="text-xs text-[#64748B] leading-snug">{step.detail}</span>
                         {sIdx < st.steps.length - 1 && (
-                          <span className="hidden lg:flex items-center justify-center absolute -right-3 top-1/2 -translate-y-1/2 text-[#94A3B8] text-xs font-bold z-10 w-3">
+                          <span className="hidden lg:flex items-center justify-center absolute -right-3 top-1/2 -translate-y-1/2 text-[#94A3B8] text-xs font-semibold z-10 w-3">
                             →
                           </span>
                         )}
                       </div>
                     ))}
                   </div>
-                </div>
+                </button>
 
                 {idx < sigicStages.length - 1 && (
                   <div className={`flex items-center gap-3 py-2 pl-6 transition-opacity ${dimmed ? 'opacity-35' : 'opacity-100'}`}>
-                    <span className="text-[#94A3B8] font-bold text-sm leading-none">↓</span>
+                    <span className="text-[#94A3B8] font-semibold text-sm leading-none">↓</span>
                     <span className="text-[11.5px] font-medium text-[#475569] bg-[#F1F5F9] border border-[#E2E8F0] px-3 py-0.5 rounded-full">
                       {st.handoff}
                     </span>
@@ -267,10 +272,10 @@ export function SigicComponents() {
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-5 border-b border-[#E5EAF2]">
           <div>
-            <span className="inline-block font-mono text-[11px] font-medium uppercase tracking-wider text-[#217AFF] bg-[#EFF5FF] px-3 py-1 rounded-full mb-3">
+            <span className="inline-block font-mono text-[11px] font-medium uppercase tracking-wider text-[#1459CC] bg-[#EFF5FF] px-3 py-1 rounded-full mb-3">
               {copy.eyebrow}
             </span>
-            <h3 className="text-xl sm:text-2xl md:text-3xl font-bold tracking-tight text-[#0F2342]">
+            <h3 className="text-xl sm:text-2xl md:text-3xl font-semibold tracking-tight text-[#0F2342]">
               {copy.heading}
             </h3>
             <p className="mt-1.5 text-sm sm:text-base text-[#526480] max-w-2xl">
@@ -297,18 +302,18 @@ export function SigicComponents() {
               { code: 'CORE', role: copy.primary, name: copy.sigicNavy, hex: '#21416A · #0F2747', bg: '#21416A', darkText: false },
               { code: 'SGO', role: copy.occurrences, name: copy.alertAmber, hex: '#EDC200 · #E04F33', bg: '#EDC200', darkText: true },
               { code: 'SGA', role: copy.shelters, name: copy.shelterEmerald, hex: '#52DA96 · #166534', bg: '#52DA96', darkText: true },
-              { code: 'SGD', role: copy.documents, name: copy.documentBlue, hex: '#217AFF · #1C3AA9', bg: '#217AFF', darkText: false },
+              { code: 'SGD', role: copy.documents, name: copy.documentBlue, hex: '#1459CC · #1C3AA9', bg: '#1459CC', darkText: false },
             ].map(tok => (
               <div key={tok.code} className="rounded-xl bg-white border border-[#E2E8F2] overflow-hidden">
                 <div
-                  className={`h-14 px-3 py-2 flex items-end justify-between text-xs font-bold ${tok.darkText ? 'text-[#0F2342]' : 'text-white'}`}
+                  className={`h-14 px-3 py-2 flex items-end justify-between text-xs font-semibold ${tok.darkText ? 'text-[#0F2342]' : 'text-white'}`}
                   style={{ backgroundColor: tok.bg }}
                 >
                   <span>{tok.code}</span>
                   <span className="opacity-90 font-semibold">{tok.role}</span>
                 </div>
                 <div className="p-3">
-                  <strong className="block text-[13px] text-[#0F2342]">{tok.name}</strong>
+                  <strong className="block text-[13px] font-semibold text-[#0F2342]">{tok.name}</strong>
                   <code className="text-[11px] text-[#64748B] font-mono">{tok.hex}</code>
                 </div>
               </div>
@@ -332,7 +337,7 @@ export function SigicComponents() {
                     Ctrl+K
                   </kbd>
                 </div>
-                <span className="font-mono text-[10px] uppercase tracking-wider text-[#94A3B8] mt-1">
+                <span className="font-mono text-[10px] uppercase tracking-wider text-[#475569] mt-1">
                   {copy.modules}
                 </span>
                 {sigicNavModules.map(m => {
@@ -342,7 +347,8 @@ export function SigicComponents() {
                       key={m.id}
                       type="button"
                       onClick={() => setActiveNav(m.id)}
-                      className={`w-full flex items-center justify-between px-3 py-2 rounded-lg text-[13px] font-semibold transition-colors cursor-pointer text-left ${
+                      aria-pressed={isActive}
+                      className={`w-full flex items-center justify-between px-3 py-2 rounded-lg text-[13px] font-semibold transition-colors cursor-pointer text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F2747] ${
                         isActive
                           ? 'bg-[#EFF5FF] text-[#1C3AA9] border border-[#BFDBFE]'
                           : 'text-[#334155] hover:bg-[#F8FAFD] border border-transparent'
@@ -378,8 +384,8 @@ export function SigicComponents() {
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div className="rounded-xl bg-white border border-[#DCE3EE] p-3.5">
-                  <div className="text-[11px] font-bold text-[#64748B] mb-2">{copy.severityAlerts}</div>
-                  <div className="flex flex-wrap gap-1.5 text-xs font-bold">
+                  <div className="text-[11px] font-semibold text-[#64748B] mb-2">{copy.severityAlerts}</div>
+                  <div className="flex flex-wrap gap-1.5 text-xs font-semibold">
                     <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#FEE2E2] text-[#B91C1C] border border-[#FECACA]">
                       <span className="size-1.5 rounded-full bg-[#DC2626]" />{copy.critical}
                     </span>
@@ -395,8 +401,8 @@ export function SigicComponents() {
                   </div>
                 </div>
                 <div className="rounded-xl bg-white border border-[#DCE3EE] p-3.5">
-                  <div className="text-[11px] font-bold text-[#64748B] mb-2">{copy.operationalField}</div>
-                  <div className="flex flex-wrap gap-1.5 text-xs font-bold">
+                  <div className="text-[11px] font-semibold text-[#64748B] mb-2">{copy.operationalField}</div>
+                  <div className="flex flex-wrap gap-1.5 text-xs font-semibold">
                     <span className="px-2.5 py-1 rounded-full bg-[#FEE2E2] text-[#B91C1C] border border-[#FECACA]">{copy.occurrenceStatusCounts}</span>
                     <span className="px-2.5 py-1 rounded-full bg-[#DCFCE7] text-[#166534] border border-[#BBF7D0]">{copy.todayCount}</span>
                     <span className="px-2.5 py-1 rounded-full bg-[#DBEAFE] text-[#1E40AF] border border-[#BFDBFE]">{copy.offlineQueue}</span>
@@ -415,8 +421,8 @@ export function SigicComponents() {
                 <div className="rounded-xl bg-white border border-[#DCE3EE] p-3.5">
                   <div className="text-xs font-semibold text-[#475569] mb-1">{current.label}</div>
                   <div className="flex items-center gap-2 mb-1">
-                    <span className="text-2xl font-extrabold tracking-tight text-[#0F2342]">{current.kpi}</span>
-                    <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-[#FEE2E2] text-[#B91C1C]">
+                    <span className="text-2xl font-semibold tracking-tight text-[#0F2342]">{current.kpi}</span>
+                    <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[#FEE2E2] text-[#B91C1C]">
                       {current.pill}
                     </span>
                   </div>
@@ -426,15 +432,15 @@ export function SigicComponents() {
 
               <div className="rounded-2xl bg-[#FFFDF5] border border-[#FCD34D] p-4 flex flex-col justify-between gap-2">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-[10.5px] font-extrabold uppercase tracking-wide px-2 py-0.5 rounded bg-[#FEF3C7] text-[#92400E]">
+                  <span className="text-[10.5px] font-semibold uppercase tracking-wide px-2 py-0.5 rounded bg-[#FEF3C7] text-[#92400E]">
                     {copy.sgoDuplicateCheck}
                   </span>
-                  <span className="text-[10.5px] font-bold px-2 py-0.5 rounded-full bg-[#FEF3C7] text-[#92400E] border border-[#FDE68A]">
+                  <span className="text-[10.5px] font-semibold px-2 py-0.5 rounded-full bg-[#FEF3C7] text-[#92400E] border border-[#FDE68A]">
                     {copy.duplicateMatchCount}
                   </span>
                 </div>
                 <div>
-                  <strong className="block text-[13px] font-bold text-[#0F2342]">
+                  <strong className="block text-[13px] font-semibold text-[#0F2342]">
                     {copy.possibleDuplicateAtThisAddress}
                   </strong>
                   <p className="text-xs text-[#475569] mt-0.5 leading-snug">
@@ -547,7 +553,7 @@ export function ReconheceCycleFlow() {
             <span className="inline-block font-mono text-[11px] font-medium uppercase tracking-wider text-[#102BB8] bg-[#EDF2FD] px-3 py-1 rounded-full mb-3">
               {copy.eyebrow}
             </span>
-            <h3 className="text-xl sm:text-2xl md:text-3xl font-bold tracking-tight text-[#0C2461]">
+            <h3 className="text-xl sm:text-2xl md:text-3xl font-semibold tracking-tight text-[#0C2461]">
               {copy.heading}
             </h3>
             <p className="mt-1.5 text-sm sm:text-base text-[#526480] max-w-2xl">
@@ -558,7 +564,8 @@ export function ReconheceCycleFlow() {
             <button
               type="button"
               onClick={() => setOnlyLoops(false)}
-              className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-colors cursor-pointer ${
+              aria-pressed={!onlyLoops}
+              className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0C2461] ${
                 !onlyLoops ? 'bg-[#0C2461] text-white' : 'bg-[#F1F5F9] text-[#475569] hover:bg-[#E2E8F0]'
               }`}
             >
@@ -567,8 +574,9 @@ export function ReconheceCycleFlow() {
             <button
               type="button"
               onClick={() => setOnlyLoops(true)}
-              className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-colors cursor-pointer ${
-                onlyLoops ? 'bg-[#D97706] text-white' : 'bg-[#FEF3C7] text-[#92400E] hover:bg-[#FDE68A]'
+              aria-pressed={onlyLoops}
+              className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0C2461] ${
+                onlyLoops ? 'bg-[#B45309] text-white' : 'bg-[#FEF3C7] text-[#92400E] hover:bg-[#FDE68A]'
               }`}
             >
               {copy.exceptionLoops}
@@ -610,13 +618,13 @@ export function ReconheceCycleFlow() {
                 >
                   <div className="flex items-center gap-2">
                     <span
-                      className={`size-5 rounded-full text-[11px] font-bold text-white inline-flex items-center justify-center shrink-0 ${
-                        r.loop ? 'bg-[#D97706]' : 'final' in r && r.final ? 'bg-[#1F8A5B]' : 'bg-[#102BB8]'
+                      className={`size-5 rounded-full text-[11px] font-semibold text-white inline-flex items-center justify-center shrink-0 ${
+                        r.loop ? 'bg-[#B45309]' : 'final' in r && r.final ? 'bg-[#16794D]' : 'bg-[#102BB8]'
                       }`}
                     >
                       {r.num}
                     </span>
-                    <strong className="text-sm font-bold text-[#0C2461]">{r.stage}</strong>
+                    <strong className="text-sm font-semibold text-[#0C2461]">{r.stage}</strong>
                   </div>
                   <span className="text-xs text-[#64748B] md:pl-7">{r.dates}</span>
                 </div>
@@ -630,12 +638,12 @@ export function ReconheceCycleFlow() {
                   }`}
                 >
                   <div className="flex flex-wrap items-center justify-between gap-1.5">
-                    <strong className="text-[13px] font-bold text-[#0C2461]">
+                    <strong className="text-[13px] font-semibold text-[#0C2461]">
                       <span className="md:hidden font-mono text-[10px] uppercase text-[#102BB8] mr-1.5">{copy.org}</span>
                       {r.orgTitle}
                     </strong>
                     {r.loop && (
-                      <span className="text-[10px] font-bold uppercase tracking-wide px-2 py-0.5 rounded-full bg-[#FEF3C7] text-[#92400E]">
+                      <span className="text-[10px] font-semibold uppercase tracking-wide px-2 py-0.5 rounded-full bg-[#FEF3C7] text-[#92400E]">
                         {r.loopOrg}
                       </span>
                     )}
@@ -652,12 +660,12 @@ export function ReconheceCycleFlow() {
                   }`}
                 >
                   <div className="flex flex-wrap items-center justify-between gap-1.5">
-                    <strong className="text-[13px] font-bold text-[#0C2461]">
+                    <strong className="text-[13px] font-semibold text-[#0C2461]">
                       <span className="md:hidden font-mono text-[10px] uppercase text-[#0C2461] mr-1.5">{copy.committee}</span>
                       {r.comTitle}
                     </strong>
                     {r.loop && (
-                      <span className="text-[10px] font-bold uppercase tracking-wide px-2 py-0.5 rounded-full bg-[#FEF3C7] text-[#92400E]">
+                      <span className="text-[10px] font-semibold uppercase tracking-wide px-2 py-0.5 rounded-full bg-[#FEF3C7] text-[#92400E]">
                         {r.loopCom}
                       </span>
                     )}
@@ -749,7 +757,7 @@ export function ReconheceComponents() {
             <span className="inline-block font-mono text-[11px] font-medium uppercase tracking-wider text-[#102BB8] bg-[#EDF2FD] px-3 py-1 rounded-full mb-3">
               {copy.eyebrow}
             </span>
-            <h3 className="text-xl sm:text-2xl md:text-3xl font-bold tracking-tight text-[#0C2461]">
+            <h3 className="text-xl sm:text-2xl md:text-3xl font-semibold tracking-tight text-[#0C2461]">
               {copy.heading}
             </h3>
             <p className="mt-1.5 text-sm sm:text-base text-[#526480] max-w-2xl">
@@ -781,10 +789,10 @@ export function ReconheceComponents() {
             {/* Top row */}
             <div className="relative flex flex-col sm:flex-row sm:items-start justify-between gap-4 mb-6">
               <div className="flex flex-col items-start gap-1.5">
-                <span className="inline-flex items-center px-2.5 py-1 rounded-full bg-[#102BB8]/[0.08] text-[#102BB8] text-xs font-bold leading-4">
+                <span className="inline-flex items-center px-2.5 py-1 rounded-full bg-[#102BB8]/[0.08] text-[#102BB8] text-xs font-semibold leading-4">
                   Itajaí Reconhece 2026
                 </span>
-                <h4 className="text-xl sm:text-2xl font-bold text-[#0C2461] leading-tight">
+                <h4 className="text-xl sm:text-2xl font-semibold text-[#0C2461] leading-tight">
                   {copy.currentCycle}
                 </h4>
                 <p className="text-sm text-[#0C2461]/[0.64] leading-snug">
@@ -796,7 +804,7 @@ export function ReconheceComponents() {
               <div className="self-start shrink-0 inline-flex items-center gap-2.5 px-3.5 py-2.5 rounded-[11px] bg-[#FFAE00]/[0.08] border border-[#B26A00]/[0.18]">
                 <ClockIcon color="#9A5C00" size={18} />
                 <div className="flex flex-col leading-tight">
-                  <span className="text-[12.5px] font-bold text-[#805000]">{copy.currentStage}</span>
+                  <span className="text-[12.5px] font-semibold text-[#805000]">{copy.currentStage}</span>
                   <span className="text-[11px] text-[#9A5C00]">{activeStage.name}</span>
                 </div>
               </div>
@@ -819,7 +827,8 @@ export function ReconheceComponents() {
                       key={idx}
                       type="button"
                       onClick={() => setActiveIdx(idx)}
-                      className="relative z-10 flex flex-col items-center gap-2 group cursor-pointer focus:outline-none"
+                      aria-current={isActive ? 'step' : undefined}
+                      className="relative z-10 flex flex-col items-center gap-2 group cursor-pointer rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#102BB8]"
                     >
                       <span
                         className={`size-[30px] rounded-full flex items-center justify-center border-[4px] border-[#F9FAFF] transition-transform group-hover:scale-110 ${
@@ -834,7 +843,7 @@ export function ReconheceComponents() {
                       </span>
                       <span className="flex flex-col items-center gap-0.5 text-center">
                         <span className="text-[11.5px] font-semibold text-[#0C2461]">{st.name}</span>
-                        <span className="text-[9.5px] text-[#0C2461]/[0.48]">{st.date}</span>
+                        <span className="text-[9.5px] text-[#475569]">{st.date}</span>
                       </span>
                     </button>
                   )
@@ -854,26 +863,26 @@ export function ReconheceComponents() {
             </div>
             <div className="rounded-xl bg-white border border-[#DCE3EE] p-4 shadow-[0_12px_32px_-12px_rgba(12,36,97,0.16)] flex-1 flex flex-col justify-between">
               <div>
-                <div className="flex items-center justify-between text-xs font-bold text-[#0C2461] mb-2.5">
+                <div className="flex items-center justify-between text-xs font-semibold text-[#0C2461] mb-2.5">
                   <span className="text-[#64748B]">‹</span>
                   <span>{copy.scheduleMonth}</span>
                   <span className="text-[#64748B]">›</span>
                 </div>
                 <div className="flex gap-2 mb-3">
-                  <div className="flex-1 rounded-lg bg-[#F7F9FC] border border-[#DCE3EE] px-2.5 py-1.5 text-xs font-bold text-[#0C2461]">
+                  <div className="flex-1 rounded-lg bg-[#F7F9FC] border border-[#DCE3EE] px-2.5 py-1.5 text-xs font-semibold text-[#0C2461]">
                     {locale === 'pt' ? `${dayOfMonth}/09/2026` : `09/${dayOfMonth}/2026`}
                   </div>
                   <button
                     type="button"
                     onClick={() => setSelectedDay(1)}
-                    className="rounded-lg bg-white border border-[#CBD5E1] px-2.5 py-1.5 text-xs font-bold text-[#334155] hover:bg-[#F8FAFC] cursor-pointer"
+                    className="rounded-lg bg-white border border-[#CBD5E1] px-2.5 py-1.5 text-xs font-semibold text-[#334155] hover:bg-[#F8FAFC] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#102BB8]"
                   >
                     {copy.today}
                   </button>
                 </div>
                 <div className="grid grid-cols-7 gap-1 text-center text-[11px]">
                   {[copy.mo, copy.tu, copy.we, copy.th, copy.fr, copy.sa, copy.su].map(d => (
-                    <span key={d} className="font-bold text-[#64748B] pb-1 text-[10px]">{d}</span>
+                    <span key={d} className="font-semibold text-[#64748B] pb-1 text-[10px]">{d}</span>
                   ))}
                   <span className="py-1 text-[#CBD5E1]">31</span>
                   {Array.from({ length: 30 }, (_, i) => i + 1).map(day => {
@@ -884,9 +893,10 @@ export function ReconheceComponents() {
                         key={day}
                         type="button"
                         onClick={() => setSelectedDay(day)}
-                        className={`py-1 rounded-full font-semibold transition-colors cursor-pointer ${
+                        aria-pressed={isSel}
+                        className={`py-1 rounded-full font-semibold transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#102BB8] ${
                           isSel
-                            ? 'bg-[#102BB8] text-white font-bold'
+                            ? 'bg-[#102BB8] text-white font-semibold'
                             : inRange
                               ? 'bg-[#EDF2FD] text-[#102BB8]'
                               : 'text-[#1E293B] hover:bg-[#F1F5F9]'
@@ -900,7 +910,7 @@ export function ReconheceComponents() {
               </div>
               <div className="mt-3 pt-2.5 border-t border-[#EEF2F7] flex justify-between items-center text-[11px] text-[#64748B]">
                 <span>{copy.evidenceWindow}</span>
-                <strong className="text-[#102BB8]">{copy.evidenceDates}</strong>
+                <strong className="font-semibold text-[#102BB8]">{copy.evidenceDates}</strong>
               </div>
             </div>
           </div>
@@ -912,8 +922,8 @@ export function ReconheceComponents() {
               <span>{copy.semanticPills}</span>
             </div>
             <div className="rounded-xl bg-white border border-[#E2E8F2] p-3.5">
-              <div className="text-[11px] font-bold text-[#64748B] mb-2">{copy.documentReviewStatus}</div>
-              <div className="flex flex-wrap gap-2 text-xs font-bold">
+              <div className="text-[11px] font-semibold text-[#64748B] mb-2">{copy.documentReviewStatus}</div>
+              <div className="flex flex-wrap gap-2 text-xs font-semibold">
                 <span className="px-3 py-1 rounded-full bg-[#EDF6F2] text-[#166534] border border-[#BBF7D0]">{copy.approved}</span>
                 <span className="px-3 py-1 rounded-full bg-[#FAEFEE] text-[#B91C1C] border border-[#FECACA]">{copy.divergence}</span>
                 <span className="px-3 py-1 rounded-full bg-[#F9F7EB] text-[#92400E] border border-[#FDE68A]">{copy.inReview}</span>
@@ -921,16 +931,16 @@ export function ReconheceComponents() {
               </div>
             </div>
             <div className="rounded-xl bg-white border border-[#E2E8F2] p-3.5">
-              <div className="text-[11px] font-bold text-[#64748B] mb-2">{copy.applicantProfileCycleTags}</div>
-              <div className="flex flex-wrap gap-2 text-xs font-bold">
+              <div className="text-[11px] font-semibold text-[#64748B] mb-2">{copy.applicantProfileCycleTags}</div>
+              <div className="flex flex-wrap gap-2 text-xs font-semibold">
                 <span className="px-3 py-1 rounded-full bg-[#EDF2FD] text-[#102BB8] border border-[#BFDBFE]">{copy.privateCompany}</span>
                 <span className="px-3 py-1 rounded-full bg-[#EDF2FD] text-[#102BB8] border border-[#BFDBFE]">{copy.civilSocietyOsc}</span>
                 <span className="px-3 py-1 rounded-full bg-[#EDF6F2] text-[#166534] border border-[#BBF7D0]">{copy.cycle2026Active}</span>
               </div>
             </div>
             <div className="rounded-xl bg-white border border-[#E2E8F2] p-3.5">
-              <div className="text-[11px] font-bold text-[#64748B] mb-2">{copy.unSdgPracticePillars}</div>
-              <div className="flex flex-wrap gap-2 text-xs font-bold">
+              <div className="text-[11px] font-semibold text-[#64748B] mb-2">{copy.unSdgPracticePillars}</div>
+              <div className="flex flex-wrap gap-2 text-xs font-semibold">
                 <span className="px-3 py-1 rounded-full bg-[#E0F2FE] text-[#0369A1]">{copy.sdg4Education}</span>
                 <span className="px-3 py-1 rounded-full bg-[#DCFCE7] text-[#15803D]">{copy.sdg13Climate}</span>
                 <span className="px-3 py-1 rounded-full bg-[#FEF3C7] text-[#B45309]">{copy.sdg8DecentWork}</span>
@@ -949,64 +959,64 @@ export function ReconheceComponents() {
             {/* Light */}
             <div className="rounded-2xl bg-white border border-[#DCE3EE] p-4 sm:p-5 flex flex-col gap-3">
               <div className="flex justify-between items-center">
-                <span className="font-mono text-[10.5px] uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#EDF2FD] text-[#102BB8] font-bold">
+                <span className="font-mono text-[10.5px] uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#EDF2FD] text-[#102BB8] font-semibold">
                   {copy.lightMode}
                 </span>
                 <code className="font-mono text-[11px] text-[#64748B]">#FFFFFF / #F7F9FC</code>
               </div>
               <div className="rounded-xl bg-[#F7F9FC] border border-[#E7EAF2] p-3 flex items-center justify-between gap-2">
                 <div>
-                  <strong className="block text-xs font-bold text-[#0C2461]">{copy.signedApplicationForm}</strong>
+                  <strong className="block text-xs font-semibold text-[#0C2461]">{copy.signedApplicationForm}</strong>
                   <span className="text-[11px] text-[#64748B]">{copy.verifiedByCommittee}</span>
                 </div>
-                <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#DCFCE7] text-[#166534] shrink-0">
+                <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-[#DCFCE7] text-[#166534] shrink-0">
                   {copy.approved}
                 </span>
               </div>
               <div className="rounded-xl bg-[#FFF8F8] border border-[#FECACA] p-3 flex items-center justify-between gap-2">
                 <div>
-                  <strong className="block text-xs font-bold text-[#0C2461]">{copy.proofOfLocalAddress}</strong>
+                  <strong className="block text-xs font-semibold text-[#0C2461]">{copy.proofOfLocalAddress}</strong>
                   <span className="text-[11px] text-[#64748B]">{copy.expired90DaysReUploaded}</span>
                 </div>
-                <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#FEE2E2] text-[#B91C1C] shrink-0">
+                <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-[#FEE2E2] text-[#B91C1C] shrink-0">
                   {copy.divergence}
                 </span>
               </div>
               <div className="flex justify-between items-center pt-1">
                 <span className="text-[11.5px] font-semibold text-[#64748B]">{copy.documentApprovalCount}</span>
-                <span className="text-xs font-bold px-3.5 py-1.5 rounded-lg bg-[#102BB8] text-white">{copy.reEvaluate}</span>
+                <span className="text-xs font-semibold px-3.5 py-1.5 rounded-lg bg-[#102BB8] text-white">{copy.reEvaluate}</span>
               </div>
             </div>
 
             {/* Dark */}
             <div className="rounded-2xl bg-[#0F1629] border border-[#1E293B] p-4 sm:p-5 flex flex-col gap-3 text-[#F8FAFC]">
               <div className="flex justify-between items-center">
-                <span className="font-mono text-[10.5px] uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#60A5FA]/15 text-[#93C5FD] font-bold">
+                <span className="font-mono text-[10.5px] uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#60A5FA]/15 text-[#93C5FD] font-semibold">
                   {copy.darkMode}
                 </span>
                 <code className="font-mono text-[11px] text-[#94A3B8]">#0F1629 / #151E34</code>
               </div>
               <div className="rounded-xl bg-[#151E34] border border-white/[0.08] p-3 flex items-center justify-between gap-2">
                 <div>
-                  <strong className="block text-xs font-bold text-white">{copy.signedApplicationForm}</strong>
+                  <strong className="block text-xs font-semibold text-white">{copy.signedApplicationForm}</strong>
                   <span className="text-[11px] text-[#94A3B8]">{copy.verifiedByCommittee}</span>
                 </div>
-                <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#22C55E]/15 text-[#4ADE80] shrink-0">
+                <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-[#22C55E]/15 text-[#4ADE80] shrink-0">
                   {copy.approved}
                 </span>
               </div>
               <div className="rounded-xl bg-[#26161C] border border-[#F87171]/35 p-3 flex items-center justify-between gap-2">
                 <div>
-                  <strong className="block text-xs font-bold text-white">{copy.proofOfLocalAddress}</strong>
+                  <strong className="block text-xs font-semibold text-white">{copy.proofOfLocalAddress}</strong>
                   <span className="text-[11px] text-[#CBD5E1]">{copy.expired90DaysReUploaded}</span>
                 </div>
-                <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#EF4444]/20 text-[#F87171] shrink-0">
+                <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-[#EF4444]/20 text-[#F87171] shrink-0">
                   {copy.divergence}
                 </span>
               </div>
               <div className="flex justify-between items-center pt-1">
                 <span className="text-[11.5px] font-semibold text-[#94A3B8]">{copy.documentApprovalCount}</span>
-                <span className="text-xs font-bold px-3.5 py-1.5 rounded-lg bg-[#2563EB] text-white">{copy.reEvaluate}</span>
+                <span className="text-xs font-semibold px-3.5 py-1.5 rounded-lg bg-[#2563EB] text-white">{copy.reEvaluate}</span>
               </div>
             </div>
           </div>
@@ -1047,11 +1057,29 @@ const getConectaAnimations = (copy: SiteTranslation['embeds']['conectaMotion']) 
   },
 ] as const
 
+const motionControlCopy = {
+  en: { play: 'Play', pause: 'Pause', paused: 'Animation paused' },
+  pt: { play: 'Reproduzir', pause: 'Pausar', paused: 'Animação pausada' },
+} as const
+
 export function ConectaMotion() {
-  const { content } = useLocale()
+  const { locale, content } = useLocale()
   const copy = content.embeds.conectaMotion
+  const controls = motionControlCopy[locale]
   const conectaAnimations = getConectaAnimations(copy)
+  const prefersReducedMotion = useMediaQuery(REDUCE)
   const [seed, setSeed] = useState(0)
+  const [userPlaying, setUserPlaying] = useState<Record<string, boolean>>({})
+
+  const isPlaying = (id: string) => userPlaying[id] ?? !prefersReducedMotion
+  const toggleAnimation = (id: string) => {
+    const next = !isPlaying(id)
+    setUserPlaying(current => ({ ...current, [id]: next }))
+  }
+  const replayAll = () => {
+    setUserPlaying({})
+    setSeed(s => s + 1)
+  }
 
   return (
     <div className="rounded-2xl bg-gradient-to-b from-[#0A53AD] via-[#053980] to-[#03224F] p-4 sm:p-6 md:p-8 text-[#042568]">
@@ -1061,45 +1089,78 @@ export function ConectaMotion() {
             <span className="inline-block font-mono text-[11px] font-medium uppercase tracking-wider text-[#054BA1] bg-[#EFF5FF] px-3 py-1 rounded-full mb-3">
               {copy.eyebrow}
             </span>
-            <h3 className="text-xl sm:text-2xl md:text-3xl font-bold tracking-tight text-[#042568]">
+            <h3 className="text-xl sm:text-2xl md:text-3xl font-semibold tracking-tight text-[#042568]">
               {copy.heading}
             </h3>
             <p className="mt-1.5 text-sm sm:text-base text-[#526480] max-w-2xl">
               {copy.description}
             </p>
           </div>
-          <button
-            type="button"
-            onClick={() => setSeed(s => s + 1)}
-            className="self-start shrink-0 px-4 py-2 rounded-xl bg-[#042568] text-white font-mono text-xs uppercase tracking-wider hover:bg-[#054BA1] transition-colors cursor-pointer"
-          >
-            {copy.replayAll}
-          </button>
+          {!prefersReducedMotion && (
+            <button
+              type="button"
+              onClick={replayAll}
+              className="self-start shrink-0 px-4 py-2 rounded-xl bg-[#042568] text-white font-mono text-xs uppercase tracking-wider hover:bg-[#054BA1] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#042568]"
+            >
+              {copy.replayAll}
+            </button>
+          )}
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          {conectaAnimations.map(anim => (
-            <div
-              key={`${anim.id}-${seed}`}
-              className="rounded-2xl bg-[#F8FAFD] border border-[#E2E8F2] overflow-hidden flex flex-col"
-            >
-              <div className="aspect-square bg-white relative overflow-hidden">
-                <iframe
-                  src={anim.src}
-                  title={anim.title}
-                  loading="lazy"
-                  className="size-full border-0 pointer-events-none block"
-                />
+          {conectaAnimations.map(anim => {
+            const playing = isPlaying(anim.id)
+            return (
+              <div
+                key={`${anim.id}-${seed}`}
+                className="rounded-2xl bg-[#F8FAFD] border border-[#E2E8F2] overflow-hidden flex flex-col"
+              >
+                <div className="aspect-square bg-white relative overflow-hidden">
+                  {playing ? (
+                    <iframe
+                      src={anim.src}
+                      title={anim.title}
+                      loading="lazy"
+                      className="size-full border-0 pointer-events-none block"
+                    />
+                  ) : (
+                    <div
+                      role="img"
+                      aria-label={`${anim.title} — ${controls.paused}`}
+                      className="size-full flex flex-col items-center justify-center gap-2.5 bg-[#F8FAFD] p-5 text-center"
+                    >
+                      <span
+                        aria-hidden="true"
+                        className="flex size-12 items-center justify-center rounded-2xl border border-[#DCE3EE] bg-white"
+                      >
+                        <span className="size-4 rounded-md bg-[#042568]" />
+                      </span>
+                      <span
+                        aria-hidden="true"
+                        className="max-w-[24ch] text-[11px] leading-snug font-medium text-[#475569]"
+                      >
+                        {controls.paused}
+                      </span>
+                    </div>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => toggleAnimation(anim.id)}
+                    className="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1.5 rounded-lg bg-[#042568] px-3 py-1.5 text-[11px] font-semibold text-white shadow-sm transition-colors hover:bg-[#054BA1] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#042568]"
+                  >
+                    {playing ? controls.pause : controls.play}
+                  </button>
+                </div>
+                <div className="p-4 flex flex-col gap-1.5 border-t border-[#E2E8F2]">
+                  <span className={`self-start text-[10.5px] font-semibold uppercase tracking-wide px-2.5 py-0.5 rounded-full ${anim.tagClass}`}>
+                    {anim.tag}
+                  </span>
+                  <strong className="text-sm font-semibold text-[#042568]">{anim.title}</strong>
+                  <span className="text-xs text-[#526480] leading-snug">{anim.subtitle}</span>
+                </div>
               </div>
-              <div className="p-4 flex flex-col gap-1.5 border-t border-[#E2E8F2]">
-                <span className={`self-start text-[10.5px] font-bold uppercase tracking-wide px-2.5 py-0.5 rounded-full ${anim.tagClass}`}>
-                  {anim.tag}
-                </span>
-                <strong className="text-sm font-bold text-[#042568]">{anim.title}</strong>
-                <span className="text-xs text-[#526480] leading-snug">{anim.subtitle}</span>
-              </div>
-            </div>
-          ))}
+            )
+          })}
         </div>
       </div>
     </div>
@@ -1134,7 +1195,7 @@ function ConectaIconography() {
             <span className="inline-block font-mono text-[11px] font-medium uppercase tracking-wider text-[#054BA1] bg-[#EFF5FF] px-3 py-1 rounded-full mb-3">
               {copy.eyebrow}
             </span>
-            <h3 className="text-xl sm:text-2xl md:text-3xl font-bold tracking-tight text-[#042568]">
+            <h3 className="text-xl sm:text-2xl md:text-3xl font-semibold tracking-tight text-[#042568]">
               {copy.heading}
             </h3>
             <p className="mt-1.5 text-sm sm:text-base text-[#526480] max-w-2xl">

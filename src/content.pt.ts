@@ -549,18 +549,18 @@ export const pt = {
       summary: 'Página pública e vídeo de abertura da plataforma de inteligência urbana de Itajaí.',
       highlights: [
         'O público precisava de uma entrada clara para as ferramentas de zoneamento e planejamento urbano.',
-        'Desenvolvi a página pública e produzi o vídeo aéreo de abertura.',
+        'Desenvolvi a página pública e editei o vídeo de demonstração do mapa 3D da plataforma para a abertura.',
         'Página responsiva em React que apresenta mapa, simulador, assistente de IA e estudos em PDF.',
       ],
-      intro: 'O Itajaí 360 é a primeira plataforma municipal do tipo em Santa Catarina. Ela digitaliza o Plano Diretor e a legislação de zoneamento para que arquitetos, incorporadores e cidadãos consultem em minutos o potencial construtivo de qualquer terreno. A govtech parceira OSPA Place desenvolveu o mapa interativo, o simulador e o assistente de IA, enquanto uma agência externa criou a identidade visual. Meu escopo foi desenvolver a página pública em React e Tailwind CSS e produzir o vídeo aéreo de abertura.',
+      intro: 'O Itajaí 360 é a primeira plataforma municipal do tipo em Santa Catarina. Ela digitaliza o Plano Diretor e a legislação de zoneamento para que arquitetos, incorporadores e cidadãos consultem em minutos o potencial construtivo de qualquer terreno. A govtech parceira OSPA Place desenvolveu o mapa interativo, o simulador e o assistente de IA, enquanto uma agência externa criou a identidade visual. Meu escopo foi desenvolver a página pública em React e Tailwind CSS e editar o vídeo de demonstração do mapa 3D da plataforma para a abertura.',
       chapters: [
         {
           title: 'Página pública',
-          text: 'Pensada como uma porta de entrada rápida e clara antes do acesso ao mapa. A página abre com uma vista aérea de Itajaí em largura total, resume a proposta em três indicadores e apresenta os quatro recursos principais: mapa interativo de zoneamento, simulador de potencial construtivo, assistente de IA para legislação e estudos de viabilidade em PDF. Também mostra o passo a passo de uso em três etapas, no desktop e no celular.',
+          text: 'Pensada como uma porta de entrada rápida e clara antes do acesso ao mapa. A página abre com um vídeo de abertura em largura total demonstrando o mapa 3D da plataforma, resume a proposta em três indicadores e apresenta os quatro recursos principais: mapa interativo de zoneamento, simulador de potencial construtivo, assistente de IA para legislação e estudos de viabilidade em PDF. Também mostra o passo a passo de uso em três etapas, no desktop e no celular.',
         },
         {
           title: 'Vídeo de abertura',
-          text: 'Editei e fiz o tratamento de cor do vídeo em loop a partir de imagens aéreas de Itajaí, com ritmo calmo para sustentar o título e a chamada para ação sem disputar atenção. Uma imagem de capa leve e a codificação progressiva garantem exibição imediata, mesmo em conexões mais lentas.',
+          text: 'Editei e fiz o tratamento de cor do vídeo em loop a partir de uma gravação de tela da demonstração do mapa 3D interativo da plataforma, com ritmo calmo para sustentar o título e a chamada para ação sem disputar atenção. Uma imagem de capa leve e a codificação progressiva garantem exibição imediata, mesmo em conexões mais lentas.',
         },
         {
           title: 'Desenvolvimento',

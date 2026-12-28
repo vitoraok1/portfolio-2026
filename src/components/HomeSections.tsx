@@ -1,4 +1,4 @@
-import { useRef, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from 'motion/react'
 import type { Project } from '../content'
 import { useLocale } from '../i18n'
@@ -39,55 +39,90 @@ function Slides({ p, hidden }: { p: Project; hidden?: boolean }) {
   )
 }
 
+function ProjectCard({ p, i }: { p: Project; i: number }) {
+  const { locale, content } = useLocale()
+  const reduce = useReducedMotion()
+  const [paused, setPaused] = useState(false)
+  const articleRef = useRef<HTMLElement>(null)
+
+  useEffect(() => {
+    const videos = articleRef.current?.querySelectorAll('video')
+    if (!videos?.length) return
+    videos.forEach(video => {
+      if (paused || reduce) video.pause()
+      else void video.play().catch(() => {})
+    })
+  }, [paused, reduce])
+
+  return (
+    <article ref={articleRef} data-paused={paused}>
+      <a
+        href={`#/work/${p.slug}`}
+        aria-label={`${p.name} — ${content.ui.cursorViewCase}`}
+        data-cursor="project"
+        data-cursor-label={content.ui.cursorViewCase}
+        className="marquee group block w-full overflow-hidden focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
+      >
+        <div className="marquee-track flex w-max" style={{ '--dir': i % 2 === 0 ? 'normal' : 'reverse' } as CSSProperties}>
+          <Slides p={p} />
+          <Slides p={p} hidden />
+        </div>
+      </a>
+      <Container className="mt-5 flex flex-col gap-5 md:flex-row md:justify-between">
+        <div>
+          <h3 className="text-title text-ink">
+            <RollingLink href={`#/work/${p.slug}`} data-cursor="project" data-cursor-label={content.ui.cursorViewCase}>{p.name}</RollingLink>
+          </h3>
+          <p className="mt-1 max-w-[480px] text-body text-ink-2">{p.summary}</p>
+          <div className="mt-2 flex flex-wrap items-center gap-x-5">
+            <RollingLink
+              href={`#/work/${p.slug}`}
+              aria-label={`${content.ui.readCase}: ${p.name}`}
+              data-cursor="project"
+              data-cursor-label={content.ui.cursorViewCase}
+              className="min-h-11 items-center text-body text-ink"
+            >
+              {`${content.ui.readCase} →`}
+            </RollingLink>
+            {!reduce && (
+              <button
+                type="button"
+                aria-pressed={paused}
+                onClick={() => setPaused(v => !v)}
+                className="inline-flex min-h-11 cursor-pointer items-center gap-1.5 text-body text-ink-2 transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+              >
+                <svg aria-hidden="true" viewBox="0 0 10 10" className="size-2.5 fill-current">
+                  {paused ? <path d="M2 1l6 4-6 4z" /> : <><rect x="2" y="1" width="2" height="8" /><rect x="6" y="1" width="2" height="8" /></>}
+                </svg>
+                {paused
+                  ? (locale === 'pt' ? 'Reproduzir' : 'Play')
+                  : (locale === 'pt' ? 'Pausar' : 'Pause')}
+              </button>
+            )}
+          </div>
+        </div>
+        <dl className="flex gap-10 text-body">
+          <div>
+            <dt className="text-ink-2">{content.ui.role}</dt>
+            <dd className="text-ink">{p.role}</dd>
+          </div>
+          <div>
+            <dt className="text-ink-2">{content.ui.year}</dt>
+            <dd className="text-ink">{p.year}</dd>
+          </div>
+        </dl>
+      </Container>
+    </article>
+  )
+}
+
 export function SelectedProjects() {
   const { content } = useLocale()
   return (
     <section id="works" className={SECTION}>
       <Container className="mb-10"><h2 className="text-h2 text-ink">{content.ui.selectedProjects}</h2></Container>
       <div className="space-y-20 md:space-y-[120px]">
-        {content.projects.map((p, i) => (
-          <article key={p.slug}>
-            <a
-              href={`#/work/${p.slug}`}
-              aria-label={`${p.name} — ${content.ui.cursorViewCase}`}
-              data-cursor="project"
-              data-cursor-label={content.ui.cursorViewCase}
-              className="marquee group block w-full overflow-hidden focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
-            >
-              <div className="marquee-track flex w-max" style={{ '--dir': i % 2 === 0 ? 'normal' : 'reverse' } as CSSProperties}>
-                <Slides p={p} />
-                <Slides p={p} hidden />
-              </div>
-            </a>
-            <Container className="mt-5 flex flex-col gap-5 md:flex-row md:justify-between">
-              <div>
-                <h3 className="text-title text-ink">
-                  <RollingLink href={`#/work/${p.slug}`} data-cursor="project" data-cursor-label={content.ui.cursorViewCase}>{p.name}</RollingLink>
-                </h3>
-                <p className="mt-1 max-w-[480px] text-body text-ink-2">{p.summary}</p>
-                <RollingLink
-                  href={`#/work/${p.slug}`}
-                  aria-label={`${content.ui.readCase}: ${p.name}`}
-                  data-cursor="project"
-                  data-cursor-label={content.ui.cursorViewCase}
-                  className="mt-2 text-body text-ink"
-                >
-                  {`${content.ui.readCase} →`}
-                </RollingLink>
-              </div>
-              <dl className="flex gap-10 text-body">
-                <div>
-                  <dt className="text-ink-2">{content.ui.role}</dt>
-                  <dd className="text-ink">{p.role}</dd>
-                </div>
-                <div>
-                  <dt className="text-ink-2">{content.ui.year}</dt>
-                  <dd className="text-ink">{p.year}</dd>
-                </div>
-              </dl>
-            </Container>
-          </article>
-        ))}
+        {content.projects.map((p, i) => <ProjectCard key={p.slug} p={p} i={i} />)}
       </div>
     </section>
   )
@@ -200,7 +235,7 @@ function ExperimentsSticky() {
   const phraseY = useTransform(p, [0.82, 0.94], [20, 0])
 
   return (
-    <section id="experiments" ref={target} aria-label={content.ui.experiments} className="relative h-[260vh] max-md:h-[200vh]">
+    <section id="experiments" ref={target} aria-label={content.ui.experiments} className="relative h-[160vh]">
       <div className="sticky top-0 h-svh overflow-hidden">
         <div className="absolute inset-0 grid place-items-center px-5">
           <motion.h2 style={{ opacity: titleOpacity }} className={TITLE}>{content.ui.experimentsTitle}</motion.h2>
