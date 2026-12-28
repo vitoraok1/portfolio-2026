@@ -586,6 +586,10 @@ export const pt = {
         'Em Yeti Rush, a Boia desce a montanha enquanto foge de um yeti. A velocidade só aumenta, então a interface precisa ser entendida de relance. Papel rasgado, tinta escura e verde ácido separam a informação do cenário.',
       chapters: [
         {
+          title: 'Direção visual e marca',
+          text: 'Reuni referências, comparei três direções e escolhi a do cartaz de rua: papel rasgado, tinta escura e cor chapada.',
+        },
+        {
           title: 'HUD em movimento',
           text: 'Pontos e fluxo ficam à esquerda; guizos e pausa, à direita. No centro, uma linha mostra a distância entre a Boia e o yeti. O fluxo enche em oito traços e multiplica a pontuação.',
         },

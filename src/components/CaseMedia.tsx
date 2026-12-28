@@ -3,6 +3,7 @@ import type { GameMedia, GameShot } from '../content'
 import { useLocale, type Locale } from '../i18n'
 import { useMediaQuery } from '../motion'
 import CaseVideo from './CaseVideo'
+import YetiBrand from './YetiBrand'
 import YetiStates from './YetiStates'
 
 function pickShot(shot: GameShot, desktop: boolean) {
@@ -88,6 +89,10 @@ export default function CaseMedia({ media }: { media: GameMedia[] }) {
               })}
             </div>
           )
+        }
+
+        if (block.type === 'yeti-brand') {
+          return <YetiBrand key={index} />
         }
 
         if (block.type === 'yeti-states') {

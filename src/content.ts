@@ -41,6 +41,7 @@ export type GameMedia =
   | { type: 'frame'; shot: GameShot }
   | { type: 'grid'; shots: GameShot[]; layout?: 'video' | 'portrait' }
   | { type: 'icons'; icons: { src: string; label: Localized }[] }
+  | { type: 'yeti-brand' }
   | { type: 'yeti-states' }
 
 export type Chapter = { title: string; text: string; images: string[]; embeds?: EmbedId[]; media?: GameMedia[] }
@@ -398,11 +399,17 @@ const englishProjects = [
       authorship: { pt: 'Projeto autoral', en: 'Personal project' },
       status: { pt: 'Em desenvolvimento · 2026', en: 'In development · 2026' },
       credits: {
-        pt: 'Personagens: conceitos do projeto, base gerada no Tripo e finalização no Blender. Trilha gerada no Codex. Fontes: Knewave e Barlow Semi Condensed.',
-        en: 'Characters: project concepts, base models generated in Tripo and finished in Blender. Music generated in Codex. Typefaces: Knewave and Barlow Semi Condensed.',
+        pt: 'Logo: direção própria com exploração visual assistida por IA (GPT Image). Personagens: conceitos do projeto, base gerada no Tripo e finalização no Blender. Trilha gerada no Codex. Fontes: Knewave e Barlow Semi Condensed.',
+        en: 'Logo: personal art direction with AI-assisted visual exploration (GPT Image). Characters: project concepts, base models generated in Tripo and finished in Blender. Music generated in Codex. Typefaces: Knewave and Barlow Semi Condensed.',
       },
     },
     chapters: [
+      {
+        title: 'Visual direction and brand',
+        text: 'I gathered references, compared three directions and chose the street poster: torn paper, dark ink and flat color.',
+        images: [],
+        media: [{ type: 'yeti-brand' }],
+      },
       {
         title: 'HUD in motion',
         text: 'Score and flow sit on the left; bells and pause on the right. In the center, a line shows the distance between Boia and the yeti. Flow fills in eight segments and multiplies the score.',
