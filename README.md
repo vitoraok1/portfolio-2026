@@ -1,32 +1,37 @@
-# React + TypeScript + Vite
+# stiv.design — Vitor Aoki Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Personal portfolio of **Vitor Aoki**, Senior UX/UI Designer & Front-End Developer based in Itajaí, Brazil. The site presents selected case studies for complex public digital products — from visual identity and UX/UI design to production front-end — and is available in English and Portuguese.
 
-Currently, two official plugins are available:
+Live site: [stiv.design](https://stiv.design)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Stack
 
-## React Compiler
+- [React 19](https://react.dev)
+- [TypeScript](https://www.typescriptlang.org)
+- [Vite](https://vite.dev)
+- [Tailwind CSS v4](https://tailwindcss.com)
+- [Motion](https://motion.dev)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Project structure
 
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```
+src/       React application, components and bilingual content (EN / PT)
+studio/    Static entry points for Stiv Studio pages (policy and terms)
+public/    Static assets: case study media, CV PDFs, favicon and CNAME
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## Scripts
+
+| Command           | Description                              |
+| ----------------- | ---------------------------------------- |
+| `npm run dev`     | Start the local dev server with HMR      |
+| `npm run build`   | Type-check and build for production      |
+| `npm run lint`    | Run Oxlint on the project                |
+| `npm run preview` | Preview the production build locally     |
+
+## Getting started
+
+```bash
+npm install
+npm run dev
+```

@@ -21,18 +21,18 @@ export default function Navbar() {
 
   return (
     <motion.header
-      className={`fixed inset-x-0 top-0 z-50 h-[53px] border-b transition-colors duration-200 ${scrolled ? 'border-line bg-bg/92' : 'border-transparent'}`}
+      className={`fixed inset-x-0 top-0 z-50 h-[53px] border-b transition-colors duration-200 ${scrolled ? 'border-line bg-bg/95 backdrop-blur-md' : 'border-transparent'}`}
       initial={enter ? { opacity: 0, y: -8 } : false}
       animate={{ opacity: 1, y: 0 }}
       transition={reduce ? { duration: 0.4 } : { duration: dur.slow, delay: 0.55, ease: easeEditorial }}
     >
-      <div className="flex h-full items-center justify-between px-2.5 sm:px-4 md:px-5">
-        <a href="#/" aria-label={`stiv.design — ${ui.home}`} className="shrink-0 py-2">
-          <img src="/brand/logo-black.svg" alt="" className="h-3.5 w-auto sm:h-4 md:h-[18px]" />
+      <div className="flex h-full items-center justify-between px-2 sm:px-4 md:px-5">
+        <a href="#/" aria-label={`stiv.design — ${ui.home}`} className="inline-flex min-h-11 shrink-0 items-center">
+          <img src="/brand/logo-black.svg" alt="" className="h-3.5 w-auto max-[360px]:h-3 sm:h-4 md:h-[18px]" />
         </a>
-        <nav aria-label={ui.mainNav} className="flex items-center gap-1.5 whitespace-nowrap text-body font-medium text-ink sm:gap-5">
+        <nav aria-label={ui.mainNav} className="flex items-center gap-1 whitespace-nowrap text-body font-medium text-ink sm:gap-5">
           {LINKS.map(([label, href]) => (
-            <RollingLink key={label} href={href}>{ui[label]}</RollingLink>
+            <RollingLink key={label} href={href} className="min-h-11 items-center">{ui[label]}</RollingLink>
           ))}
           <div role="group" aria-label={ui.language} className="flex items-center gap-0.5 text-body sm:gap-1.5">
             {(['pt', 'en'] as const).map((option, index) => (
@@ -49,7 +49,7 @@ export default function Navbar() {
               </Fragment>
             ))}
           </div>
-          <Pill href="#/contact" className="max-sm:px-3">
+          <Pill href="#/contact" className="max-sm:min-h-11 max-sm:px-2.5 max-[360px]:gap-1.5">
             <span aria-hidden="true" className="size-1.5 rounded-full bg-mood-3" />
             {ui.contact}
           </Pill>

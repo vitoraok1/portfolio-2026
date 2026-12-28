@@ -62,7 +62,7 @@ const englishProjects = [
     name: 'SIGIC',
     year: '2025–2026',
     role: 'Visual Identity, UX/UI Design',
-    team: 'Secretaria de Tecnologia de Itajaí, with Defesa Civil de Itajaí',
+    team: 'Itajaí Department of Technology (Secretaria de Tecnologia de Itajaí), with Itajaí Civil Defense',
     disciplines: ['Identity', 'UX', 'UI'],
     cover: sigic('00-cover'),
     slides: [square(sigic('00-cover')), ...['06-platform-dashboard-full', '10-sgo-painel', '22-landing-desktop', '15-sga-cadastro', '07-platform-mobile'].map(f => portrait(sigic(f)))],
@@ -95,7 +95,7 @@ const englishProjects = [
       },
       {
         title: 'SGA: Shelters',
-        text: 'SGA is built for phones and tablets at the shelter door. Staff check families in and out, register each family member, and record pets, including animals without a tutor and a signed responsibility term. Each shelter shows its occupancy and the number of families at a glance.',
+        text: 'SGA is built for phones and tablets at the shelter door. Staff check families in and out, register each family member, and record pets, including unowned animals, along with a signed responsibility term. Each shelter shows its occupancy and the number of families at a glance.',
         images: [sigic('14-sga-tablet'), sigic('15-sga-cadastro'), sigic('16-sga-checkout-animais'), sigic('17-sga-banner')],
       },
       {
@@ -120,7 +120,7 @@ const englishProjects = [
     name: 'Itajaí Reconhece',
     year: '2026',
     role: 'UX/UI Design, Front-end',
-    team: 'Secretaria de Tecnologia de Itajaí',
+    team: 'Itajaí Department of Technology',
     disciplines: ['UX', 'UI', 'Front-end'],
     cover: reconhece('00-cover'),
     slides: [square(reconhece('00-cover')), ...['01-landing-hero', '09-org-panel', '13-committee-evaluation', '04-landing-mobile', '21-dark-theme'].map(f => portrait(reconhece(f)))],
@@ -174,7 +174,7 @@ const englishProjects = [
     name: 'Conecta.í + Servidor',
     year: '2025–2026',
     role: 'UX/UI Design, Iconography, Motion',
-    team: 'Secretaria de Tecnologia de Itajaí',
+    team: 'Itajaí Department of Technology',
     disciplines: ['UX', 'UI', 'Iconography', 'Motion'],
     cover: conectai('00-cover'),
     slides: [
@@ -242,7 +242,7 @@ const englishProjects = [
     name: 'SETEC Portal',
     year: '2025',
     role: 'Visual Identity, UI Design',
-    team: 'Secretaria de Tecnologia de Itajaí',
+    team: 'Itajaí Department of Technology',
     disciplines: ['Identity', 'UI'],
     cover: setec('00-cover'),
     slides: [{ src: setec('00-cover'), w: 2880, h: 1440 }, ...['05-symbol', '06-palette', '09-cards', '15-site', '16-devices'].map(f => portrait(setec(f)))],
@@ -294,7 +294,7 @@ const englishProjects = [
     name: 'Itajaí 360',
     year: '2026',
     role: 'Landing Page Development, Hero Video',
-    team: 'Secretaria de Tecnologia de Itajaí, Secretaria de Desenvolvimento Urbano e Habitação, with OSPA Place',
+    team: 'Itajaí Department of Technology, Itajaí Department of Urban Development and Housing, with OSPA Place',
     disciplines: ['Front-end', 'Motion'],
     cover: itajai360('00-cover'),
     slides: [
@@ -307,15 +307,15 @@ const englishProjects = [
     summary: 'Public landing page and hero motion video introducing Itajaí’s urban intelligence platform.',
     highlights: [
       'Users needed a clear entry point to the city’s zoning and planning tools.',
-      'Built the public landing page and produced the aerial hero video.',
+      'Built the public landing page and edited the hero demo video of the platform’s 3D map.',
       'Responsive React landing page explaining the map, simulator, AI assistant and PDF studies.',
     ],
     intro:
-      'Itajaí 360 is the first municipal platform of its kind in Santa Catarina, digitizing the city’s Master Plan and urban zoning laws so architects, developers and citizens can check any lot’s building potential in minutes. The interactive map, simulator and AI assistant were built by partner govtech OSPA Place, and the visual identity was created by an external agency. My scope was building the public landing page in React and Tailwind and producing the aerial hero video.',
+      'Itajaí 360 is the first municipal platform of its kind in Santa Catarina, digitizing the city’s Master Plan and urban zoning laws so architects, developers and citizens can check any lot’s building potential in minutes. The interactive map, simulator and AI assistant were built by partner govtech OSPA Place, and the visual identity was created by an external agency. My scope was building the public landing page in React and Tailwind and editing the hero demo video showing the platform’s 3D map.',
     chapters: [
       {
         title: 'Landing page',
-        text: 'Designed as a clear, fast entry point before users jump into the map platform. The page opens with a full-bleed aerial view of Itajaí, explains the platform’s core value in three quick metrics, breaks down the four main capabilities (interactive zoning map, building-potential simulator, AI legislation assistant and PDF feasibility studies), and walks through the three-step workflow on both desktop and mobile.',
+        text: 'Designed as a clear, fast entry point before users jump into the map platform. The page opens with a full-bleed hero video demoing the platform’s 3D map, explains the platform’s core value in three quick metrics, breaks down the four main capabilities (interactive zoning map, building-potential simulator, AI legislation assistant and PDF feasibility studies), and walks through the three-step workflow on both desktop and mobile.',
         images: [
           itajai360('01-landing-hero'),
           itajai360('02-landing-about'),
@@ -325,7 +325,7 @@ const englishProjects = [
       },
       {
         title: 'Hero video',
-        text: 'I edited and graded the looping hero video from aerial footage of Itajaí, paced to sit quietly behind the headline and call to action without competing for attention. The video ships with a lightweight poster frame and progressive encoding so the hero renders immediately even on slower connections.',
+        text: 'I edited and color graded the looping hero video from a screen-recorded demo of the platform’s interactive 3D map, paced to sit quietly behind the headline and call to action without competing for attention. The video ships with a lightweight poster frame and progressive encoding so the hero renders immediately even on slower connections.',
         images: ['/projects/itajai-360/hero-video.mp4'],
       },
       {
@@ -476,7 +476,7 @@ const embeds = {
     familyCheckIn: 'Family check-in',
     familyCheckInDetail: 'Single intake at the shelter door',
     membersPets: 'Members & pets',
-    dependentsUntutoredAnimals: 'Dependents & untutored animals',
+    dependentsUntutoredAnimals: 'Dependents & unowned animals',
     liveOccupancy: 'Live occupancy',
     bedCapacityOverloadAlerts: 'Bed capacity & overload alerts',
     signedCheckout: 'Signed checkout',
@@ -522,7 +522,7 @@ const embeds = {
   },
   sigicComponents: {
     sgoOccurrences: 'SGO · Occurrences',
-    occurrenceStatusCounts: '19 NA · 18 EA',
+    occurrenceStatusCounts: '19 unassigned · 18 in progress',
     unassignedInProgress: 'Unassigned + in progress',
     sgaShelters: 'SGA · Shelters',
     shelterCapacityPercent: '112% capacity',

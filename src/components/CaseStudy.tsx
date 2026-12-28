@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react'
 import { motion, useReducedMotion } from 'motion/react'
 import { CaseEmbed } from '../CaseVisuals'
 import { useLocale } from '../i18n'
@@ -6,6 +7,82 @@ import { Container, Pill, Reveal } from './UI'
 
 const chapterLabel = 'text-title text-ink self-start md:sticky md:top-[85px]'
 const chapterGrid = 'grid gap-8 md:grid-cols-[minmax(0,450px)_1fr] md:gap-10'
+
+/**
+ * Vídeo de abertura do case: só toca quando visível na viewport (e com movimento permitido),
+ * pausa ao sair e respeita uma pausa manual do usuário nos controles nativos.
+ */
+function CaseVideo({ src, poster, label, reduced }: { src: string; poster?: string; label: string; reduced: boolean }) {
+  const videoRef = useRef<HTMLVideoElement>(null)
+  const userPausedRef = useRef(false)
+  const programmaticPauseRef = useRef(false)
+
+  useEffect(() => {
+    const video = videoRef.current
+    if (!video) return
+
+    if (reduced) {
+      if (!video.paused) {
+        programmaticPauseRef.current = true
+        video.pause()
+      }
+      return
+    }
+
+    if (typeof IntersectionObserver === 'undefined') return
+
+    const play = () => {
+      if (userPausedRef.current || !video.paused) return
+      programmaticPauseRef.current = false
+      const attempt = video.play()
+      if (attempt) void attempt.catch(() => {})
+    }
+
+    const pause = () => {
+      if (video.paused) return
+      programmaticPauseRef.current = true
+      video.pause()
+    }
+
+    const observer = new IntersectionObserver(
+      entries => {
+        const entry = entries[entries.length - 1]
+        if (!entry) return
+        if (entry.isIntersecting) play()
+        else pause()
+      },
+      { threshold: 0.25 },
+    )
+    observer.observe(video)
+    return () => observer.disconnect()
+  }, [reduced])
+
+  return (
+    <video
+      ref={videoRef}
+      src={src}
+      poster={poster}
+      preload="metadata"
+      autoPlay={!reduced}
+      muted
+      loop
+      playsInline
+      controls
+      aria-label={label}
+      className="w-full block"
+      onPause={() => {
+        if (programmaticPauseRef.current) {
+          programmaticPauseRef.current = false
+          return
+        }
+        userPausedRef.current = true
+      }}
+      onPlay={() => {
+        userPausedRef.current = false
+      }}
+    />
+  )
+}
 
 export default function CaseStudy({ slug }: { slug: string }) {
   const { content: { projects, ui } } = useLocale()
@@ -32,7 +109,7 @@ export default function CaseStudy({ slug }: { slug: string }) {
           <a href="#/works" className="text-body text-ink-2 hover:text-ink transition-colors">
             ← {ui.allWork}
           </a>
-          <h1 className="mt-10 text-h2 text-ink overflow-hidden">
+          <h1 tabIndex={-1} className="mt-10 text-h2 text-ink overflow-hidden focus:outline-none">
               <motion.span
                 className="block"
                 initial={{ opacity: 0, y: reduced ? 0 : '110%' }}
@@ -83,6 +160,19 @@ export default function CaseStudy({ slug }: { slug: string }) {
           )}
         </header>
 
+        {p.video && (
+          <Reveal className="mt-12 md:mt-16">
+            <div className="rounded-[10px] bg-surface overflow-hidden w-full" data-cursor="hide">
+              <CaseVideo
+                src={p.video}
+                poster={p.slides.find((s, i) => i > 0 && !s.video)?.src ?? p.cover}
+                label={`${p.name} — demo`}
+                reduced={!!reduced}
+              />
+            </div>
+          </Reveal>
+        )}
+
         <div className="mt-20 md:mt-[120px] space-y-20 md:space-y-[120px]">
           <section className={chapterGrid}>
             <h2 className={chapterLabel}>00 {ui.overview}</h2>
@@ -115,6 +205,7 @@ export default function CaseStudy({ slug }: { slug: string }) {
                           <video
                             src={src}
                             poster={src.endsWith('hero-video.mp4') ? src.replace(/hero-video\.mp4$/, 'hero-poster.jpg') : src === '/projects/setec-portal/video.mp4' ? '/projects/setec-portal/16-devices.jpg' : undefined}
+                            preload="metadata"
                             autoPlay={!reduced}
                             muted
                             loop
