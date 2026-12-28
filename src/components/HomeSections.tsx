@@ -4,6 +4,7 @@ import type { Project } from '../content'
 import { useLocale } from '../i18n'
 import { dur, easeEditorial, itemDelay, reveal, viewportOnce } from '../motion'
 import FlowFieldShader from './FlowFieldShader'
+import GameProjectCard from './GameProjectCard'
 import RollingLink from './RollingLink'
 import { Container, MagneticPill, Reveal } from './UI'
 
@@ -117,13 +118,57 @@ function ProjectCard({ p, i }: { p: Project; i: number }) {
 }
 
 export function SelectedProjects() {
-  const { content } = useLocale()
+  const { locale, content } = useLocale()
+  const productProjects = content.projects.filter(p => p.category !== 'game')
+  const hasGames = content.projects.some(p => p.category === 'game')
   return (
     <section id="works" className={SECTION}>
-      <Container className="mb-10"><h2 className="text-h2 text-ink">{content.ui.selectedProjects}</h2></Container>
+      <Container className="mb-7 sm:mb-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <h2 className="text-h2 text-ink">{content.ui.selectedProjects}</h2>
+        {hasGames && (
+          <a
+            href="#/games"
+            className="inline-flex min-h-11 items-center self-start text-body text-ink-2 hover:text-ink transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
+          >
+            {locale === 'pt' ? 'UI de jogos ↓' : 'Game UI ↓'}
+          </a>
+        )}
+      </Container>
       <div className="space-y-20 md:space-y-[120px]">
-        {content.projects.map((p, i) => <ProjectCard key={p.slug} p={p} i={i} />)}
+        {productProjects.map((p, i) => <ProjectCard key={p.slug} p={p} i={i} />)}
       </div>
+    </section>
+  )
+}
+
+// ── Games ──
+
+export function GamesSection() {
+  const { locale, content } = useLocale()
+  const gameProjects = content.projects.filter(p => p.category === 'game')
+  if (gameProjects.length === 0) return null
+  const isOdd = gameProjects.length % 2 === 1
+  return (
+    <section id="games" aria-labelledby="games-title" className={SECTION}>
+      <Container>
+        <div className="grid gap-4 md:grid-cols-[minmax(0,450px)_1fr] md:gap-10">
+          <Reveal>
+            <h2 id="games-title" tabIndex={-1} className="text-h2 text-ink focus:outline-none">
+              {locale === 'pt' ? 'UI de jogos' : 'Game UI'}
+            </h2>
+          </Reveal>
+          <Reveal delay={itemDelay(1)}>
+            <p className="max-w-[480px] text-body text-ink-2">
+              {locale === 'pt'
+                ? 'HUD, menus, ícones e motion para jogos autorais. Antes disso, dois anos como desenvolvedor de jogos na ARUS T.I. Tenho interesse em Game UI/UX.'
+                : "HUD, menus, icons and motion for my own games. Before that, two years as a game developer at ARUS T.I. I'm interested in Game UI/UX roles."}
+            </p>
+          </Reveal>
+        </div>
+        <div className="mt-10 grid gap-x-5 gap-y-20 lg:grid-cols-2">
+          {gameProjects.map((p, i) => <GameProjectCard key={p.slug} project={p} featured={isOdd && i === 0} index={i} />)}
+        </div>
+      </Container>
     </section>
   )
 }

@@ -1,0 +1,442 @@
+@font-face {
+  font-family: 'Yeti Knewave';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/projects/yeti-rush/fonts/knewave-latin-400-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Yeti Barlow';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('/projects/yeti-rush/fonts/barlow-semi-condensed-latin-600-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Yeti Barlow';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/projects/yeti-rush/fonts/barlow-semi-condensed-latin-700-normal.woff2') format('woff2');
+}
+
+/* Tokens e componentes escopados exclusivamente em .yeti-ui (nada em :root). */
+.yeti-ui {
+  --casco: #160f2b;
+  --casco-2: #5a5270;
+  --espuma: #f6f1e4;
+  --papel-2: #e6dfcc;
+  --neve: #bfe0ee;
+  --boia: #ccff33;
+  --boia-hover: #ddff73;
+  --boia-ativo: #96c411;
+  --choque: #ff2f7e;
+  --desab-fundo: #dcd6c8;
+  --desab-texto: #5f5870;
+  --foco: #160f2b;
+  --foco-halo: #f6f1e4;
+  --divisoria: rgb(22 15 43 / 0.16);
+  --fio: 3px;
+  --inc: -8deg;
+  --desl-p: 4px;
+  --d1: 120ms;
+  --curva: cubic-bezier(.2, .8, .2, 1);
+  --f-titulo: 'Yeti Knewave', 'Arial Black', system-ui, sans-serif;
+  --f-texto: 'Yeti Barlow', 'Arial Narrow', system-ui, sans-serif;
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Painéis                                                                   */
+/* -------------------------------------------------------------------------- */
+
+.yeti-ui .yeti-panel {
+  margin: 0;
+  padding: 20px 12px;
+  box-sizing: border-box;
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Botões                                                                    */
+/* -------------------------------------------------------------------------- */
+
+.yeti-ui .yeti-btn {
+  --ui-plate: var(--espuma);
+  --ui-plate-edge: var(--casco);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  isolation: isolate;
+  color: var(--casco);
+  font-family: var(--f-titulo);
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 1;
+  white-space: nowrap;
+  text-align: center;
+  user-select: none;
+  touch-action: manipulation;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  margin: 0 5px;
+  padding: 0 24px;
+  transition: color var(--d1) var(--curva), transform var(--d1) var(--curva);
+}
+
+.yeti-ui .yeti-btn::before,
+.yeti-ui .yeti-btn--primary::after {
+  position: absolute;
+  inset: 0;
+  content: '';
+  transition: background-color var(--d1) var(--curva), transform var(--d1) var(--curva);
+}
+
+.yeti-ui .yeti-btn::before {
+  z-index: -1;
+  border: var(--fio) solid var(--ui-plate-edge);
+  background-color: var(--ui-plate);
+  transform: skewX(var(--inc));
+}
+
+.yeti-ui .yeti-btn--primary::after {
+  z-index: -2;
+  background-color: var(--choque);
+  transform: translate(var(--desl-p), var(--desl-p)) skewX(var(--inc));
+}
+
+.yeti-ui .yeti-btn--primary {
+  --ui-plate: var(--boia);
+  min-height: 56px;
+}
+
+.yeti-ui .yeti-btn--secondary {
+  min-height: 52px;
+  font-family: var(--f-texto);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+/* Hover real apenas em ponteiros com hover; amostras estáticas usam data-state. */
+@media (hover: hover) {
+  .yeti-ui .yeti-btn--primary:hover:not([data-state]) {
+    --ui-plate: var(--boia-hover);
+  }
+
+  .yeti-ui .yeti-btn--secondary:hover:not([data-state]) {
+    --ui-plate: var(--boia);
+  }
+
+  .yeti-ui .yeti-switch:hover .yeti-switch__track {
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--casco) 12%, transparent);
+  }
+}
+
+.yeti-ui .yeti-btn--primary[data-state='hover'] {
+  --ui-plate: var(--boia-hover);
+}
+
+.yeti-ui .yeti-btn--secondary[data-state='hover'] {
+  --ui-plate: var(--boia);
+}
+
+.yeti-ui .yeti-btn:is(:focus-visible, [data-state='focus']) {
+  outline: 3px solid var(--foco);
+  outline-offset: 8px;
+  box-shadow: 0 0 0 14px var(--foco-halo);
+  z-index: 1;
+}
+
+.yeti-ui button.yeti-btn:active,
+.yeti-ui .yeti-btn[data-state='active'] {
+  transform: translate(3px, 3px);
+}
+
+.yeti-ui button.yeti-btn--primary:active,
+.yeti-ui .yeti-btn--primary[data-state='active'] {
+  --ui-plate: var(--boia-ativo);
+}
+
+.yeti-ui button.yeti-btn--primary:active::after,
+.yeti-ui .yeti-btn--primary[data-state='active']::after {
+  transform: skewX(var(--inc));
+}
+
+.yeti-ui span.yeti-btn {
+  cursor: default;
+}
+
+.yeti-ui .yeti-btn[data-state='disabled'] {
+  --ui-plate: var(--desab-fundo);
+  --ui-plate-edge: var(--desab-texto);
+  color: var(--desab-texto);
+  transform: none;
+  cursor: not-allowed;
+}
+
+.yeti-ui .yeti-btn--primary[data-state='disabled']::after {
+  display: none;
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Tabela de estados                                                         */
+/* -------------------------------------------------------------------------- */
+
+.yeti-ui .yeti-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.yeti-ui .yeti-table thead tr {
+  height: 40px;
+}
+
+.yeti-ui .yeti-table tbody tr {
+  height: 92px;
+}
+
+.yeti-ui .yeti-table th,
+.yeti-ui .yeti-table td {
+  padding: 0;
+  vertical-align: middle;
+}
+
+.yeti-ui .yeti-table thead th {
+  text-align: center;
+}
+
+.yeti-ui .yeti-table thead th:first-child,
+.yeti-ui .yeti-table tbody th[scope='row'] {
+  width: 120px;
+  text-align: left;
+}
+
+.yeti-ui .yeti-table tbody td {
+  text-align: center;
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Ajustes e switches                                                        */
+/* -------------------------------------------------------------------------- */
+
+.yeti-ui .yeti-settings {
+  width: 100%;
+}
+
+.yeti-ui .yeti-settings__title {
+  display: flex;
+  align-items: center;
+  height: 40px;
+  border-bottom: 1px solid var(--divisoria);
+  box-sizing: border-box;
+}
+
+.yeti-ui .yeti-switch-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.yeti-ui .yeti-switch {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  min-height: 56px;
+  padding: 4px 0;
+  background: none;
+  border: 0;
+  color: var(--casco);
+  font-family: var(--f-texto);
+  text-align: left;
+  cursor: pointer;
+  touch-action: manipulation;
+  box-sizing: border-box;
+}
+
+.yeti-ui .yeti-switch + .yeti-switch {
+  border-top: 1px solid var(--divisoria);
+}
+
+.yeti-ui .yeti-switch:focus-visible {
+  outline: 3px solid var(--foco);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 6px var(--foco-halo);
+  border-radius: 4px;
+}
+
+.yeti-ui .yeti-switch__label {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.yeti-ui .yeti-switch__control {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 12px;
+  padding-right: 3px;
+}
+
+.yeti-ui .yeti-switch__state {
+  min-width: 68px;
+  color: var(--casco-2);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: right;
+}
+
+.yeti-ui .yeti-switch__track {
+  position: relative;
+  display: block;
+  flex: none;
+  width: 60px;
+  height: 32px;
+  border: var(--fio) solid var(--casco);
+  background-color: var(--papel-2);
+  transform: skewX(var(--inc));
+  transition: background-color var(--d1) var(--curva);
+  box-sizing: border-box;
+}
+
+.yeti-ui .yeti-switch__thumb {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 20px;
+  height: 20px;
+  background-color: var(--casco-2);
+  transition: transform var(--d1) var(--curva), background-color var(--d1) var(--curva);
+}
+
+.yeti-ui .yeti-switch[aria-checked='true'] .yeti-switch__track {
+  background-color: var(--boia);
+}
+
+.yeti-ui .yeti-switch[aria-checked='true'] .yeti-switch__thumb {
+  background-color: var(--casco);
+  transform: translateX(28px);
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Reduced motion                                                            */
+/* -------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .yeti-ui .yeti-btn,
+  .yeti-ui .yeti-btn::before,
+  .yeti-ui .yeti-btn::after,
+  .yeti-ui .yeti-switch__track,
+  .yeti-ui .yeti-switch__thumb {
+    transition: none;
+  }
+}
+
+.yeti-ui[data-reduced-motion='true'] .yeti-btn,
+.yeti-ui[data-reduced-motion='true'] .yeti-btn::before,
+.yeti-ui[data-reduced-motion='true'] .yeti-btn::after,
+.yeti-ui[data-reduced-motion='true'] .yeti-switch__track,
+.yeti-ui[data-reduced-motion='true'] .yeti-switch__thumb {
+  transition: none;
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Responsividade                                                            */
+/* -------------------------------------------------------------------------- */
+
+@media (min-width: 640px) {
+  .yeti-ui .yeti-panel {
+    padding: 24px 32px;
+  }
+}
+
+@media (min-width: 640px) and (max-width: 1023.98px) {
+  .yeti-ui .yeti-settings {
+    max-width: 420px;
+    margin-inline: auto;
+  }
+
+  .yeti-ui .yeti-switch {
+    min-height: 56px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .yeti-ui .yeti-table thead tr {
+    height: 40px;
+  }
+
+  .yeti-ui .yeti-table tbody tr {
+    height: 92px;
+  }
+
+  .yeti-ui .yeti-settings__title {
+    height: 40px;
+  }
+
+  .yeti-ui .yeti-switch {
+    min-height: 92px;
+    height: 92px;
+  }
+}
+
+@media (max-width: 639.98px) {
+  .yeti-ui .yeti-table,
+  .yeti-ui .yeti-table tbody {
+    display: block;
+    width: 100%;
+  }
+
+  .yeti-ui .yeti-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .yeti-ui .yeti-table tbody tr {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    height: auto;
+    padding: 16px 0;
+  }
+
+  .yeti-ui .yeti-table tbody th[scope='row'] {
+    display: block;
+    flex: 0 0 100%;
+    width: 100%;
+    padding: 0;
+    text-align: left;
+  }
+
+  .yeti-ui .yeti-table tbody td {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+  }
+}
+
+@media (max-width: 359.98px) {
+  .yeti-ui .yeti-panel {
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+
+  .yeti-ui .yeti-btn {
+    margin: 0;
+    padding: 0 14px;
+  }
+}

@@ -1,103 +1,50 @@
-import { useEffect, useRef } from 'react'
 import { motion, useReducedMotion } from 'motion/react'
 import { CaseEmbed } from '../CaseVisuals'
 import { useLocale } from '../i18n'
-import { dur, easeEditorial, reveal, stagger } from '../motion'
+import { dur, easeEditorial, reveal, stagger, useMediaQuery } from '../motion'
+import CaseMedia from './CaseMedia'
+import CaseVideo from './CaseVideo'
 import { Container, Pill, Reveal } from './UI'
 
 const chapterLabel = 'text-title text-ink self-start md:sticky md:top-[85px]'
 const chapterGrid = 'grid gap-8 md:grid-cols-[minmax(0,450px)_1fr] md:gap-10'
 
-/**
- * Vídeo de abertura do case: só toca quando visível na viewport (e com movimento permitido),
- * pausa ao sair e respeita uma pausa manual do usuário nos controles nativos.
- */
-function CaseVideo({ src, poster, label, reduced }: { src: string; poster?: string; label: string; reduced: boolean }) {
-  const videoRef = useRef<HTMLVideoElement>(null)
-  const userPausedRef = useRef(false)
-  const programmaticPauseRef = useRef(false)
-
-  useEffect(() => {
-    const video = videoRef.current
-    if (!video) return
-
-    if (reduced) {
-      if (!video.paused) {
-        programmaticPauseRef.current = true
-        video.pause()
-      }
-      return
-    }
-
-    if (typeof IntersectionObserver === 'undefined') return
-
-    const play = () => {
-      if (userPausedRef.current || !video.paused) return
-      programmaticPauseRef.current = false
-      const attempt = video.play()
-      if (attempt) void attempt.catch(() => {})
-    }
-
-    const pause = () => {
-      if (video.paused) return
-      programmaticPauseRef.current = true
-      video.pause()
-    }
-
-    const observer = new IntersectionObserver(
-      entries => {
-        const entry = entries[entries.length - 1]
-        if (!entry) return
-        if (entry.isIntersecting) play()
-        else pause()
-      },
-      { threshold: 0.25 },
-    )
-    observer.observe(video)
-    return () => observer.disconnect()
-  }, [reduced])
-
-  return (
-    <video
-      ref={videoRef}
-      src={src}
-      poster={poster}
-      preload="metadata"
-      autoPlay={!reduced}
-      muted
-      loop
-      playsInline
-      controls
-      aria-label={label}
-      className="w-full block"
-      onPause={() => {
-        if (programmaticPauseRef.current) {
-          programmaticPauseRef.current = false
-          return
-        }
-        userPausedRef.current = true
-      }}
-      onPlay={() => {
-        userPausedRef.current = false
-      }}
-    />
-  )
-}
-
 export default function CaseStudy({ slug }: { slug: string }) {
-  const { content: { projects, ui } } = useLocale()
+  const { locale, content: { projects, ui } } = useLocale()
   const reduced = useReducedMotion()
+  const isDesktop = useMediaQuery('(min-width: 640px)')
   const index = projects.findIndex(project => project.slug === slug)
   const p = projects[index]
   if (!p) return null
 
-  const next = projects[(index + 1) % projects.length]
-  const meta = [
-    [ui.role, p.role],
-    [ui.year, p.year],
-    [ui.team, p.team],
-    [ui.disciplines, p.disciplines.join(', ')],
-  ]
+  const isGame = p.category === 'game'
+  const game = p.game
+  const openingSrc = game
+    ? isDesktop || !game.opening.srcMobile
+      ? game.opening.src
+      : game.opening.srcMobile
+    : undefined
+  const openingPoster = game
+    ? isDesktop || !game.opening.posterMobile
+      ? game.opening.poster
+      : game.opening.posterMobile
+    : undefined
+  const sameCategory = projects.filter(item => (item.category ?? 'product') === (p.category ?? 'product'))
+  const catIndex = sameCategory.findIndex(item => item.slug === slug)
+  const next = sameCategory[(catIndex + 1) % sameCategory.length]
+  const meta = isGame && game
+    ? [
+        [ui.role, p.role],
+        [locale === 'pt' ? 'Plataforma' : 'Platform', game.platform[locale]],
+        [locale === 'pt' ? 'Autoria' : 'Authorship', game.authorship[locale]],
+        ['Status', game.status[locale]],
+      ]
+    : [
+        [ui.role, p.role],
+        [ui.year, p.year],
+        [ui.team, p.team],
+        [ui.disciplines, p.disciplines.join(', ')],
+      ]
   const links = p.liveUrl
     ? [{ label: ui.visitSite, href: p.liveUrl }, ...(p.links ?? [])]
     : p.links ?? []
@@ -106,8 +53,8 @@ export default function CaseStudy({ slug }: { slug: string }) {
     <article>
       <Container className="pt-[133px]">
         <header>
-          <a href="#/works" className="text-body text-ink-2 hover:text-ink transition-colors">
-            ← {ui.allWork}
+          <a href={isGame ? '#/games' : '#/works'} className="text-body text-ink-2 hover:text-ink transition-colors">
+            ← {isGame ? (locale === 'pt' ? 'UI de jogos' : 'Game UI') : ui.allWork}
           </a>
           <h1 tabIndex={-1} className="mt-10 text-h2 text-ink overflow-hidden focus:outline-none">
               <motion.span
@@ -160,7 +107,20 @@ export default function CaseStudy({ slug }: { slug: string }) {
           )}
         </header>
 
-        {p.video && (
+        {isGame && game && openingSrc ? (
+          <Reveal className="mt-12 md:mt-16">
+            <div className="aspect-[2/3] sm:aspect-video w-full rounded-[10px] bg-stage overflow-hidden" data-cursor="hide">
+              <CaseVideo
+                key={openingSrc}
+                src={openingSrc}
+                poster={openingPoster}
+                label={game.opening.alt[locale]}
+                reduced={!!reduced}
+                className="size-full object-cover"
+              />
+            </div>
+          </Reveal>
+        ) : p.video && (
           <Reveal className="mt-12 md:mt-16">
             <div className="rounded-[10px] bg-surface overflow-hidden w-full" data-cursor="hide">
               <CaseVideo
@@ -221,30 +181,50 @@ export default function CaseStudy({ slug }: { slug: string }) {
                   ))}
                 </div>
               )}
+              {!!ch.media?.length && <CaseMedia media={ch.media} />}
             </section>
           ))}
         </div>
 
+        {isGame && game?.credits && (
+          <p className="mt-20 max-w-[62ch] text-body text-ink-2">{game.credits[locale]}</p>
+        )}
+
         <div className="border-t border-line mt-20 md:mt-[120px] pt-8 pb-20 md:pb-[120px]">
-          <a
-            href={`#/work/${next.slug}`}
-            data-cursor="project"
-            data-cursor-label={ui.cursorViewCase}
-            className="group flex items-center justify-between gap-8 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink rounded-[10px]"
-          >
-            <div>
-              <p className="text-body text-ink-2">{ui.nextProject}</p>
+          {isGame && sameCategory.length === 1 ? (
+            <a
+              href="#/contact"
+              className="group block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink rounded-[10px]"
+            >
+              <p className="text-body text-ink-2">{locale === 'pt' ? 'Precisa de UI para o seu jogo?' : 'Need UI for your game?'}</p>
               <p className="text-h2 text-ink mt-1 flex items-baseline gap-3">
-                {next.name}
+                {locale === 'pt' ? 'Vamos conversar' : "Let's talk"}{' '}
                 <span aria-hidden="true" className="group-hover:translate-x-2 transition-transform duration-300 ease-editorial motion-reduce:group-hover:translate-x-0">
                   →
                 </span>
               </p>
-            </div>
-            <div className="hidden md:block shrink-0 size-32 rounded-[10px] bg-surface overflow-hidden">
-              <img src={next.slides.find((s, i) => i > 0 && !s.video)?.src ?? next.cover} alt="" aria-hidden="true" loading="lazy" className="size-full object-cover" />
-            </div>
-          </a>
+            </a>
+          ) : (
+            <a
+              href={`#/work/${next.slug}`}
+              data-cursor="project"
+              data-cursor-label={ui.cursorViewCase}
+              className="group flex items-center justify-between gap-8 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink rounded-[10px]"
+            >
+              <div>
+                <p className="text-body text-ink-2">{ui.nextProject}</p>
+                <p className="text-h2 text-ink mt-1 flex items-baseline gap-3">
+                  {next.name}
+                  <span aria-hidden="true" className="group-hover:translate-x-2 transition-transform duration-300 ease-editorial motion-reduce:group-hover:translate-x-0">
+                    →
+                  </span>
+                </p>
+              </div>
+              <div className="hidden md:block shrink-0 size-32 rounded-[10px] bg-surface overflow-hidden">
+                <img src={next.slides.find((s, i) => i > 0 && !s.video)?.src ?? next.cover} alt="" aria-hidden="true" loading="lazy" className="size-full object-cover" />
+              </div>
+            </a>
+          )}
         </div>
       </Container>
     </article>

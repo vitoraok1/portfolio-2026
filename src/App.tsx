@@ -9,7 +9,7 @@ import Footer from './components/Footer'
 import Hero from './components/Hero'
 import Navbar from './components/Navbar'
 import Statement from './components/Statement'
-import { BioProcessSection, ClosingCta, ExperienceSection, ExperimentsGallery, SelectedProjects, ServicesSection } from './components/HomeSections'
+import { BioProcessSection, ClosingCta, ExperienceSection, ExperimentsGallery, GamesSection, SelectedProjects, ServicesSection } from './components/HomeSections'
 
 // ponytail: rota por hash (#/work/slug), sem router; troque por react-router se surgirem mais páginas
 function useRoute() {
@@ -37,6 +37,7 @@ function Home() {
       <Hero />
       <Statement />
       <SelectedProjects />
+      <GamesSection />
       <ServicesSection />
       <ExperienceSection />
       <BioProcessSection />
@@ -83,8 +84,22 @@ function Portfolio() {
   // Âncoras da Home: instantâneo no carregamento, suave nos cliques (sem scroll-behavior global, SPEC-MOTION §6c)
   useEffect(() => {
     if (slug) return
+    const focusAnchor = () => {
+      const id = location.hash.replace('#/', '')
+      if (!id) return
+      const anchor = document.getElementById(id)
+      const target = anchor?.querySelector<HTMLElement>('h1, h2') ?? anchor
+      if (target) {
+        if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1')
+        target.focus({ preventScroll: true })
+      }
+    }
     scrollToAnchor('instant')
-    const onHash = () => scrollToAnchor(reduce ? 'instant' : 'smooth')
+    focusAnchor()
+    const onHash = () => {
+      scrollToAnchor(reduce ? 'instant' : 'smooth')
+      focusAnchor()
+    }
     // clicar de novo no link da âncora atual não dispara hashchange
     const onClick = (e: MouseEvent) => {
       const a = e.target instanceof Element ? e.target.closest('a') : null
