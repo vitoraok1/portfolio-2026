@@ -25,12 +25,31 @@ export const socials = [
 
 export type ProjectSlide = { src: string; w: number; h: number; video?: boolean; poster?: string }
 
-export type Chapter = { title: string; text: string; images: string[]; embeds?: EmbedId[] }
+export type Localized = { pt: string; en: string }
+
+export type GameShot = {
+  src: string
+  srcMobile?: string
+  poster?: string
+  posterMobile?: string
+  fit?: 'cover' | 'contain'
+  alt: Localized
+  caption?: Localized
+}
+
+export type GameMedia =
+  | { type: 'frame'; shot: GameShot }
+  | { type: 'grid'; shots: GameShot[]; layout?: 'video' | 'portrait' }
+  | { type: 'icons'; icons: { src: string; label: Localized }[] }
+  | { type: 'yeti-states' }
+
+export type Chapter = { title: string; text: string; images: string[]; embeds?: EmbedId[]; media?: GameMedia[] }
 
 export type Project = {
   slug: string
   name: string
   year: string
+  category?: 'product' | 'game'
   role: string
   team: string
   disciplines: string[]
@@ -43,6 +62,14 @@ export type Project = {
   summary: string
   highlights: [string, string, string]
   intro: string
+  game?: {
+    opening: GameShot
+    focus: Localized
+    platform: Localized
+    authorship: Localized
+    status: Localized
+    credits: Localized
+  }
   chapters: Chapter[]
 }
 
@@ -337,6 +364,186 @@ const englishProjects = [
         title: 'Outcome',
         text: 'The landing page gives citizens, architects and investors a direct front door to Itajaí 360 and sets clear expectations before entering the platform. Platform engineering (map, simulator and AI assistant) by OSPA Place; brand identity and institutional YouTube videos by external agency.',
         images: [],
+      },
+    ],
+  },
+  {
+    slug: 'yeti-rush',
+    name: 'Yeti Rush',
+    year: '2026',
+    category: 'game',
+    role: 'Visual direction, UI/UX and front-end',
+    team: 'Personal project',
+    disciplines: ['HUD', 'Menus', 'Icons', 'Motion'],
+    cover: '/projects/yeti-rush/gameplay-poster.jpg',
+    slides: [],
+    summary: 'A downhill ski game for the browser, with an interface inspired by street posters.',
+    highlights: [
+      'Players need to read score, flow and danger without looking away from the slope.',
+      'I created the visual direction, HUD, menus, icons and motion.',
+      'The same interface works with keyboard, touch and gamepad.',
+    ],
+    intro:
+      'In Yeti Rush, Boia skis downhill while running from a yeti. The speed keeps rising, so the interface has to be understood at a glance. Torn paper, dark ink and acid green separate information from the scenery.',
+    game: {
+      opening: {
+        src: '/projects/yeti-rush/gameplay.mp4',
+        srcMobile: '/projects/yeti-rush/gameplay-mobile.mp4',
+        poster: '/projects/yeti-rush/gameplay-poster.jpg',
+        posterMobile: '/projects/yeti-rush/gameplay-mobile-poster.jpg',
+        alt: { pt: 'Yeti Rush: descida com HUD completo', en: 'Yeti Rush: downhill run with full HUD' },
+      },
+      focus: { pt: 'HUD, menus, ícones e motion', en: 'HUD, menus, icons and motion' },
+      platform: { pt: 'Navegador, computador e celular · three.js', en: 'Browser, desktop and mobile · three.js' },
+      authorship: { pt: 'Projeto autoral', en: 'Personal project' },
+      status: { pt: 'Em desenvolvimento · 2026', en: 'In development · 2026' },
+      credits: {
+        pt: 'Personagens: conceitos do projeto, base gerada no Tripo e finalização no Blender. Trilha gerada no Codex. Fontes: Knewave e Barlow Semi Condensed.',
+        en: 'Characters: project concepts, base models generated in Tripo and finished in Blender. Music generated in Codex. Typefaces: Knewave and Barlow Semi Condensed.',
+      },
+    },
+    chapters: [
+      {
+        title: 'HUD in motion',
+        text: 'Score and flow sit on the left; bells and pause on the right. In the center, a line shows the distance between Boia and the yeti. Flow fills in eight segments and multiplies the score.',
+        images: [],
+        media: [
+          {
+            type: 'frame',
+            shot: {
+              src: '/projects/yeti-rush/hud.jpg',
+              srcMobile: '/projects/yeti-rush/hud-mobile.jpg',
+              alt: { pt: 'HUD completo durante a descida', en: 'Full HUD during a run' },
+              caption: { pt: 'HUD completo durante a descida', en: 'Full HUD during a run' },
+            },
+          },
+          {
+            type: 'grid',
+            shots: [
+              {
+                src: '/projects/yeti-rush/hud-score.png',
+                fit: 'contain',
+                alt: { pt: 'Pontos, distância e fluxo', en: 'Score, distance and flow' },
+                caption: { pt: 'Pontos, distância e fluxo', en: 'Score, distance and flow' },
+              },
+              {
+                src: '/projects/yeti-rush/hud-chase.png',
+                fit: 'contain',
+                alt: { pt: 'Distância até o yeti', en: 'Distance to the yeti' },
+                caption: { pt: 'Distância até o yeti', en: 'Distance to the yeti' },
+              },
+              {
+                src: '/projects/yeti-rush/hud-speed.png',
+                fit: 'contain',
+                alt: { pt: 'Velocidade e fase atual', en: 'Speed and current stage' },
+                caption: { pt: 'Velocidade e fase atual', en: 'Speed and current stage' },
+              },
+              {
+                src: '/projects/yeti-rush/hud-items.png',
+                fit: 'contain',
+                alt: { pt: 'Guizos, pausa e itens ativos', en: 'Bells, pause and active items' },
+                caption: { pt: 'Guizos, pausa e itens ativos', en: 'Bells, pause and active items' },
+              },
+            ],
+          },
+        ],
+      },
+      {
+        title: 'Menus and focus',
+        text: 'Each screen highlights one main action in acid green. Focus uses a double outline, visible over both paper and snow.',
+        images: [],
+        media: [
+          {
+            type: 'grid',
+            shots: [
+              {
+                src: '/projects/yeti-rush/menu.jpg',
+                srcMobile: '/projects/yeti-rush/menu-mobile.jpg',
+                alt: { pt: 'Início com missões', en: 'Home with missions' },
+                caption: { pt: 'Início com missões', en: 'Home with missions' },
+              },
+              {
+                src: '/projects/yeti-rush/pause.jpg',
+                srcMobile: '/projects/yeti-rush/pause-mobile.jpg',
+                alt: { pt: 'Pausa com foco no botão principal', en: 'Pause with focus on the main button' },
+                caption: { pt: 'Pausa com foco no botão principal', en: 'Pause with focus on the main button' },
+              },
+            ],
+          },
+          {
+            type: 'grid',
+            layout: 'portrait',
+            shots: [
+              {
+                src: '/projects/yeti-rush/gameplay-mobile.mp4',
+                poster: '/projects/yeti-rush/gameplay-mobile-poster.jpg',
+                alt: { pt: 'Layout mobile — HUD em movimento (retrato 2:3)', en: 'Mobile layout — HUD in motion (2:3 portrait)' },
+                caption: { pt: 'Mobile — HUD em movimento', en: 'Mobile — HUD in motion' },
+              },
+              {
+                src: '/projects/yeti-rush/menu-mobile.jpg',
+                alt: { pt: 'Layout mobile — tela inicial com missões', en: 'Mobile layout — home screen with missions' },
+                caption: { pt: 'Mobile — início com missões', en: 'Mobile — home with missions' },
+              },
+              {
+                src: '/projects/yeti-rush/pause-mobile.jpg',
+                alt: { pt: 'Layout mobile — modal de pausa', en: 'Mobile layout — pause modal' },
+                caption: { pt: 'Mobile — modal de pausa', en: 'Mobile — pause modal' },
+              },
+            ],
+          },
+          {
+            type: 'yeti-states',
+          },
+        ],
+      },
+      {
+        title: 'Icons',
+        text: 'Items, missions and controls use simple shapes and dark outlines to work at small sizes.',
+        images: [],
+        media: [
+          {
+            type: 'icons',
+            icons: [
+              { src: '/projects/yeti-rush/icons/bell.svg', label: { pt: 'Guizo', en: 'Bell' } },
+              { src: '/projects/yeti-rush/icons/net.svg', label: { pt: 'Rede', en: 'Net' } },
+              { src: '/projects/yeti-rush/icons/kite.svg', label: { pt: 'Pipa', en: 'Kite' } },
+              { src: '/projects/yeti-rush/icons/spare.svg', label: { pt: 'Boia reserva', en: 'Spare buoy' } },
+              { src: '/projects/yeti-rush/icons/gate.svg', label: { pt: 'Portão', en: 'Gate' } },
+              { src: '/projects/yeti-rush/icons/near-miss.svg', label: { pt: 'Raspando', en: 'Close one' } },
+              { src: '/projects/yeti-rush/icons/trick.svg', label: { pt: 'Manobra', en: 'Trick' } },
+              { src: '/projects/yeti-rush/icons/distance.svg', label: { pt: 'Distância', en: 'Distance' } },
+              { src: '/projects/yeti-rush/icons/yeti.svg', label: { pt: 'Yeti', en: 'Yeti' } },
+              { src: '/projects/yeti-rush/icons/pause.svg', label: { pt: 'Pausa', en: 'Pause' } },
+              { src: '/projects/yeti-rush/icons/settings.svg', label: { pt: 'Ajustes', en: 'Settings' } },
+              { src: '/projects/yeti-rush/icons/sound.svg', label: { pt: 'Som', en: 'Sound' } },
+            ],
+          },
+        ],
+      },
+      {
+        title: 'Motion',
+        text: 'Animation confirms actions and warns of danger. In reduced motion mode, the opening transition takes 120 ms.',
+        images: [],
+        media: [
+          {
+            type: 'grid',
+            shots: [
+              {
+                src: '/projects/yeti-rush/motion-logo.mp4',
+                poster: '/projects/yeti-rush/motion-logo-poster.jpg',
+                alt: { pt: 'Transição do início para a pista e entrada do HUD', en: 'Transition from home to the slope and HUD entrance' },
+                caption: { pt: 'Início para a pista e entrada do HUD', en: 'Home to slope and HUD entrance' },
+              },
+              {
+                src: '/projects/yeti-rush/motion-pause.mp4',
+                poster: '/projects/yeti-rush/motion-pause-poster.jpg',
+                alt: { pt: 'Entrada da pausa, foco por teclado e retorno à descida', en: 'Pause modal entrance, keyboard focus and resume' },
+                caption: { pt: 'Pausa, foco e retorno à descida', en: 'Pause, focus and resume' },
+              },
+            ],
+          },
+        ],
       },
     ],
   },

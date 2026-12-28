@@ -572,5 +572,36 @@ export const pt = {
         },
       ],
     },
+    'yeti-rush': {
+      role: 'Direção visual, UI/UX e front-end',
+      team: 'Projeto autoral',
+      disciplines: ['HUD', 'Menus', 'Ícones', 'Motion'],
+      summary: 'Jogo de descida de esqui para navegador, com interface inspirada em cartaz de rua.',
+      highlights: [
+        'O jogador precisa ler pontos, fluxo e perigo sem tirar os olhos da pista.',
+        'Criei a direção visual, o HUD, os menus, os ícones e o motion.',
+        'A mesma interface funciona com teclado, toque e controle.',
+      ],
+      intro:
+        'Em Yeti Rush, a Boia desce a montanha enquanto foge de um yeti. A velocidade só aumenta, então a interface precisa ser entendida de relance. Papel rasgado, tinta escura e verde ácido separam a informação do cenário.',
+      chapters: [
+        {
+          title: 'HUD em movimento',
+          text: 'Pontos e fluxo ficam à esquerda; guizos e pausa, à direita. No centro, uma linha mostra a distância entre a Boia e o yeti. O fluxo enche em oito traços e multiplica a pontuação.',
+        },
+        {
+          title: 'Menus e foco',
+          text: 'Cada tela destaca uma ação principal em verde ácido. O foco usa um contorno duplo, visível sobre o papel e sobre a neve.',
+        },
+        {
+          title: 'Ícones',
+          text: 'Itens, missões e controles usam formas simples e contorno escuro para funcionar em tamanhos pequenos.',
+        },
+        {
+          title: 'Motion',
+          text: 'A animação confirma a ação e avisa do perigo. No modo de movimento reduzido, a transição de entrada dura 120 ms.',
+        },
+      ],
+    },
   },
 } satisfies SiteTranslation
