@@ -1,0 +1,277 @@
+/* Tokens extras do capítulo de marca, escopados em .yeti-brand (nada em :root). */
+.yeti-ui.yeti-brand {
+  --sinal: #e8362b;
+  --guizo: #ffc21a;
+  --gelo: #5ce8ff;
+
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Painéis                                                                   */
+/* -------------------------------------------------------------------------- */
+
+.yeti-ui.yeti-brand .yeti-brand__panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  min-width: 0;
+  margin: 0;
+  padding: 20px 12px;
+  border-radius: 10px;
+  box-sizing: border-box;
+}
+
+.yeti-ui.yeti-brand .yeti-brand__panel--snow {
+  background-color: var(--neve);
+}
+
+.yeti-ui.yeti-brand .yeti-brand__panel--paper {
+  background-color: var(--espuma);
+}
+
+.yeti-ui.yeti-brand .yeti-brand__panel--ink {
+  background-color: var(--casco);
+  color: var(--espuma);
+}
+
+.yeti-ui.yeti-brand .yeti-brand__palette-panel {
+  grid-column: 1 / -1;
+}
+
+.yeti-ui.yeti-brand .yeti-brand__caption {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--color-ink-2);
+}
+
+.yeti-ui.yeti-brand .yeti-brand__panel--ink .yeti-brand__caption {
+  color: var(--espuma);
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Logo final                                                                */
+/* -------------------------------------------------------------------------- */
+
+.yeti-ui.yeti-brand .yeti-brand__logo-stage {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+  margin: 12px auto;
+  aspect-ratio: 1428 / 868;
+}
+
+.yeti-ui.yeti-brand .yeti-brand__logo-shadow {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: auto;
+  transform: translate(1.9%, 3.1%);
+  pointer-events: none;
+}
+
+.yeti-ui.yeti-brand .yeti-brand__logo {
+  position: absolute;
+  top: 0.58%;
+  left: 0.42%;
+  width: 99.02%;
+  height: auto;
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Direções descartadas                                                      */
+/* -------------------------------------------------------------------------- */
+
+.yeti-ui.yeti-brand .yeti-brand__options {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  align-items: center;
+  margin: auto 0;
+  padding: 0;
+  list-style: none;
+}
+
+.yeti-ui.yeti-brand .yeti-brand__option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  text-align: center;
+}
+
+.yeti-ui.yeti-brand .yeti-brand__option-img {
+  width: 100%;
+  max-width: 220px;
+  aspect-ratio: 3 / 2;
+  object-fit: contain;
+  margin: 0 auto;
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Paleta                                                                    */
+/* -------------------------------------------------------------------------- */
+
+.yeti-ui.yeti-brand .yeti-brand__palette {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.yeti-ui.yeti-brand .yeti-brand__swatch {
+  min-width: 0;
+}
+
+.yeti-ui.yeti-brand .yeti-brand__swatch-plate {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 72px;
+  margin: 0 6px;
+  font-family: var(--f-titulo);
+  font-size: 24px;
+  line-height: 1;
+  color: var(--casco);
+  box-sizing: border-box;
+}
+
+.yeti-ui.yeti-brand .yeti-brand__swatch-plate::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border: var(--fio) solid var(--casco);
+  background-color: var(--swatch-bg);
+  transform: skewX(var(--inc));
+}
+
+.yeti-ui.yeti-brand .yeti-brand__swatch-plate--ink {
+  color: var(--boia);
+}
+
+.yeti-ui.yeti-brand .yeti-brand__swatch-icon {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+}
+
+.yeti-ui.yeti-brand .yeti-brand__swatch-name {
+  margin-top: 12px;
+  font-family: var(--f-texto);
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 1.2;
+  color: var(--casco);
+}
+
+.yeti-ui.yeti-brand .yeti-brand__swatch-hex {
+  font-family: var(--f-texto);
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 1.3;
+  color: var(--casco-2);
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Tipografia                                                                */
+/* -------------------------------------------------------------------------- */
+
+.yeti-ui.yeti-brand .yeti-brand__type {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.yeti-ui.yeti-brand .yeti-brand__knewave-word {
+  font-family: var(--f-titulo);
+  font-size: clamp(44px, 14vw, 72px);
+  line-height: 1.05;
+  color: var(--espuma);
+}
+
+.yeti-ui.yeti-brand .yeti-brand__knewave-number {
+  font-family: var(--f-titulo);
+  font-size: clamp(32px, 10vw, 48px);
+  line-height: 1.1;
+  color: var(--boia);
+}
+
+.yeti-ui.yeti-brand .yeti-brand__knewave-alphabet {
+  font-family: var(--f-titulo);
+  font-size: 20px;
+  line-height: 1.3;
+  color: var(--espuma);
+  word-break: break-word;
+}
+
+.yeti-ui.yeti-brand .yeti-brand__barlow-name {
+  font-family: var(--f-texto);
+  font-weight: 700;
+  font-size: clamp(28px, 8vw, 36px);
+  line-height: 1.1;
+  color: var(--casco);
+}
+
+.yeti-ui.yeti-brand .yeti-brand__barlow-phrase {
+  font-family: var(--f-texto);
+  font-weight: 600;
+  font-size: 18px;
+  line-height: 1.3;
+  color: var(--casco);
+}
+
+.yeti-ui.yeti-brand .yeti-brand__barlow-alphabet {
+  font-family: var(--f-texto);
+  font-weight: 600;
+  font-size: 18px;
+  line-height: 1.35;
+  color: var(--casco-2);
+  word-break: break-word;
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Responsividade                                                            */
+/* -------------------------------------------------------------------------- */
+
+@media (max-width: 359px) {
+  .yeti-ui.yeti-brand .yeti-brand__swatch-plate {
+    font-size: 20px;
+  }
+}
+
+@media (min-width: 640px) {
+  .yeti-ui.yeti-brand .yeti-brand__panel {
+    padding: 24px 32px;
+  }
+
+  .yeti-ui.yeti-brand .yeti-brand__palette {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 32px 20px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .yeti-ui.yeti-brand {
+    grid-template-columns: 3fr 2fr;
+    gap: 10px;
+  }
+
+  .yeti-ui.yeti-brand .yeti-brand__options {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
