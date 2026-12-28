@@ -530,17 +530,26 @@ const englishProjects = [
       },
       {
         title: 'Motion',
-        text: 'Animation confirms actions and warns of danger. In reduced motion mode, the opening transition takes 120 ms.',
+        text: 'Animation bridges menu and slope, reinforces speed — with Boia dropping into an aerodynamic tuck above 85 km/h — and confirms every UI state. In reduced motion mode, the opening transition takes 120 ms.',
         images: [],
         media: [
+          {
+            type: 'frame',
+            shot: {
+              src: '/projects/yeti-rush/motion-launch.mp4',
+              poster: '/projects/yeti-rush/motion-launch-poster.jpg',
+              alt: { pt: 'Nova animação de largada do menu para a pista e entrada do HUD', en: 'Opening launch animation from menu to slope and HUD stamp' },
+              caption: { pt: 'Largada e entrada do HUD', en: 'Launch sequence and HUD stamp' },
+            },
+          },
           {
             type: 'grid',
             shots: [
               {
-                src: '/projects/yeti-rush/motion-logo.mp4',
-                poster: '/projects/yeti-rush/motion-logo-poster.jpg',
-                alt: { pt: 'Transição do início para a pista e entrada do HUD', en: 'Transition from home to the slope and HUD entrance' },
-                caption: { pt: 'Início para a pista e entrada do HUD', en: 'Home to slope and HUD entrance' },
+                src: '/projects/yeti-rush/motion-tuck.mp4',
+                poster: '/projects/yeti-rush/motion-tuck-poster.jpg',
+                alt: { pt: 'Boia inclinando em postura aerodinâmica acima de 85 km/h', en: 'Boia dropping into an aerodynamic ski tuck above 85 km/h' },
+                caption: { pt: 'Postura aerodinâmica acima de 85 km/h', en: 'Aerodynamic ski tuck above 85 km/h' },
               },
               {
                 src: '/projects/yeti-rush/motion-pause.mp4',
