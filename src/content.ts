@@ -40,9 +40,11 @@ export type GameShot = {
 export type GameMedia =
   | { type: 'frame'; shot: GameShot }
   | { type: 'grid'; shots: GameShot[]; layout?: 'video' | 'portrait' }
-  | { type: 'icons'; icons: { src: string; label: Localized }[] }
+  | { type: 'icons'; icons: { src: string; label: Localized }[]; pixelated?: boolean }
   | { type: 'yeti-brand' }
   | { type: 'yeti-states' }
+  | { type: 'slowberry-brand' }
+  | { type: 'slowberry-states' }
 
 export type Chapter = { title: string; text: string; images: string[]; embeds?: EmbedId[]; media?: GameMedia[] }
 
@@ -556,6 +558,234 @@ const englishProjects = [
                 poster: '/projects/yeti-rush/motion-pause-poster.jpg',
                 alt: { pt: 'Entrada da pausa, foco por teclado e retorno à descida', en: 'Pause modal entrance, keyboard focus and resume' },
                 caption: { pt: 'Pausa, foco e retorno à descida', en: 'Pause, focus and resume' },
+              },
+            ],
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'slowberry-farm',
+    name: 'Slowberry Farm',
+    year: '2026',
+    category: 'game',
+    role: 'Visual direction, UI/UX and development',
+    team: 'Personal project',
+    disciplines: ['HUD', 'Panels', 'Pixel art', 'Motion'],
+    cover: '/projects/slowberry-farm/cover.webp',
+    slides: [],
+    summary: 'A cozy farming game with an interface made of stitched canvas and paper.',
+    highlights: [
+      'Players need to find tools, seeds and tasks without losing sight of the farm.',
+      'I created the identity, HUD, panels, icons and motion.',
+      'The same interface works with mouse, touch and keyboard.',
+    ],
+    intro:
+      'In Slowberry Farm, players plant, water and harvest at their own pace. The interface looks like a harvest notebook: green canvas, cream paper, stitching and a terracotta ribbon. The game is in Brazilian Portuguese.',
+    game: {
+      opening: {
+        src: '/projects/slowberry-farm/gameplay.mp4',
+        srcMobile: '/projects/slowberry-farm/gameplay-mobile.mp4',
+        poster: '/projects/slowberry-farm/gameplay-poster.jpg',
+        posterMobile: '/projects/slowberry-farm/gameplay-mobile-poster.jpg',
+        alt: { pt: 'Slowberry Farm: plantar, regar e colher', en: 'Slowberry Farm: planting, watering and harvesting' },
+      },
+      focus: { pt: 'HUD, painéis, ícones e motion', en: 'HUD, panels, icons and motion' },
+      platform: { pt: 'Navegador, computador e celular · Godot', en: 'Browser, desktop and mobile · Godot' },
+      authorship: { pt: 'Projeto autoral', en: 'Personal project' },
+      status: { pt: 'Em desenvolvimento · 2026', en: 'In development · 2026' },
+      credits: {
+        pt: 'Identidade: direção própria com exploração assistida por IA (GPT Image). Suportes do HUD: Blender. Modelos 3D: próprios (Tripo e Blender) e CC0 de Quaternius, KayKit e iPoly3D. Fonte: Fazenda Pixel, derivada da Pixelify Sans (OFL).',
+        en: 'Identity: personal art direction with AI-assisted exploration (GPT Image). HUD surfaces: Blender. 3D models: original (Tripo and Blender) and CC0 by Quaternius, KayKit and iPoly3D. Typeface: Fazenda Pixel, derived from Pixelify Sans (OFL).',
+      },
+    },
+    chapters: [
+      {
+        title: 'Visual direction and brand',
+        text: 'I compared three directions and chose the stitched label, the closest to the HUD materials.',
+        images: [],
+        media: [
+          { type: 'slowberry-brand' },
+          {
+            type: 'frame',
+            shot: {
+              src: '/projects/slowberry-farm/cover.webp',
+              alt: { pt: 'Capa do jogo', en: 'Game key art' },
+              caption: { pt: 'Capa do jogo', en: 'Game key art' },
+            },
+          },
+        ],
+      },
+      {
+        title: 'HUD and responsiveness',
+        text: 'Level, XP and coins sit at the top; the tool case holds seven items below. At 390 px, the tabs move above the case and everything stays within thumb reach.',
+        images: [],
+        media: [
+          {
+            type: 'frame',
+            shot: {
+              src: '/projects/slowberry-farm/hud.png',
+              srcMobile: '/projects/slowberry-farm/hud-mobile.png',
+              alt: { pt: 'HUD completo durante o dia', en: 'Full HUD during the day' },
+              caption: { pt: 'HUD completo durante o dia', en: 'Full HUD during the day' },
+            },
+          },
+          {
+            type: 'grid',
+            shots: [
+              {
+                src: '/projects/slowberry-farm/hud-progress.png',
+                alt: { pt: 'Nível, XP e moedas', en: 'Level, XP and coins' },
+                caption: { pt: 'Nível, XP e moedas', en: 'Level, XP and coins' },
+              },
+              {
+                src: '/projects/slowberry-farm/hud-case.png',
+                alt: { pt: 'Estojo com o regador ativo', en: 'Tool case with the watering can active' },
+                caption: { pt: 'Estojo com o regador ativo', en: 'Tool case with the watering can active' },
+              },
+              {
+                src: '/projects/slowberry-farm/hud-tabs.png',
+                alt: { pt: 'Abas do caderno', en: 'Notebook tabs' },
+                caption: { pt: 'Abas do caderno', en: 'Notebook tabs' },
+              },
+              {
+                src: '/projects/slowberry-farm/hud-pause.png',
+                alt: { pt: 'Pausa e amigos', en: 'Pause and friends' },
+                caption: { pt: 'Pausa e amigos', en: 'Pause and friends' },
+              },
+            ],
+          },
+        ],
+      },
+      {
+        title: 'Panels and systems',
+        text: 'Backpack, Wardrobe, Building and weather share the same sheet. The main action is always green canvas.',
+        images: [],
+        media: [
+          {
+            type: 'grid',
+            shots: [
+              {
+                src: '/projects/slowberry-farm/mochila.png',
+                alt: { pt: 'Mochila e barra rápida', en: 'Backpack and quick bar' },
+                caption: { pt: 'Mochila e barra rápida', en: 'Backpack and quick bar' },
+              },
+              {
+                src: '/projects/slowberry-farm/guarda-roupa.png',
+                alt: { pt: 'Guarda-roupa com prova', en: 'Wardrobe with try-on' },
+                caption: { pt: 'Guarda-roupa com prova', en: 'Wardrobe with try-on' },
+              },
+              {
+                src: '/projects/slowberry-farm/obras.png',
+                alt: { pt: 'Compra de um lote com lago', en: 'Buying a plot with a lake' },
+                caption: { pt: 'Compra de um lote com lago', en: 'Buying a plot with a lake' },
+              },
+              {
+                src: '/projects/slowberry-farm/noite.png',
+                alt: { pt: 'Previsão do tempo à noite', en: 'Weather forecast at night' },
+                caption: { pt: 'Previsão do tempo à noite', en: 'Weather forecast at night' },
+              },
+            ],
+          },
+          {
+            type: 'grid',
+            layout: 'portrait',
+            shots: [
+              {
+                src: '/projects/slowberry-farm/obras-mobile.png',
+                alt: { pt: 'Compra de um lote com lago', en: 'Buying a plot with a lake' },
+                caption: { pt: 'Compra de um lote com lago', en: 'Buying a plot with a lake' },
+              },
+              {
+                src: '/projects/slowberry-farm/ficha-mobile.png',
+                alt: { pt: 'Mobile: previsão do tempo', en: 'Mobile: weather forecast' },
+                caption: { pt: 'Mobile: previsão do tempo', en: 'Mobile: weather forecast' },
+              },
+              {
+                src: '/projects/slowberry-farm/guarda-roupa-mobile.png',
+                alt: { pt: 'Guarda-roupa com prova', en: 'Wardrobe with try-on' },
+                caption: { pt: 'Guarda-roupa com prova', en: 'Wardrobe with try-on' },
+              },
+            ],
+          },
+          { type: 'slowberry-states' },
+        ],
+      },
+      {
+        title: 'Pixel art icons',
+        text: '32×32 drawings with a graphite outline, readable on paper and canvas.',
+        images: [],
+        media: [
+          {
+            type: 'icons',
+            pixelated: true,
+            icons: [
+              { src: '/projects/slowberry-farm/icons/semente-morango-m.png', label: { pt: 'Morango', en: 'Strawberry' } },
+              { src: '/projects/slowberry-farm/icons/semente-milho-m.png', label: { pt: 'Milho', en: 'Corn' } },
+              { src: '/projects/slowberry-farm/icons/regador-m.png', label: { pt: 'Regador', en: 'Watering can' } },
+              { src: '/projects/slowberry-farm/icons/enxada-m.png', label: { pt: 'Enxada', en: 'Hoe' } },
+              { src: '/projects/slowberry-farm/icons/tesoura-m.png', label: { pt: 'Tesoura', en: 'Shears' } },
+              { src: '/projects/slowberry-farm/icons/machado-m.png', label: { pt: 'Machado', en: 'Axe' } },
+              { src: '/projects/slowberry-farm/icons/picareta-m.png', label: { pt: 'Picareta', en: 'Pickaxe' } },
+              { src: '/projects/slowberry-farm/icons/amigos-32.png', label: { pt: 'Amigos', en: 'Friends' } },
+              { src: '/projects/slowberry-farm/icons/evento-primavera-32.png', label: { pt: 'Primavera', en: 'Spring' } },
+              { src: '/projects/slowberry-farm/icons/evento-outono-32.png', label: { pt: 'Outono', en: 'Autumn' } },
+              { src: '/projects/slowberry-farm/icons/tempo-chuva-32.png', label: { pt: 'Chuva', en: 'Rain' } },
+              { src: '/projects/slowberry-farm/icons/chapeu-palha.png', label: { pt: 'Chapéu', en: 'Straw hat' } },
+            ],
+          },
+        ],
+      },
+      {
+        title: 'Motion and atmosphere',
+        text: 'Buttons sink 2 px when pressed. A day lasts 24 minutes and rain waters the beds. With "Reduce motion", raindrops disappear and the weather stays written in the HUD.',
+        images: [],
+        media: [
+          {
+            type: 'frame',
+            shot: {
+              src: '/projects/slowberry-farm/motion-day-night.mp4',
+              poster: '/projects/slowberry-farm/motion-day-night-poster.jpg',
+              alt: { pt: 'Do entardecer à noite, em velocidade acelerada', en: 'From dusk to night, sped up' },
+              caption: { pt: 'Do entardecer à noite, em velocidade acelerada', en: 'From dusk to night, sped up' },
+            },
+          },
+          {
+            type: 'grid',
+            shots: [
+              {
+                src: '/projects/slowberry-farm/motion-touch.mp4',
+                poster: '/projects/slowberry-farm/motion-touch-poster.jpg',
+                alt: { pt: 'Resposta ao toque no estojo', en: 'Touch feedback on the tool case' },
+                caption: { pt: 'Resposta ao toque no estojo', en: 'Touch feedback on the tool case' },
+              },
+              {
+                src: '/projects/slowberry-farm/motion-sheet.mp4',
+                poster: '/projects/slowberry-farm/motion-sheet-poster.jpg',
+                alt: { pt: 'Abertura e troca de guias da Mochila', en: 'Backpack opening and tab change' },
+                caption: { pt: 'Abertura e troca de guias da Mochila', en: 'Backpack opening and tab change' },
+              },
+            ],
+          },
+          {
+            type: 'grid',
+            layout: 'portrait',
+            shots: [
+              {
+                src: '/projects/slowberry-farm/day-mobile.png',
+                alt: { pt: 'Tarde, céu limpo', en: 'Afternoon, clear sky' },
+                caption: { pt: 'Tarde, céu limpo', en: 'Afternoon, clear sky' },
+              },
+              {
+                src: '/projects/slowberry-farm/rain-mobile.png',
+                alt: { pt: 'Noite com chuva', en: 'Rainy night' },
+                caption: { pt: 'Noite com chuva', en: 'Rainy night' },
+              },
+              {
+                src: '/projects/slowberry-farm/reduced-mobile.png',
+                alt: { pt: 'Mesma noite, com movimento reduzido', en: 'Same night, with reduced motion' },
+                caption: { pt: 'Mesma noite, com movimento reduzido', en: 'Same night, with reduced motion' },
               },
             ],
           },

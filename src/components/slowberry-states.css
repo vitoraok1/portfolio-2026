@@ -1,0 +1,1155 @@
+@font-face {
+  font-family: 'Slowberry Pixel';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/projects/slowberry-farm/fonts/fazenda-pixel-400.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Slowberry Pixel';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/projects/slowberry-farm/fonts/fazenda-pixel-700.woff2') format('woff2');
+}
+
+/* Tokens escopados em .slowberry-ui (nada em :root). */
+.slowberry-ui {
+  --lona: #47614E;
+  --terracota: #963E40;
+  --morango: #C23B3F;
+  --mel: #E7A741;
+  --costura: #F6D997;
+  --creme: #FFF5D9;
+  --grafite: #352C28;
+  --noite: #1F2F4A;
+  --sb-meta: #68594B;
+  --sb-disabled-ink: #62594D;
+  --sb-divider: rgb(53 44 40 / 0.14);
+  --sb-pixel: 'Slowberry Pixel', ui-monospace, monospace;
+}
+
+.slowberry-ui.slowberry-states {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  font-variant-ligatures: none;
+}
+
+/* Cursor próprio apenas em ponteiro fino com hover. */
+@media (hover: hover) and (pointer: fine) {
+  .slowberry-ui.slowberry-states {
+    cursor: url('/projects/slowberry-farm/ui/arrow.png') 1 1, auto;
+  }
+
+  .slowberry-ui.slowberry-states :is(
+    button:not(:disabled),
+    input:not(:disabled),
+    label:not(.slowberry-case__label--disabled)
+  ) {
+    cursor: url('/projects/slowberry-farm/ui/hover.png') 1 1, pointer;
+  }
+
+  .slowberry-ui.slowberry-states :is(
+    button:disabled,
+    input:disabled,
+    [aria-disabled='true'],
+    .slowberry-btn[data-state='disabled'],
+    .slowberry-case__label--disabled
+  ) {
+    cursor: not-allowed;
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Painéis                                                                   */
+/* -------------------------------------------------------------------------- */
+
+.slowberry-ui.slowberry-states .slowberry-states__panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  min-width: 0;
+  margin: 0;
+  padding: 20px 12px;
+  border-radius: 10px;
+  box-sizing: border-box;
+}
+
+.slowberry-ui.slowberry-states .slowberry-states__panel--creme {
+  background-color: var(--creme);
+  color: var(--grafite);
+}
+
+.slowberry-ui.slowberry-states .slowberry-states__panel--lona {
+  grid-column: 1 / -1;
+  background-color: var(--lona);
+  color: var(--creme);
+}
+
+.slowberry-ui.slowberry-states .slowberry-states__heading {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--grafite);
+}
+
+.slowberry-ui.slowberry-states .slowberry-states__caption {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--sb-meta);
+}
+
+.slowberry-ui.slowberry-states .slowberry-states__panel--lona .slowberry-states__caption {
+  color: var(--creme);
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Botões 9-slice                                                            */
+/* -------------------------------------------------------------------------- */
+
+.slowberry-ui.slowberry-states .slowberry-btn {
+  --sb-btn-sprite: url('/projects/slowberry-farm/ui/botao-lona-normal.png');
+  --sb-btn-color: var(--creme);
+  --sb-btn-y: -1px;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  isolation: isolate;
+  box-sizing: border-box;
+  min-width: 120px;
+  height: 44px;
+  padding: 0 20px;
+  border: 0;
+  background: none;
+  color: var(--sb-btn-color);
+  font-family: var(--sb-pixel);
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-ligatures: none;
+  white-space: nowrap;
+  text-align: center;
+  user-select: none;
+  touch-action: manipulation;
+  transition: none;
+}
+
+.slowberry-ui.slowberry-states .slowberry-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-style: solid;
+  border-color: transparent;
+  border-width: 10px 10px 12px 10px;
+  border-image-source: var(--sb-btn-sprite);
+  border-image-slice: 10 10 12 10 fill;
+  border-image-width: 10px 10px 12px 10px;
+  border-image-repeat: stretch;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+
+.slowberry-ui.slowberry-states .slowberry-btn__label {
+  display: inline-block;
+  transform: translateY(var(--sb-btn-y));
+  transition: none;
+}
+
+.slowberry-ui.slowberry-states .slowberry-btn--lona {
+  --sb-btn-sprite: url('/projects/slowberry-farm/ui/botao-lona-normal.png');
+  --sb-btn-color: var(--creme);
+}
+
+.slowberry-ui.slowberry-states .slowberry-btn--papel {
+  --sb-btn-sprite: url('/projects/slowberry-farm/ui/botao-papel-normal.png');
+  --sb-btn-color: var(--grafite);
+}
+
+/* Hover real apenas em ponteiro com hover; amostras estáticas usam data-state. */
+@media (hover: hover) {
+  .slowberry-ui.slowberry-states button.slowberry-btn--lona:hover:not(:disabled) {
+    --sb-btn-sprite: url('/projects/slowberry-farm/ui/botao-lona-hover.png');
+    --sb-btn-y: -2px;
+  }
+
+  .slowberry-ui.slowberry-states button.slowberry-btn--papel:hover:not(:disabled) {
+    --sb-btn-sprite: url('/projects/slowberry-farm/ui/botao-papel-hover.png');
+    --sb-btn-y: -2px;
+  }
+}
+
+.slowberry-ui.slowberry-states .slowberry-btn--lona[data-state='hover'] {
+  --sb-btn-sprite: url('/projects/slowberry-farm/ui/botao-lona-hover.png');
+  --sb-btn-y: -2px;
+}
+
+.slowberry-ui.slowberry-states .slowberry-btn--papel[data-state='hover'] {
+  --sb-btn-sprite: url('/projects/slowberry-farm/ui/botao-papel-hover.png');
+  --sb-btn-y: -2px;
+}
+
+.slowberry-ui.slowberry-states .slowberry-btn:focus-visible {
+  outline: none;
+}
+
+.slowberry-ui.slowberry-states .slowberry-btn:is(:focus-visible, [data-state='focus'])::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  z-index: 1;
+  border-style: solid;
+  border-color: transparent;
+  border-width: 6px;
+  border-image: url('/projects/slowberry-farm/ui/foco.png') 6 fill / 6px;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+
+.slowberry-ui.slowberry-states button.slowberry-btn--lona:active:not(:disabled),
+.slowberry-ui.slowberry-states .slowberry-btn--lona[data-state='active'] {
+  --sb-btn-sprite: url('/projects/slowberry-farm/ui/botao-lona-pressionado.png');
+  --sb-btn-y: 1px;
+}
+
+.slowberry-ui.slowberry-states button.slowberry-btn--papel:active:not(:disabled),
+.slowberry-ui.slowberry-states .slowberry-btn--papel[data-state='active'] {
+  --sb-btn-sprite: url('/projects/slowberry-farm/ui/botao-papel-pressionado.png');
+  --sb-btn-y: 1px;
+}
+
+.slowberry-ui.slowberry-states .slowberry-btn--lona[data-state='disabled'] {
+  --sb-btn-sprite: url('/projects/slowberry-farm/ui/botao-lona-desabilitado.png');
+  --sb-btn-color: var(--sb-disabled-ink);
+  --sb-btn-y: -1px;
+}
+
+.slowberry-ui.slowberry-states .slowberry-btn--papel[data-state='disabled'] {
+  --sb-btn-sprite: url('/projects/slowberry-farm/ui/botao-papel-desabilitado.png');
+  --sb-btn-color: var(--sb-disabled-ink);
+  --sb-btn-y: -1px;
+}
+
+.slowberry-ui.slowberry-states span.slowberry-btn[data-state='disabled'] {
+  cursor: not-allowed;
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Tabela de estados                                                         */
+/* -------------------------------------------------------------------------- */
+
+.slowberry-ui.slowberry-states .slowberry-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.slowberry-ui.slowberry-states .slowberry-table thead tr {
+  height: 40px;
+  border-bottom: 1px solid var(--sb-divider);
+}
+
+.slowberry-ui.slowberry-states .slowberry-table tbody tr {
+  height: 76px;
+}
+
+.slowberry-ui.slowberry-states .slowberry-table th,
+.slowberry-ui.slowberry-states .slowberry-table td {
+  padding: 0;
+  vertical-align: middle;
+}
+
+.slowberry-ui.slowberry-states .slowberry-table thead th {
+  text-align: center;
+}
+
+.slowberry-ui.slowberry-states .slowberry-table thead th:first-child,
+.slowberry-ui.slowberry-states .slowberry-table tbody th[scope='row'] {
+  width: 108px;
+  text-align: left;
+}
+
+.slowberry-ui.slowberry-states .slowberry-table tbody td {
+  text-align: center;
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Configurações                                                             */
+/* -------------------------------------------------------------------------- */
+
+.slowberry-ui.slowberry-states .slowberry-settings {
+  width: 100%;
+}
+
+.slowberry-ui.slowberry-states .slowberry-settings__title {
+  display: flex;
+  align-items: center;
+  height: 40px;
+  border-bottom: 1px solid var(--sb-divider);
+  box-sizing: border-box;
+}
+
+.slowberry-ui.slowberry-states .slowberry-settings__list {
+  display: flex;
+  flex-direction: column;
+}
+
+.slowberry-ui.slowberry-states .slowberry-settings__row {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  padding: 14px 0 8px;
+  border-bottom: 1px solid var(--sb-divider);
+  box-sizing: border-box;
+}
+
+.slowberry-ui.slowberry-states .slowberry-settings__row-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.slowberry-ui.slowberry-states .slowberry-settings__label {
+  font-family: var(--sb-pixel);
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--grafite);
+  font-variant-ligatures: none;
+}
+
+.slowberry-ui.slowberry-states .slowberry-settings__value {
+  flex: none;
+  font-family: var(--sb-pixel);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--sb-meta);
+  font-variant-numeric: tabular-nums;
+  font-variant-ligatures: none;
+}
+
+.slowberry-ui.slowberry-states .slowberry-slider-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 44px;
+}
+
+.slowberry-ui.slowberry-states .slowberry-slider-wrap:has(input:focus-visible)::after {
+  content: '';
+  position: absolute;
+  inset: 0 -4px;
+  border-style: solid;
+  border-color: transparent;
+  border-width: 6px;
+  border-image: url('/projects/slowberry-farm/ui/foco.png') 6 fill / 6px;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+
+.slowberry-ui.slowberry-states .slowberry-slider {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  touch-action: pan-y;
+}
+
+.slowberry-ui.slowberry-states .slowberry-slider:focus-visible {
+  outline: none;
+}
+
+@supports not selector(:has(*)) {
+  .slowberry-ui.slowberry-states .slowberry-slider:focus-visible {
+    outline: 2px solid var(--grafite);
+    outline-offset: 2px;
+  }
+}
+
+.slowberry-ui.slowberry-states .slowberry-slider::-webkit-slider-runnable-track {
+  box-sizing: border-box;
+  height: 10px;
+  border-style: solid;
+  border-color: transparent;
+  border-width: 3px 5px;
+  border-image-source: url('/projects/slowberry-farm/ui/trilho.png');
+  border-image-slice: 3 5 fill;
+  border-image-width: 3px 5px;
+  border-image-repeat: stretch;
+  background: transparent;
+  image-rendering: pixelated;
+}
+
+.slowberry-ui.slowberry-states .slowberry-slider::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 20px;
+  height: 24px;
+  margin-top: -10px;
+  border: 0;
+  border-radius: 0;
+  background: url('/projects/slowberry-farm/ui/alca-normal.png') center / 20px 24px no-repeat;
+  image-rendering: pixelated;
+}
+
+.slowberry-ui.slowberry-states .slowberry-slider::-moz-range-track {
+  box-sizing: border-box;
+  height: 10px;
+  border-style: solid;
+  border-color: transparent;
+  border-width: 3px 5px;
+  border-image-source: url('/projects/slowberry-farm/ui/trilho.png');
+  border-image-slice: 3 5 fill;
+  border-image-width: 3px 5px;
+  border-image-repeat: stretch;
+  background: transparent;
+  image-rendering: pixelated;
+}
+
+.slowberry-ui.slowberry-states .slowberry-slider::-moz-range-thumb {
+  box-sizing: border-box;
+  width: 20px;
+  height: 24px;
+  border: 0;
+  border-radius: 0;
+  background: url('/projects/slowberry-farm/ui/alca-normal.png') center / 20px 24px no-repeat;
+  image-rendering: pixelated;
+}
+
+.slowberry-ui.slowberry-states .slowberry-switch {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-height: 56px;
+  padding: 6px 0;
+  border: 0;
+  background: none;
+  color: var(--grafite);
+  text-align: left;
+  touch-action: manipulation;
+  box-sizing: border-box;
+}
+
+.slowberry-ui.slowberry-states .slowberry-switch + .slowberry-switch {
+  border-top: 1px solid var(--sb-divider);
+}
+
+.slowberry-ui.slowberry-states .slowberry-switch:focus-visible {
+  outline: none;
+}
+
+.slowberry-ui.slowberry-states .slowberry-switch:focus-visible::after {
+  content: '';
+  position: absolute;
+  inset: 2px -6px;
+  border-style: solid;
+  border-color: transparent;
+  border-width: 6px;
+  border-image: url('/projects/slowberry-farm/ui/foco.png') 6 fill / 6px;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+
+.slowberry-ui.slowberry-states .slowberry-switch__label {
+  min-width: 0;
+  font-family: var(--sb-pixel);
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--grafite);
+  font-variant-ligatures: none;
+}
+
+.slowberry-ui.slowberry-states .slowberry-switch__control {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 10px;
+}
+
+.slowberry-ui.slowberry-states .slowberry-switch__state {
+  min-width: 64px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.2;
+  text-align: right;
+  color: var(--sb-meta);
+}
+
+.slowberry-ui.slowberry-states .slowberry-switch__track {
+  display: block;
+  flex: none;
+  width: 44px;
+  height: 24px;
+  background: url('/projects/slowberry-farm/ui/chave-desligada.png') center / 44px 24px no-repeat;
+  image-rendering: pixelated;
+}
+
+.slowberry-ui.slowberry-states .slowberry-switch[aria-checked='true'] .slowberry-switch__track {
+  background-image: url('/projects/slowberry-farm/ui/chave-ligada.png');
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Estojo interativo (7 bolsos)                                              */
+/* -------------------------------------------------------------------------- */
+
+.slowberry-ui.slowberry-states .slowberry-case__fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.slowberry-ui.slowberry-states .slowberry-case__stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  padding-top: 32px;
+  padding-bottom: 6px;
+  overflow: visible;
+}
+
+.slowberry-ui.slowberry-states .slowberry-case__bar {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  max-width: 366px;
+  height: 76px;
+  margin: 0 auto;
+  overflow: visible;
+  box-sizing: border-box;
+}
+
+.slowberry-ui.slowberry-states .slowberry-case__picture {
+  display: contents;
+}
+
+.slowberry-ui.slowberry-states .slowberry-case__lona {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  image-rendering: auto;
+  pointer-events: none;
+}
+
+.slowberry-ui.slowberry-states .slowberry-case__pockets {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  width: 100%;
+  height: 74px;
+  padding: 2px clamp(0px, calc((100% - 310px) * 0.16), 8px) 0;
+  box-sizing: border-box;
+  overflow: visible;
+}
+
+.slowberry-ui.slowberry-states .slowberry-case__pocket {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 44px;
+  height: 72px;
+  overflow: visible;
+}
+
+.slowberry-ui.slowberry-states .slowberry-case__label {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  user-select: none;
+  touch-action: manipulation;
+  overflow: visible;
+}
+
+/* Camada 2: fita ativa (atrás do fundo do bolso, sobressai -4px da lona no mobile) */
+.slowberry-ui.slowberry-states .slowberry-case__fita {
+  position: absolute;
+  left: 50%;
+  bottom: -6px;
+  z-index: 2;
+  width: 28px;
+  height: 20px;
+  transform: translateX(-50%);
+  image-rendering: auto;
+  pointer-events: none;
+}
+
+/* Camada 3: fundo do bolso */
+.slowberry-ui.slowberry-states .slowberry-case__fundo {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  image-rendering: auto;
+  pointer-events: none;
+}
+
+/* Camada 4: ícones pixelados */
+.slowberry-ui.slowberry-states .slowberry-case__icon-slot {
+  --sb-icon-y: 0px;
+  position: absolute;
+  top: 3px;
+  left: 50%;
+  z-index: 4;
+  width: 32px;
+  height: 32px;
+  translate: -50% 0;
+  transform: translateY(var(--sb-icon-y));
+  pointer-events: none;
+}
+
+.slowberry-ui.slowberry-states .slowberry-case__icon-slot--active {
+  top: -1px;
+}
+
+.slowberry-ui.slowberry-states .slowberry-case__icon-slot--watering-active {
+  top: -8px;
+  left: calc(50% - 27px);
+  width: 48px;
+  height: 40px;
+  translate: none;
+}
+
+.slowberry-ui.slowberry-states .slowberry-case__icon {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+
+.slowberry-ui.slowberry-states .slowberry-case__icon--empty {
+  filter: saturate(0.35);
+  opacity: 0.62;
+}
+
+.slowberry-ui.slowberry-states .slowberry-case__lock {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 16px;
+  height: 16px;
+  transform: translate(-50%, -50%);
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+
+/* Hover e pressionado no bolso */
+@media (hover: hover) {
+  .slowberry-ui.slowberry-states .slowberry-case__label:not(.slowberry-case__label--disabled):hover .slowberry-case__icon-slot {
+    --sb-icon-y: -1px;
+  }
+}
+
+.slowberry-ui.slowberry-states .slowberry-case__label:not(.slowberry-case__label--disabled):active .slowberry-case__icon-slot {
+  --sb-icon-y: 2px;
+}
+
+/* Salto da semente de morango (70ms up + 90ms down = 160ms) */
+@keyframes slowberry-seed-jump-a {
+  0% { transform: translateY(var(--sb-icon-y)); }
+  43.75% { transform: translateY(calc(var(--sb-icon-y) - 3px)); }
+  100% { transform: translateY(var(--sb-icon-y)); }
+}
+
+@keyframes slowberry-seed-jump-b {
+  0% { transform: translateY(var(--sb-icon-y)); }
+  43.75% { transform: translateY(calc(var(--sb-icon-y) - 3px)); }
+  100% { transform: translateY(var(--sb-icon-y)); }
+}
+
+.slowberry-ui.slowberry-states:not([data-reduced-motion='true']) .slowberry-case__icon-slot[data-seed-pulse='a'] {
+  animation: slowberry-seed-jump-a 160ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.slowberry-ui.slowberry-states:not([data-reduced-motion='true']) .slowberry-case__icon-slot[data-seed-pulse='b'] {
+  animation: slowberry-seed-jump-b 160ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Camada 5: frente do bolso */
+.slowberry-ui.slowberry-states .slowberry-case__frente {
+  position: absolute;
+  top: 29px;
+  left: 0;
+  z-index: 5;
+  width: 100%;
+  height: 43px;
+  object-fit: fill;
+  image-rendering: auto;
+  pointer-events: none;
+}
+
+.slowberry-ui.slowberry-states .slowberry-case__frente--active {
+  top: 18px;
+  height: 56px;
+}
+
+/* Camada 6: junção entre bolsos adjacentes */
+.slowberry-ui.slowberry-states .slowberry-case__juncao {
+  position: absolute;
+  top: 0;
+  left: -3.5px;
+  z-index: 6;
+  width: 7px;
+  height: 72px;
+  object-fit: fill;
+  image-rendering: auto;
+  pointer-events: none;
+}
+
+/* Camada 7: aro do bolso ativo */
+.slowberry-ui.slowberry-states .slowberry-case__aro {
+  position: absolute;
+  top: -2px;
+  left: -3px;
+  z-index: 7;
+  width: calc(100% + 6px);
+  height: 76px;
+  object-fit: fill;
+  image-rendering: auto;
+  pointer-events: none;
+}
+
+/* Camada 8: pontas da lona */
+.slowberry-ui.slowberry-states .slowberry-case__ponta {
+  position: absolute;
+  top: 0;
+  z-index: 8;
+  width: 5.67%;
+  max-width: 23px;
+  height: 76px;
+  object-fit: fill;
+  image-rendering: auto;
+  pointer-events: none;
+}
+
+.slowberry-ui.slowberry-states .slowberry-case__ponta--esq {
+  left: 0;
+}
+
+.slowberry-ui.slowberry-states .slowberry-case__ponta--dir {
+  right: 0;
+}
+
+/* Camada 9: tecla, quantidade, barra de água e nível */
+.slowberry-ui.slowberry-states .slowberry-case__keycap {
+  position: absolute;
+  top: 49px;
+  left: 50%;
+  z-index: 9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 16px;
+  translate: -50% 0;
+  pointer-events: none;
+}
+
+.slowberry-ui.slowberry-states .slowberry-case__keycap-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  image-rendering: auto;
+}
+
+.slowberry-ui.slowberry-states .slowberry-case__keycap-text {
+  position: relative;
+  font-family: var(--sb-pixel);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--grafite);
+  transform: translateY(-1px);
+  font-variant-ligatures: none;
+}
+
+.slowberry-ui.slowberry-states .slowberry-case__qty {
+  position: absolute;
+  top: 24px;
+  right: 1px;
+  z-index: 9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 25px;
+  height: 16px;
+  padding: 0 3px;
+  box-sizing: border-box;
+  pointer-events: none;
+}
+
+.slowberry-ui.slowberry-states .slowberry-case__qty-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  image-rendering: auto;
+}
+
+.slowberry-ui.slowberry-states .slowberry-case__qty-text {
+  position: relative;
+  font-family: var(--sb-pixel);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--creme);
+  transform: translateY(-1px);
+  font-variant-numeric: tabular-nums;
+  font-variant-ligatures: none;
+  white-space: nowrap;
+}
+
+.slowberry-ui.slowberry-states .slowberry-case__water {
+  position: absolute;
+  top: 40px;
+  left: 50%;
+  z-index: 9;
+  width: 34px;
+  height: 8px;
+  translate: -50% 0;
+  pointer-events: none;
+}
+
+.slowberry-ui.slowberry-states .slowberry-case__water-track {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  image-rendering: pixelated;
+}
+
+.slowberry-ui.slowberry-states .slowberry-case__water-fill-wrap {
+  position: absolute;
+  inset: 18.75% 4.17%;
+  overflow: hidden;
+}
+
+.slowberry-ui.slowberry-states .slowberry-case__water-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  image-rendering: pixelated;
+  clip-path: inset(0 25% 0 0);
+}
+
+.slowberry-ui.slowberry-states .slowberry-case__level {
+  position: absolute;
+  top: 34px;
+  left: 50%;
+  z-index: 9;
+  translate: -50% 0;
+  font-family: var(--sb-pixel);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--creme);
+  white-space: nowrap;
+  text-shadow:
+    1px 0 0 var(--grafite),
+    -1px 0 0 var(--grafite),
+    0 1px 0 var(--grafite),
+    0 -1px 0 var(--grafite);
+  font-variant-ligatures: none;
+  pointer-events: none;
+}
+
+/* Camada 10: anel de foco no bolso (teclado ou feedback de movimento reduzido) */
+.slowberry-ui.slowberry-states .slowberry-case__focus {
+  position: absolute;
+  inset: -3px;
+  z-index: 10;
+  display: none;
+  border-style: solid;
+  border-color: transparent;
+  border-width: 6px;
+  border-image: url('/projects/slowberry-farm/ui/foco.png') 6 fill / 6px;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+
+.slowberry-ui.slowberry-states .slowberry-case__input:focus-visible + .slowberry-case__label .slowberry-case__focus,
+.slowberry-ui.slowberry-states .slowberry-case__focus--flash {
+  display: block;
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Reduced motion                                                            */
+/* -------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .slowberry-ui.slowberry-states .slowberry-case__icon-slot[data-seed-pulse] {
+    animation: none;
+  }
+}
+
+.slowberry-ui.slowberry-states[data-reduced-motion='true'] .slowberry-case__icon-slot[data-seed-pulse] {
+  animation: none;
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Responsividade                                                            */
+/* -------------------------------------------------------------------------- */
+
+/* Empilhamento da tabela em < 640px (375px sem overflow horizontal). */
+@media (max-width: 639.98px) {
+  .slowberry-ui.slowberry-states .slowberry-table,
+  .slowberry-ui.slowberry-states .slowberry-table tbody {
+    display: block;
+    width: 100%;
+  }
+
+  .slowberry-ui.slowberry-states .slowberry-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .slowberry-ui.slowberry-states .slowberry-table tbody tr {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 10px 12px;
+    height: auto;
+    padding: 14px 0;
+  }
+
+  .slowberry-ui.slowberry-states .slowberry-table tbody tr + tr {
+    border-top: 1px solid var(--sb-divider);
+  }
+
+  .slowberry-ui.slowberry-states .slowberry-table tbody th[scope='row'] {
+    display: block;
+    flex: 0 0 100%;
+    width: 100%;
+    text-align: left;
+  }
+
+  .slowberry-ui.slowberry-states .slowberry-table tbody td {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+/* < 375px: quebra o estojo em 2 linhas (4 + 3 bolsos) garantindo alvo >= 44x44. */
+@media (max-width: 374.98px) {
+  .slowberry-ui.slowberry-states .slowberry-case__bar {
+    height: auto;
+    max-width: 300px;
+    padding: 8px 6px 10px;
+    border: 2px solid var(--grafite);
+    border-radius: 6px;
+    background-color: #3e5235;
+  }
+
+  .slowberry-ui.slowberry-states .slowberry-case__lona,
+  .slowberry-ui.slowberry-states .slowberry-case__ponta {
+    display: none;
+  }
+
+  .slowberry-ui.slowberry-states .slowberry-case__pockets {
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 22px;
+    height: auto;
+    padding: 0;
+  }
+
+  .slowberry-ui.slowberry-states .slowberry-case__pocket {
+    flex: 0 0 25%;
+    min-width: 44px;
+    max-width: 68px;
+    height: 72px;
+  }
+
+  .slowberry-ui.slowberry-states .slowberry-case__pocket:nth-child(5) .slowberry-case__juncao {
+    display: none;
+  }
+
+  .slowberry-ui.slowberry-states .slowberry-switch__state {
+    min-width: 56px;
+  }
+}
+
+@media (min-width: 640px) {
+  .slowberry-ui.slowberry-states .slowberry-states__panel {
+    padding: 24px 32px;
+  }
+}
+
+/* Tablet retrato: configurações centralizadas até 420px. */
+@media (min-width: 640px) and (max-width: 1023.98px) {
+  .slowberry-ui.slowberry-states .slowberry-settings {
+    max-width: 420px;
+    margin-inline: auto;
+  }
+}
+
+/* >= 768px: estojo desktop 648x120 com bolsos 88x112 e sprites -d.png / fita-d.png. */
+@media (min-width: 768px) {
+  .slowberry-ui.slowberry-states .slowberry-case__bar {
+    width: 648px;
+    max-width: 100%;
+    height: 120px;
+  }
+
+  .slowberry-ui.slowberry-states .slowberry-case__pockets {
+    width: 616px;
+    height: 116px;
+    margin: 0 auto;
+    padding: 4px 0 0;
+  }
+
+  .slowberry-ui.slowberry-states .slowberry-case__pocket {
+    flex: 0 0 88px;
+    width: 88px;
+    min-width: 88px;
+    height: 112px;
+  }
+
+  .slowberry-ui.slowberry-states .slowberry-case__fita {
+    bottom: -10px;
+    width: 46px;
+    height: 26px;
+  }
+
+  .slowberry-ui.slowberry-states .slowberry-case__icon-slot {
+    top: 6px;
+    width: 56px;
+    height: 56px;
+  }
+
+  .slowberry-ui.slowberry-states .slowberry-case__icon-slot--active {
+    top: 0;
+  }
+
+  .slowberry-ui.slowberry-states .slowberry-case__icon-slot--watering-active {
+    top: -22px;
+    left: calc(50% - 49px);
+    width: 86px;
+    height: 74px;
+  }
+
+  .slowberry-ui.slowberry-states .slowberry-case__lock {
+    width: 24px;
+    height: 24px;
+  }
+
+  .slowberry-ui.slowberry-states .slowberry-case__frente {
+    top: 50px;
+    height: 62px;
+  }
+
+  .slowberry-ui.slowberry-states .slowberry-case__frente--active {
+    top: 30px;
+    height: 85px;
+  }
+
+  .slowberry-ui.slowberry-states .slowberry-case__juncao {
+    left: -5.5px;
+    width: 11px;
+    height: 112px;
+  }
+
+  .slowberry-ui.slowberry-states .slowberry-case__aro {
+    top: -2px;
+    left: -4px;
+    width: 96px;
+    height: 116px;
+  }
+
+  .slowberry-ui.slowberry-states .slowberry-case__ponta {
+    width: 37px;
+    max-width: none;
+    height: 120px;
+  }
+
+  .slowberry-ui.slowberry-states .slowberry-case__keycap {
+    top: 75px;
+    width: 28px;
+    height: 24px;
+  }
+
+  .slowberry-ui.slowberry-states .slowberry-case__keycap--active {
+    top: 79px;
+  }
+
+  .slowberry-ui.slowberry-states .slowberry-case__keycap-text {
+    font-size: 14px;
+    transform: translateY(-2px);
+  }
+
+  .slowberry-ui.slowberry-states .slowberry-case__qty {
+    top: 42px;
+    right: 6px;
+    min-width: 33px;
+    height: 21px;
+    padding: 0 4px;
+  }
+
+  .slowberry-ui.slowberry-states .slowberry-case__qty-text {
+    font-size: 12px;
+  }
+
+  .slowberry-ui.slowberry-states .slowberry-case__water {
+    top: 62px;
+    width: 56px;
+    height: 12px;
+  }
+
+  .slowberry-ui.slowberry-states .slowberry-case__level {
+    top: 56px;
+    font-size: 12px;
+  }
+
+  .slowberry-ui.slowberry-states .slowberry-case__focus {
+    inset: -4px;
+  }
+}
+
+/* >= 1024px: 2 colunas (botões 3fr | configurações 2fr) + estojo full-width. */
+@media (min-width: 1024px) {
+  .slowberry-ui.slowberry-states {
+    grid-template-columns: 3fr 2fr;
+    gap: 10px;
+  }
+}

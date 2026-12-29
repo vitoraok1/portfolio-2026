@@ -3,6 +3,8 @@ import type { GameMedia, GameShot } from '../content'
 import { useLocale, type Locale } from '../i18n'
 import { useMediaQuery } from '../motion'
 import CaseVideo from './CaseVideo'
+import SlowberryBrand from './SlowberryBrand'
+import SlowberryStates from './SlowberryStates'
 import YetiBrand from './YetiBrand'
 import YetiStates from './YetiStates'
 
@@ -99,13 +101,32 @@ export default function CaseMedia({ media }: { media: GameMedia[] }) {
           return <YetiStates key={index} />
         }
 
+        if (block.type === 'slowberry-brand') {
+          return <SlowberryBrand key={index} />
+        }
+
+        if (block.type === 'slowberry-states') {
+          return <SlowberryStates key={index} />
+        }
+
         return (
           <div key={index} className="rounded-[10px] bg-stage p-5 sm:p-10">
             <ul role="list" className="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-6 gap-2.5">
               {block.icons.map((icon, iconIndex) => (
                 <li key={`${icon.src}-${iconIndex}`}>
-                  <div className="aspect-square rounded-[10px] bg-surface flex items-center justify-center p-3">
-                    <img src={icon.src} alt="" loading="lazy" className="size-12 md:size-16 object-contain" />
+                  <div
+                    className={`aspect-square rounded-[10px] bg-surface flex items-center justify-center ${block.pixelated ? 'p-2' : 'p-3'}`}
+                  >
+                    <img
+                      src={icon.src}
+                      alt=""
+                      loading="lazy"
+                      className={
+                        block.pixelated
+                          ? '[image-rendering:pixelated] size-8 min-[360px]:size-16 sm:size-24 object-contain'
+                          : 'size-12 md:size-16 object-contain'
+                      }
+                    />
                   </div>
                   <span className="mt-2 block text-center text-body text-stage-ink-2">{icon.label[locale]}</span>
                 </li>
