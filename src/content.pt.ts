@@ -607,5 +607,40 @@ export const pt = {
         },
       ],
     },
+    'slowberry-farm': {
+      role: 'Direção visual, UI/UX e desenvolvimento',
+      team: 'Projeto autoral',
+      disciplines: ['HUD', 'Painéis', 'Pixel art', 'Motion'],
+      summary: 'Jogo de fazenda tranquilo, com interface de lona costurada e papel.',
+      highlights: [
+        'O jogador precisa achar ferramentas, sementes e tarefas sem perder a fazenda de vista.',
+        'Criei a identidade, o HUD, os painéis, os ícones e o motion.',
+        'A mesma interface funciona com mouse, toque e teclado.',
+      ],
+      intro:
+        'Em Slowberry Farm, o jogador planta, rega e colhe no próprio ritmo. A interface parece um caderno de colheita: lona verde, papel creme, pesponto e fita terracota. O jogo está em português.',
+      chapters: [
+        {
+          title: 'Direção visual e marca',
+          text: 'Comparei três direções e escolhi a etiqueta costurada, a mais próxima dos materiais do HUD.',
+        },
+        {
+          title: 'HUD e responsividade',
+          text: 'Nível, XP e moedas ficam no topo; o estojo guarda sete itens embaixo. Em 390 px, as abas sobem para cima do estojo e tudo segue ao alcance do polegar.',
+        },
+        {
+          title: 'Painéis e sistemas',
+          text: 'Mochila, Guarda-roupa, Obras e clima usam a mesma folha. A ação principal é sempre de lona verde.',
+        },
+        {
+          title: 'Ícones em pixel art',
+          text: 'Desenhos de 32×32 com contorno grafite, legíveis sobre papel e sobre lona.',
+        },
+        {
+          title: 'Motion e atmosfera',
+          text: 'Botões afundam 2 px ao toque. O dia dura 24 minutos e a chuva rega os canteiros. Com "Reduzir movimento", as gotas somem e o clima continua escrito no HUD.',
+        },
+      ],
+    },
   },
 } satisfies SiteTranslation
